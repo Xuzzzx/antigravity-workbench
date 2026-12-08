@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<title>AI 机器人能否击败传统承保模式？—— Lemonade 案例研究报告（中文版副本）</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 11mm 14mm 11mm 14mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 8.65pt;
+    line-height: 1.41;
+    color: #1F2937;
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  .nw { white-space: nowrap; }
+
+  .page {
+    width: 182mm;
+    min-height: 273mm;
+    position: relative;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .running-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 7.3pt;
+    color: #6B7280;
+    border-bottom: 0.75pt solid #CBD5E1;
+    padding-bottom: 2.5pt;
+    margin-bottom: 7pt;
+  }
+  .running-header .rh-left {
+    font-weight: 600;
+    color: #1B365D;
+  }
+
+  .page-content { flex: 1; }
+
+  .running-footer {
+    margin-top: auto;
+    padding-top: 3.5pt;
+    border-top: 0.6pt solid #CBD5E1;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.3pt;
+    color: #6B7280;
+  }
+
+  /* Cover Page */
+  .cover-top-bar {
+    height: 4.5pt;
+    background: linear-gradient(90deg, #1B365D 0%, #0F766E 100%);
+    margin-bottom: 10pt;
+    border-radius: 2pt;
+  }
+  .cover-eyebrow {
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #0F766E;
+    margin-bottom: 5.5pt;
+  }
+  .cover-title {
+    font-family: "Songti SC", "STSong", Georgia, serif;
+    font-size: 21.5pt;
+    line-height: 1.22;
+    font-weight: 700;
+    color: #1B365D;
+    margin: 0 0 5.5pt 0;
+  }
+  .cover-subtitle {
+    font-size: 10.6pt;
+    line-height: 1.36;
+    color: #334155;
+    font-weight: 400;
+    margin: 0 0 10pt 0;
+  }
+
+  .scope-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7pt;
+    margin-bottom: 9.5pt;
+  }
+  .scope-card {
+    background: #F8FAFC;
+    border: 0.8pt solid #CBD5E1;
+    border-top: 2.5pt solid #1B365D;
+    border-radius: 3pt;
+    padding: 6pt 8pt;
+  }
+  .scope-label {
+    font-size: 7.1pt;
+    letter-spacing: 0.4px;
+    font-weight: 700;
+    color: #0F766E;
+    margin-bottom: 2.5pt;
+  }
+  .scope-val {
+    font-size: 8.05pt;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.34;
+  }
+
+  .submission-box {
+    background: #FFFBEB;
+    border: 1pt solid #D97706;
+    border-left: 4pt solid #D97706;
+    border-radius: 3pt;
+    padding: 7pt 10pt;
+    margin-bottom: 9.5pt;
+  }
+  .submission-box h3 {
+    margin: 0 0 4pt 0;
+    font-size: 8.7pt;
+    color: #92400E;
+  }
+  .sub-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.2pt;
+  }
+  .sub-table td {
+    padding: 1.8pt 4pt;
+    vertical-align: top;
+  }
+  .sub-table td.lbl {
+    width: 24%;
+    font-weight: 700;
+    color: #78350F;
+  }
+  .sub-table td.val {
+    color: #1F2937;
+    font-size: 8.0pt;
+  }
+  .sub-note {
+    margin-top: 3.5pt;
+    font-size: 7.4pt;
+    color: #78350F;
+  }
+
+  .main-q-banner {
+    background: #F1F5F9;
+    border: 0.8pt solid #94A3B8;
+    border-radius: 3pt;
+    padding: 6pt 9pt;
+    font-size: 8.35pt;
+    color: #1E293B;
+  }
+  .main-q-banner strong { color: #1B365D; }
+
+  .exec-summary {
+    background: #EEF4FB;
+    border-left: 3.5pt solid #1B365D;
+    border-radius: 0 3pt 3pt 0;
+    padding: 8.5pt 10.5pt;
+    margin: 9.5pt 0;
+  }
+  .exec-summary h3 {
+    margin: 0 0 4pt 0;
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #1B365D;
+  }
+  .exec-summary p {
+    margin: 0 0 4.5pt 0;
+    font-size: 8.3pt;
+    line-height: 1.42;
+    text-align: justify;
+  }
+  .exec-summary p:last-child { margin-bottom: 0; }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7pt;
+    margin-bottom: 5pt;
+  }
+  .kpi-card {
+    background: #1B365D;
+    color: #FFFFFF;
+    border-radius: 3pt;
+    padding: 7pt 6.5pt;
+    text-align: center;
+  }
+  .kpi-card.teal { background: #0F766E; }
+  .kpi-card.crimson { background: #991B1B; }
+  .kpi-card.slate { background: #334155; }
+  .kpi-num {
+    font-size: 12.2pt;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 2pt;
+  }
+  .kpi-lbl {
+    font-size: 6.85pt;
+    color: #E2E8F0;
+    line-height: 1.28;
+  }
+
+  /* Headings */
+  h1.sec-title {
+    font-family: "Songti SC", "STSong", Georgia, serif;
+    font-size: 12.6pt;
+    font-weight: 700;
+    color: #1B365D;
+    border-bottom: 1.5pt solid #1B365D;
+    padding-bottom: 2.5pt;
+    margin: 0 0 5.5pt 0;
+  }
+  .sec-num {
+    color: #0F766E;
+    margin-right: 4pt;
+  }
+
+  h2.sub-title {
+    font-size: 9.4pt;
+    font-weight: 700;
+    color: #1E3A5F;
+    margin: 5.5pt 0 2.5pt 0;
+  }
+
+  p {
+    margin: 0 0 4.2pt 0;
+    text-align: justify;
+  }
+
+  ul {
+    margin: 1.5pt 0 4.5pt 0;
+    padding-left: 13.5pt;
+  }
+  li {
+    margin-bottom: 2.4pt;
+    text-align: justify;
+  }
+  li strong { color: #111827; }
+
+  .callout {
+    background: #F0FDFA;
+    border-left: 3pt solid #0F766E;
+    padding: 5.5pt 8.5pt;
+    margin: 5pt 0 5.5pt 0;
+    border-radius: 0 3pt 3pt 0;
+    font-size: 8.3pt;
+    line-height: 1.38;
+  }
+  .callout.navy {
+    background: #EEF4FB;
+    border-left-color: #1B365D;
+  }
+  .callout.crimson {
+    background: #FEF2F2;
+    border-left-color: #B91C1C;
+  }
+  .callout-title {
+    font-weight: 700;
+    color: #0F766E;
+    margin-bottom: 2pt;
+    font-size: 8.5pt;
+  }
+  .callout.navy .callout-title { color: #1B365D; }
+  .callout.crimson .callout-title { color: #991B1B; }
+
+  .exhibit { margin: 5pt 0 4.5pt 0; }
+  .exhibit-hdr {
+    font-size: 8.4pt;
+    font-weight: 700;
+    color: #1B365D;
+    margin-bottom: 2.5pt;
+  }
+  .exhibit-hdr span { color: #0F766E; }
+  .exhibit img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 73mm;
+    margin: 0 auto;
+    display: block;
+    border: 0.7pt solid #E2E8F0;
+    border-radius: 2.5pt;
+    padding: 2pt;
+    background: #FFFFFF;
+  }
+  .exhibit img.tall-fig { max-height: 79mm; }
+  .exhibit img.compact-fig { max-height: 62mm; }
+  .exhibit-src {
+    font-size: 7.0pt;
+    color: #4B5563;
+    line-height: 1.32;
+    margin-top: 2.4pt;
+  }
+  .exhibit-src strong { color: #374151; }
+
+  table.data-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.65pt;
+    line-height: 1.32;
+    margin: 1.8pt 0 1.8pt 0;
+  }
+  table.data-tbl thead th {
+    background: #1B365D;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-align: left;
+    padding: 3.6pt 5pt;
+    border-bottom: 1.2pt solid #0F172A;
+  }
+  table.data-tbl thead th.num,
+  table.data-tbl tbody td.num { text-align: right; }
+  table.data-tbl tbody td {
+    padding: 3.2pt 5pt;
+    border-bottom: 0.5pt solid #CBD5E1;
+    vertical-align: top;
+  }
+  table.data-tbl tbody tr:nth-child(even) { background: #F8FAFC; }
+  table.data-tbl tbody tr.highlight-row {
+    background: #EEF4FB;
+    font-weight: 700;
+  }
+  table.data-tbl tbody tr.warn-row { background: #FEF2F2; }
+  table.data-tbl tbody td.dim {
+    font-weight: 700;
+    color: #1B365D;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 1pt 4pt;
+    border-radius: 2pt;
+    font-size: 7.0pt;
+    font-weight: 700;
+  }
+  .badge-high { background: #FEE2E2; color: #991B1B; }
+  .badge-medhigh { background: #FEF3C7; color: #92400E; }
+  .badge-med { background: #E0F2FE; color: #075985; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10pt;
+  }
+
+  .ref-cat {
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #0F766E;
+    margin: 5.5pt 0 2.5pt 0;
+    border-bottom: 0.6pt solid #CBD5E1;
+    padding-bottom: 1.2pt;
+  }
+  .ref-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0 0 3pt 0;
+  }
+  .ref-list li {
+    font-size: 7.6pt;
+    line-height: 1.34;
+    padding-left: 13pt;
+    text-indent: -13pt;
+    margin-bottom: 2.8pt;
+    text-align: left;
+  }
+
+  .verdict-box {
+    background: linear-gradient(180deg, #EEF4FB 0%, #F8FAFC 100%);
+    border: 1pt solid #1B365D;
+    border-top: 3pt solid #1B365D;
+    border-radius: 3pt;
+    padding: 7.5pt 9.5pt;
+    margin-top: 5.5pt;
+  }
+  .verdict-box h3 {
+    margin: 0 0 3.5pt 0;
+    font-size: 9.5pt;
+    color: #1B365D;
+  }
+  .verdict-box p {
+    font-size: 8.45pt;
+    line-height: 1.4;
+    margin-bottom: 4pt;
+  }
+  .verdict-box p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: 封面页 ==================== -->
+<div class="page">
+  <div class="page-content">
+    <div class="cover-top-bar"></div>
+    <div class="cover-eyebrow">EF5560 金融科技与金融人工智能（2026/27 第一学期） &nbsp;|&nbsp; 小组案例研究报告（SEC 核验中文副本）</div>
+    <h1 class="cover-title">AI 机器人能否击败传统承保模式？</h1>
+    <div class="cover-subtitle">对 Lemonade 数字个人财险商业模式的赔付率、获客成本与盈利能力评估</div>
+
+    <div class="scope-grid">
+      <div class="scope-card">
+        <div class="scope-label">研究对象与聚焦业务</div>
+        <div class="scope-val">Lemonade, Inc. (NYSE: LMND)<br>面向消费者（D2C）数字个人财险（租客险/房屋险切入；交叉销售宠物险与车险）</div>
+      </div>
+      <div class="scope-card">
+        <div class="scope-label">目标市场与对标巨头</div>
+        <div class="scope-val">美国个人财险（Personal Lines P&amp;C）市场<br>对标传统标杆：Progressive 保险（NYSE: PGR）</div>
+      </div>
+      <div class="scope-card">
+        <div class="scope-label">研究时间跨度</div>
+        <div class="scope-val">FY2022–2026 Q3（SEC 实际披露数据）<br>2026 Q4E 管理层指引已显式标注为预测值</div>
+      </div>
+    </div>
+
+    <div class="submission-box">
+      <h3>提交信息与视频链接（注：本文件为内部审阅与备讲中文副本，Canvas 正式提交请使用英文版 PDF）</h3>
+      <table class="sub-table">
+        <tr>
+          <td class="lbl">小组成员与学号：</td>
+          <td class="val">[成员 1 英文姓名 — 学号] &nbsp;|&nbsp; [成员 2 英文姓名 — 学号] &nbsp;|&nbsp; [成员 3 英文姓名 — 学号]</td>
+        </tr>
+        <tr>
+          <td class="lbl">Zoom 录屏云端链接：</td>
+          <td class="val">[在此填入公开 Zoom 云端录屏链接 — 严禁设置密码]</td>
+        </tr>
+        <tr>
+          <td class="lbl">截止时间与命名规则：</td>
+          <td class="val">2026 年 11 月 29 日中午 12:00 &nbsp;|&nbsp; 英文终稿命名：Lemonade_&lt;提交者学号&gt;.pdf</td>
+        </tr>
+      </table>
+      <div class="sub-note">提交前自查：(1) 在英文版中替换全部括号占位符；(2) 用无痕浏览器确认 Zoom 链接无需密码可直接播放；(3) 确保终稿严格 &le; 10 页。</div>
+    </div>
+
+    <div class="main-q-banner">
+      <strong>核心研究问题（Main Question）：</strong>Lemonade 如何利用金融科技服务个人财险客户、赚取收入或降低成本，并在与传统大型险企的竞争中维持其商业模式的可持续性？
+    </div>
+
+    <div class="exec-summary">
+      <h3>执行摘要（Executive Summary）</h3>
+      <p>Lemonade, Inc.（NYSE: LMND）试图通过全栈 AI 原生保险平台——<strong>AI Maya</strong>（数字报价与投保）、<strong>AI Jim</strong>（自动理赔初筛与赔付）和 <strong>Blender</strong>（机器学习核保与定价中枢）——取代传统保险代理人网络与割裂的旧式 IT 系统，从而颠覆美国个人财产与意外伤害保险（P&amp;C）市场。凭借低单价租客险切入年轻首次购险群体，并向房屋险、宠物险与车险交叉销售，Lemonade 至 2026 年 Q3 已扩张至 <strong>352 万名客户</strong>与 <strong>15.508 亿美元（$1.55B）有效保费（IFP，同比 +34%）</strong>。</p>
+      <p>我们的独立评估将实质运营进展与公司营销叙事区分开来。积极的一面是，Lemonade 将年度<strong>毛赔付率（Gross Loss Ratio）累计压降 26 个百分点——从 FY2022 的 90% 降至 FY2025 的 64%</strong>，使其披露赔付率步入与传统标杆 Progressive 个人险净赔付及理赔费用率（65.9%）相近的 60%–65% 区间（尽管两家险种结构存在显著差异）。然而，<strong>业务规模、账面营收与真实利润依然严重背离</strong>。2026 年 Q3，GAAP 总营收同比暴涨 <strong>73%</strong>（达 IFP 增速两倍以上），由总赚保费增长（+$8,940 万）与分出已赚保费减少（<span class="nw">-$6,540 万</span>）共同驱动——合同成数分保比例从约 55% 降至约 18%，披露实际分出已赚保费率由 49% 降至 19%。FY2025 全年，Lemonade 非赔付运营费用高达 <strong>5.518 亿美元（占总营收 74.8%；占 GEP 52.5%）</strong>，其费用与获客底座显著重于 Progressive <strong>21.6% 的个人险承保费用率</strong>（净已赚保费法定口径），全年录得 <strong><span class="nw">-$1.655 亿</span> GAAP 净亏损</strong>（经调整 EBITDA <span class="nw">-$1.181 亿</span>）；2026 Q3 GAAP 净亏损更因股权激励（SBC）和融资利息上升同比扩大至 <strong><span class="nw">-$4,370 万</span></strong>。</p>
+      <p><strong>最终结论：</strong>Lemonade 的商业模式属于<strong>“有条件可行的中型数字险企模式”，而非高利润率的轻资产科技垄断</strong>。达到管理层预测的 2026 Q4E 经调整 EBITDA 转正（+$500 万至 +$900 万）并不等同于可持续 GAAP 盈利；后者要求公司在约 82% 成数分保名义留存比例下（仍受独立超赔 XOL 层级与限额保护）稳住 60%–65% 赔付率、靠交叉销售拉高户均保费摊薄固定研发与管理费用，并消化 NAIC 与各州趋严的 AI 治理合规成本。</p>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-num">$15.5 亿</div>
+        <div class="kpi-lbl">2026 Q3 IFP（$1,550.8M）<br>同比 +34%；约 352 万客户</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-num">64%</div>
+        <div class="kpi-lbl">FY2025 毛赔付率<br>较 FY2022（90%）下降 26 pts</div>
+      </div>
+      <div class="kpi-card crimson">
+        <div class="kpi-num"><span class="nw">-$1.655 亿</span></div>
+        <div class="kpi-lbl">FY2025 GAAP 净亏损<br>2026 Q3 扩大至 <span class="nw">-$4,370 万</span></div>
+      </div>
+      <div class="kpi-card slate">
+        <div class="kpi-num">约 18%</div>
+        <div class="kpi-lbl">合同成数分保比例（26年7月）<br>较 FY23–25H1（约 55%）下调</div>
+      </div>
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 金融科技公司案例研究 — Lemonade, Inc. (NYSE: LMND)（中文版副本）</span>
+    <span>第 1 页 / 共 10 页</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: SECTION 1 ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — 商业模式与金融科技评估（中文副本）</span>
+    <span>第一部分：客户与金融需求</span>
+  </div>
+  <div class="page-content">
+    <h1 class="sec-title"><span class="sec-num">1.</span>客户与金融需求</h1>
+
+    <h2 class="sub-title">1.1 业务范围、市场边界与客群画像</h2>
+    <p>本研究聚焦于 <strong>Lemonade, Inc. 在美国市场的直接面向消费者（D2C）数字个人财险业务</strong>，研究区间为 <strong>FY2022–2026 Q3</strong>。我们不单独拆析其规模较小的欧洲业务或第三方代理寿险经纪业务，而是聚焦核心的美国个人财险承保引擎——以<strong>租客险（Renters）与房屋险（Homeowners）</strong>为锚点，并通过多保单交叉销售向<strong>宠物险（Pet）与车险（Car）</strong>延伸；同时在第 10 页清晰注明合并口径 SEC 财报涵盖全部业务线的方法论边界。</p>
+    <p>截至 <strong>2026 年 Q3（2026 年 9 月 30 日）</strong>，Lemonade 累计服务 <strong>3,520,555 名客户（约 352 万，同比 +23%）</strong>，较 FY2022 年末的 1,807,548 名（约 181 万）近乎翻倍，实现 <strong>15.508 亿美元（$1.55B）有效保费（IFP）</strong>，<strong>户均年保费（PPC）达 440 美元</strong>（同比 +9%，自 FY2022 的 <strong>346 美元</strong>稳步攀升）。其客群高度集中在年轻、居住在城市且首次购险的数字原住民——恰是传统综合险企长期忽视的细分市场。</p>
+
+    <h2 class="sub-title">1.2 金融需求与传统财险业的结构性痛点</h2>
+    <p>个人财险承担着基础的家庭风险转移职能：保户以可预期的固定保费，对冲盗窃、火灾、第三者责任、宠物突发医疗或交通事故带来的大额财务冲击。在数字原生险企出现前，传统保险行业长期存在三大高摩擦、高成本痛点：</p>
+    <ul>
+      <li><strong>昂贵的人工分销渠道：</strong>传统险企高度依赖专属或独立保险代理人，每年需支付占实收保费 <strong>10%–15% 的永续续期佣金</strong>。叠加电话报价与纸质核保的人工成本，年保费仅约 150–200 美元的入门级租客险几乎无利可图，代理人缺乏动力开拓年轻租客群体。</li>
+      <li><strong>割裂的旧式 IT 基础设施：</strong>数十年并购导致老牌险企的保单管理、账单与理赔数据库彼此孤立。承保往往需要数天反复人工审核，即便简单的小额财产理赔也需电话报案、人工寄送单据与数周定损等待。</li>
+      <li><strong>理赔环节的结构性利益冲突：</strong>在传统保险账目下，少赔一美元即意味着多赚一美元承保利润。保户普遍认为理赔流程不透明且充满对抗性，既损害信任，也诱发了轻微“夸大索赔”（软欺诈），迫使传统险企投入更高的人工反欺诈成本。</li>
+    </ul>
+
+    <h2 class="sub-title">1.3 Lemonade 的“客群成长（Graduation）”切入策略</h2>
+    <p>Lemonade 将低单价租客险定位为战略性的<strong>获客入口（Wedge）</strong>而非终点。借助手机端约 90 秒完成报价与出单的极简体验，Lemonade 在年轻人买房、养宠或购置高价车辆之前就率先将其转化为客户。其商业假设在于<strong>“客群毕业/升级”（Graduation）</strong>：随着客户资产增长，将其自然转化为客单价更高的房屋险、宠物险与车险多保单家庭——管理层在 <strong>2026 年 11 月 5 日 Q3 业绩电话会</strong>上披露，截至 2026 Q3 <strong>年内累计交叉销售保费已突破 1 亿美元</strong>。这套策略能否跑通，核心在于上升后的客户生命周期价值（LTV）能否覆盖数字获客成本与运营开支（详见第三、四部分）。</p>
+
+    <div class="exhibit">
+      <div class="exhibit-hdr"><span>表 1（Exhibit 1）：</span>传统代理人主导财险模式 vs. Lemonade 数字 D2C 模式对比</div>
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th style="width:18%;">业务流程维度</th>
+            <th style="width:41%;">传统代理人主导个人财险公司</th>
+            <th style="width:41%;">Lemonade 数字 D2C 模式（2022–2026）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="dim">切入客群定位</td>
+            <td>聚焦已购房及多车高净值家庭（年保费 $1,500–$3,000+）；对入门级租客险优先级极低。</td>
+            <td>聚焦数字原生年轻租客（入门单价 $150–$200；2026 Q3 整体户均 $440），瞄准多保单交叉升级。</td>
+          </tr>
+          <tr>
+            <td class="dim">分销与获客成本</td>
+            <td>专属/独立代理人收取约 10%–15% 永续续期佣金，叠加线下网点运营开支。</td>
+            <td>App/网页全线上直销，依托数字广告投放（FY2025 销售营销费用 $2.244 亿）与合同化 Synthetic Agents 增长融资。</td>
+          </tr>
+          <tr>
+            <td class="dim">投保与核保流程</td>
+            <td>电话或线下填表、数天人工核保审核、多套老旧系统数据割裂。</td>
+            <td>AI Maya 对话式分钟级出单，直接写入 Blender 统一机器学习核保与定价数据库。</td>
+          </tr>
+          <tr>
+            <td class="dim">理赔结算体验</td>
+            <td>呼叫中心报案、人工定损员复核，即便简单小额案件也需数天至数周赔付。</td>
+            <td>AI Jim 对简单低额案件秒级自动审核赔付；复杂/大额或存疑案件仍升级转交人工核赔专家。</td>
+          </tr>
+          <tr>
+            <td class="dim">激励与信任机制</td>
+            <td>承保盈余归股东（或相互制保户分红），保户普遍感知理赔存在利益对抗。</td>
+            <td>宣传年度 Giveback 将剩余保费捐给保户选定公益组织（FY2025 捐赠 $210 万，占 GEP 0.20%）以抑制软欺诈。</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="exhibit-src"><strong>日期与单位：</strong>反映截至 FY2025–2026 Q3 的行业结构与 Lemonade 公开披露（美元；%）。<strong>来源：</strong>Lemonade FY2022 &amp; FY2025 Form 10-K、2026 Q3 Form 10-Q 与业绩电话会（2026 年 11 月 5 日）、Giveback 公告（2024 年 7 月与 2025 年 7 月）及团队综合梳理。</div>
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 金融科技公司案例研究 — Lemonade, Inc. (NYSE: LMND)（中文版副本）</span>
+    <span>第 2 页 / 共 10 页</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3: SECTION 2 ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — 商业模式与金融科技评估（中文副本）</span>
+    <span>第二部分：服务机制、技术商业应用与关键伙伴</span>
+  </div>
+  <div class="page-content">
+    <h1 class="sec-title"><span class="sec-num">2.</span>服务机制、技术商业应用与关键伙伴</h1>
+
+    <h2 class="sub-title">2.1 服务如何运转：聚焦 AI 的商业应用而非底层技术设计</h2>
+    <p>Lemonade 是一家<strong>全栈持牌保险承保商</strong>（用自有资产负债表承担保单风险，而非仅做流量导流中介）。其技术架构由三层面向商业落地的系统协同组成，核心目标是压降边际服务成本并加快精算反馈闭环：</p>
+    <ul>
+      <li><strong>AI Maya（数字报价与投保助手）：</strong>替代前端线下代理人，在移动端通过对话交互采集房屋、宠物或车辆风险特征，即时给出动态报价并在数分钟内完成出单。在商业层面，Maya 消除了直销保单上的永续经纪佣金，大幅降低了年轻价格敏感客群的投保门槛。</li>
+      <li><strong>AI Jim（自动理赔初筛与结算引擎）：</strong>在 App 内直接受理报案（FNOL），自动比对保单条款并运行反欺诈风控规则，针对简单低额案件（如普通财产失窃或标准兽医账单）实现秒级零人工自动打款。但必须指出，<strong>人工核赔并未被彻底取代</strong>：重大火灾、高额伤亡或争议责任案件仍由人类理赔专家介入处理。</li>
+      <li><strong>Blender（统一数据与机器学习定价中枢）：</strong>作为公司内部统一运营底座，整合了投保交互行为、历史理赔结果、房产风险数据及车险车联网数据（2022 年收购 Metromile 获得）。相比需要跨多套老旧供应商系统拼接数据的传统险企，Blender 能够更快迭代风险定价模型、预测客户 LTV 并指导广告投放分配。</li>
+    </ul>
+
+    <div class="callout">
+      <div class="callout-title">反事实检验（Counterfactual）：技术真正改变了什么，又没能改变什么？</div>
+      如果没有 Maya、Jim 与 Blender，依靠线下代理人与呼叫中心人工承保、理赔数百万份户均仅约 440 美元的保单，在商业账面上根本无法成立。技术确实深刻改变了<strong>前端投保效率、边际理赔处理成本与颗粒度数据采集</strong>；但 AI <strong>无法</strong>阻止极端气候巨灾，无法消除宠物医疗或汽车维修通胀，也无法绕开美国各州保险局的费率审批周期——而后者正是制约盈利的硬约束。
+    </div>
+
+    <h2 class="sub-title">2.2 关键生态伙伴：风险转移与资本高效增长的支柱</h2>
+    <p>由于持牌保险业受严格偿付能力监管，Lemonade 无法仅靠软件扩张，必须深度依赖两类金融合作伙伴（见<strong>图 2</strong>）：</p>
+    <ul>
+      <li><strong>整账成数与巨灾再保险商（如 Hannover R&uuml;ck SE、MAPFRE Re）：</strong>通过比例性的<em>整账成数分保（Whole-Account Quota Share）</em>合约，Lemonade 将固定比例的总保费与赔付转移给全球再保巨头，换取分保佣金与法定资本减负，并辅以超赔（XOL）巨灾层级与限额保护。随着赔付率改善，管理层在每年 7 月 1 日续约节点下调合同成数分保比例——从 <strong>FY2023–2025H1 的约 55%</strong> 下调至 <strong>2025 年 7 月 1 日的 20%</strong> 及 <strong>2026 年 7 月 1 日的约 18%</strong>，使该成数合同名义留存比例升至约 82%（实际巨灾净敞口仍受独立 XOL 保障条款与限额约束）。</li>
+      <li><strong>Synthetic Agents（General Catalyst 与 Hannover Re 增长融资）：</strong>为破解 D2C 险企营销获客费（CAC）当期全额现金支出而保费分期赚取的错配，Lemonade 于 2023 年 6 月 28 日与 <strong>General Catalyst</strong> 签署协议（6 月 29 日发新闻稿，7 月 1 日生效）。据 2026 Q3 Form 10-Q 披露，General Catalyst 垫付 <strong>50%–80% 的合资格增长支出</strong>，合同约定回报率为 <strong>16%</strong>，以受资助批次保单回款偿还。2026 年 6 月 22 日（Form 8-K 于 6 月 24 日披露），Lemonade 与核心再保商 <strong>Hannover Re (Ireland) DAC</strong> 签署接续新业务融资协议，于 <strong>2027 年 1 月 1 日至 2028 年 12 月 31 日</strong>生效，总未偿资本上限 <strong>2.5 亿美元</strong>（2027 年上限 1.5 亿；单批垫付最高 80%、上限 2,000 万），回报上限为 <strong>max(0%, 3 年期美国国债利率) + 5.8%</strong>。合同回款结清后，后续客户 LTV 100% 永久归属 Lemonade。</li>
+    </ul>
+
+    <div class="exhibit">
+      <div class="exhibit-hdr"><span>图 2（Exhibit 2）：</span>Lemonade 业务价值、风险转移与资金流向架构图</div>
+      <img src="figures_zh/exhibit2_money_flow_cn.png" alt="Lemonade 资金流向架构图">
+      <div class="exhibit-src"><strong>日期与单位：</strong>反映截至 2026 年 Q3 的生态与融资结构（百万/十亿美元；%）。*年内交叉销售（&gt;$1 亿）引自 2026 Q3 业绩电话会（2026 年 11 月 5 日）。<strong>来源：</strong>Lemonade FY2025 Form 10-K（2026-02-25）、Hannover Re 协议 Form 8-K（2026-06-24）、Q3 2026 Form 10-Q（2026-11-05）、General Catalyst 新闻稿（2023-06-29）及 NAIC AI 示范公告。</div>
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 金融科技公司案例研究 — Lemonade, Inc. (NYSE: LMND)（中文版副本）</span>
+    <span>第 3 页 / 共 10 页</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 4: SECTION 3A ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — 商业模式与金融科技评估（中文副本）</span>
+    <span>第三部分：商业模式 — 资金流拆解与盈利驱动</span>
+  </div>
+  <div class="page-content">
+    <h1 class="sec-title"><span class="sec-num">3.</span>商业模式与竞品硬核对比</h1>
+
+    <h2 class="sub-title">3.1 追踪资金流（Follow the Money）：FY2025 经审计收入与费用桥</h2>
+    <p>在个人财险业务中，<strong>使用者与付费方为同一群体（保户）</strong>，但保户缴纳的总保费并非全部留存在保险公司账内。沿着经审计的 <strong>FY2025 Form 10-K（2026 年 2 月 25 日提交）</strong>逐层追踪，可精确还原资金流向最终亏损的完整勾稽：</p>
+    <ul>
+      <li><strong>从总保费到净营收（$10.508 亿 GEP &rarr; $7.379 亿 GAAP 总营收）：</strong>FY2025 保户共产生 <strong>10.508 亿美元</strong>总赚保费（GEP）。扣除 10-K 直接披露的 <strong>5.145 亿美元</strong>分出已赚保费（占 GEP 约 49.0%，反映 2025 上半年约 55% 与下半年 20% 成数分保及超赔分保的过渡）后，留存<strong>净已赚保费 5.363 亿美元</strong>。叠加再保商返还的<strong>分保佣金收入 1.227 亿美元</strong>、浮存金<strong>净投资收益 3,780 万美元</strong>及<strong>佣金与其他收入 4,110 万美元</strong>，合计形成 <strong>7.379 亿美元 GAAP 总营收</strong>（较 FY2024 的 5.265 亿美元同比增长 40.2%）。</li>
+      <li><strong>费用结构（$8.988 亿总费用 &rarr; <span class="nw">-$1.655 亿</span> GAAP 净亏损）：</strong>净赔付及理赔调整费用（Loss &amp; LAE, net）为 <strong>3.470 亿美元</strong>（占 5.363 亿净已赚保费的 64.7%，10-K 指标表整数列示为 65%）。最关键的是，<strong>非赔付运营费用高达 5.518 亿美元</strong>——包括<strong>销售与营销 2.244 亿美元（占营收 30.4%）</strong>、<strong>一般及行政费用 G&amp;A 1.398 亿美元（占营收 18.9%</strong>，含股权激励 SBC 与融资利息）、<strong>技术研发 9,390 万美元（占营收 12.7%）</strong>及<strong>其他保险费用 9,370 万美元（占营收 12.7%）</strong>。总营收 7.379 亿减去<strong>总费用（Total expense）8.988 亿美元</strong>得到<strong>税前亏损 <span class="nw">-$1.609 亿</span></strong>，再加<strong>所得税费用 460 万美元</strong>，精确得出 <strong><span class="nw">-$1.655 亿</span> GAAP 净亏损</strong>（全年经调整 EBITDA 为 <strong><span class="nw">-$1.181 亿</span></strong>，FY2024 为 <span class="nw">-$1.497 亿</span>）。</li>
+    </ul>
+
+    <h2 class="sub-title">3.2 严格区分规模、收入与利润：再保险调整带来的营收增速效应</h2>
+    <p>评估保险科技公司最常见的误区，是将保费规模或账面营收增速等同于盈利能力。正如<strong>图 3</strong> 所示，FY2022–2026 Q3 期间，Lemonade 的规模、营收与利润呈现剧烈背离：</p>
+    <ul>
+      <li><strong>规模近乎翻倍仍连年亏损（FY2022–FY2025）：</strong>期末有效保费 IFP（业务规模指标）从 <strong>6.251 亿美元增至 12.365 亿美元（三年增长 +97.8%，近乎翻倍）</strong>，GEP 由 4.905 亿美元升至 10.508 亿美元，GAAP 总营收从 <strong>2.567 亿美元近乎翻三倍至 7.379 亿美元（+187.5%）</strong>，但公司连年亏损（GAAP 净亏损由 <span class="nw">-$2.978 亿</span>收窄至 <span class="nw">-$1.655 亿</span>）。</li>
+      <li><strong>2026 Q3 的剧烈背离（营收 +73% vs. 规模 +34%）：</strong>2026 年 Q3，IFP 同比增 <strong>+34%</strong>（15.508 亿美元），GEP 同比增 <strong>+33%</strong>（3.641 亿美元），而 GAAP 总营收却同比暴涨 <strong>+73%</strong>（3.361 亿美元）。据 Q3 2026 Form 10-Q 披露，该营收高增由<strong>总赚保费增加 +$8,940 万</strong>与<strong>分出已赚保费减少 <span class="nw">-$6,540 万</span></strong>共同驱动（部分被分保佣金收入减少 <span class="nw">-$1,480 万</span>抵消），披露的实际分出已赚保费率由 <strong>49% 骤降至 19%</strong>（含 350 万美元旧合同结清调整）。尽管营收大涨 73%，<strong>2026 Q3 GAAP 净亏损却同比扩大至 <span class="nw">-$4,370 万</span></strong>（上年同期 <span class="nw">-$3,750 万</span>），管理层主要归因于股权激励与利息费用上升。</li>
+    </ul>
+
+    <div class="exhibit">
+      <div class="exhibit-hdr"><span>图 3（Exhibit 3）：</span>区分业务规模（IFP &amp; GEP）、GAAP 营收与盈利表现（FY2022–2026 Q3）</div>
+      <img src="figures_zh/exhibit3_volume_rev_profit_cn.png" class="compact-fig" alt="规模、营收与盈利对比图">
+      <div class="exhibit-src"><strong>日期与单位：</strong>图 A 为 FY2022–FY2025 年度实际数（百万美元；FY25 IFP $1,236.5M 柱顶按整数标 $1,237）；图 B 为截至 2026 年 9 月 30 日的 2026 Q3 同比增速（% 及百万/十亿美元）。<strong>来源：</strong>Lemonade FY2022、FY2024 &amp; FY2025 Form 10-K；Q3 2026 Form 10-Q 与股东信（2026-11-05）。</div>
+    </div>
+
+    <h2 class="sub-title">3.3 决定盈利能力的三大核心杠杆</h2>
+    <p>Lemonade 能否实现 GAAP 盈亏平衡取决于三大可量化指标：<strong>(1) 承保纪律</strong>——在约 82% 成数分保名义留存比例下（辅以超赔 XOL 保障）将毛赔付率稳于 60%–65%；<strong>(2) 获客回收效率</strong>——确保客户 LTV 足以覆盖数字广告 CAC 及合同增长融资成本（General Catalyst 16%；Hannover Re 3 年期美债 + 5.8%）；<strong>(3) 固定成本规模杠杆</strong>——通过交叉销售将户均保费推升至远高于 440 美元，摊薄固定研发（$9,390 万）与 G&amp;A（$1.398 亿）。</p>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 金融科技公司案例研究 — Lemonade, Inc. (NYSE: LMND)（中文版副本）</span>
+    <span>第 4 页 / 共 10 页</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 5: SECTION 3B ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — 商业模式与金融科技评估（中文副本）</span>
+    <span>第三部分：对标传统巨头 Progressive 与 Giveback 审视</span>
+  </div>
+  <div class="page-content">
+    <h2 class="sub-title" style="margin-top:0;">3.4 竞品硬核对比：Lemonade vs. Progressive 保险（FY2025）</h2>
+    <p>为检验 Lemonade 的 AI 架构能否建立结构性优势，我们选取美国个人财险龙头 <strong>The Progressive Corporation（NYSE: PGR）</strong>进行横向对标。据 Progressive FY2025 Form 10-K（Exhibit 13，2026 年 3 月 2 日提交）披露，Progressive 全年实现<strong>集团净签单保费（NPW）831.74 亿美元（约 $83.2B）</strong>，其中<strong>个人险（Personal Lines）NPW 达 725.58 亿美元（约 $72.6B）</strong>、期末有效保单 <strong>3,742.8 万份</strong>（个人险净已赚保费 707.78 亿；集团净已赚保费 816.61 亿）。其个人财产险业务（约 95% 为房屋及租客险 NPW）FY2025 承保利润率达 <strong>24.9%</strong>，集团全年实现 <strong>GAAP 净利润 113.08 亿美元</strong>。</p>
+
+    <div class="exhibit">
+      <div class="exhibit-hdr"><span>表 4（Exhibit 4）：</span>财务与规模对标 — Lemonade vs. Progressive（FY2025 经审计年报）</div>
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th style="width:28%;">核心指标（FY2025）</th>
+            <th style="width:24%;" class="num">Lemonade (LMND)</th>
+            <th style="width:25%;" class="num">Progressive (PGR)</th>
+            <th style="width:23%;">核心对比结论</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="dim">净签单保费（同口径规模）<sup>1</sup></td>
+            <td class="num">$7.635 亿 NPW<br>（IFP $12.365 亿；GEP $10.508 亿）</td>
+            <td class="num">$831.74 亿（集团）<br>（$725.58 亿 个人险分部）</td>
+            <td>同口径 NPW 为 Lemonade 的 <strong>约 108.9 倍</strong>（集团）/ <strong>95.0 倍</strong>（个人险）。</td>
+          </tr>
+          <tr>
+            <td class="dim">净已赚保费（NPE / NEP）</td>
+            <td class="num">$5.363 亿 NEP<br>（总营收 $7.379 亿）</td>
+            <td class="num">$816.61 亿（集团）<br>（$707.78 亿 个人险分部）</td>
+            <td>Lemonade 已赚保费底座仍远不足以摊薄固定研发与 G&amp;A。</td>
+          </tr>
+          <tr class="highlight-row">
+            <td class="dim">赔付及理赔费用率<sup>2</sup></td>
+            <td class="num">64% 毛赔付 / 65% 净赔付<br>（未舍入 64.7%，团队计算）</td>
+            <td class="num">65.9%<br>（集团及个人险净口径）</td>
+            <td>披露值同处 60%–65% 区间，但两家险种组合差异显著。</td>
+          </tr>
+          <tr class="warn-row">
+            <td class="dim">费用负担（非同一核算口径）<sup>3</sup></td>
+            <td class="num"><strong>占总营收 74.8%</strong><br>（占 GEP 52.5%；$5.518 亿）</td>
+            <td class="num"><strong>21.6%（个人险分部）</strong><br>（集团承保费用率 21.5%）</td>
+            <td>口径虽非严格一致，但 Lemonade 费用与获客底座显著更重。</td>
+          </tr>
+          <tr>
+            <td class="dim">&nbsp;&nbsp;&bull; 费用细项拆分</td>
+            <td class="num">营销 30.4% | 研发 12.7%<br>G&amp;A 18.9% | 其他险费 12.7%</td>
+            <td class="num">由 $708 亿–$817 亿 NPE 摊薄<br>（个人险含佛州抵扣 1.7 pts）</td>
+            <td>AI 降低了单笔理赔人工，但降不了竞价广告 CAC 与固定研发。</td>
+          </tr>
+          <tr class="highlight-row">
+            <td class="dim">盈利能力（FY2025）</td>
+            <td class="num"><strong><span class="nw">-$1.655 亿</span> GAAP 净亏</strong><br>（净利率 <span class="nw">-22.4%</span>；EBITDA <span class="nw">-$1.181 亿</span>）</td>
+            <td class="num"><strong>+$113.08 亿集团净利润</strong><br>（集团 CR 87.4% / 个人险 87.5%）</td>
+            <td>巨头凭借严苛赔付控制 + 极致规模费用效率实现高盈利。</td>
+          </tr>
+          <tr>
+            <td class="dim">分销与资本结构</td>
+            <td>100% 线上 D2C；约 18%–20% 成数+XOL；GC 与 Hannover Re 融资</td>
+            <td>线上直销 + 代理全渠道；自有雄厚资本金与巨额浮存金</td>
+            <td>Progressive 内部资金自给，无需外部获客融资回报成本。</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="exhibit-src">
+        <strong>日期与单位：</strong>截至 2025 年 12 月 31 日止会计年度（美元；%）。<strong>来源：</strong>Lemonade FY2025 Form 10-K（2026-02-25）；Progressive FY2025 Form 10-K Exhibit 13（2026-03-02）。<br>
+        <strong>跨公司可比性脚注：</strong><sup>1</sup>规模倍数采用双方 FY2025 全年净签单保费（NPW）同口径对比，避免混用期末存量 IFP 与全年流量 NPW。<sup>2</sup>依 Lemonade 10-K 定义，毛赔付率（64%）与净赔付率（官方整数列示 65%；团队按 $347.0M &divide; $536.3M 计算未舍入值 64.7%）均含 LAE，但两家承保组合不同（Progressive 以个人车险为主，Lemonade 偏重租客/房屋/宠物险）。<sup>3</sup>费用率口径并<em>非</em>完全一致：Progressive 的 21.6% 个人险承保费用率以净已赚保费为分母、分子扣除部分费用收入且包含佛罗里达州保单持有人抵扣带来的 1.7 个百分点影响；Lemonade 的 52.5%（占 GEP）与 74.8%（占总营收）涵盖集团全口径 GAAP 非赔付费用（含 G&amp;A、SBC 与融资利息）。
+      </div>
+    </div>
+
+    <h2 class="sub-title">3.5 核心诊断发现：运营规模与费用负担主导了盈利差距</h2>
+    <p>表 4 清晰指出了真正的盈利症结。FY2022 Lemonade 年度毛赔付率高达 <strong>90%</strong> 时，市场质疑其精算能力不无道理；而到 FY2025，其 <strong>64% 毛赔付率 / 65% 净赔付率（未舍入 64.7%）</strong>已步入与 Progressive 个人险净口径 <strong>65.9%</strong> 相近的 60%–65% 区间（虽然两家险种组合不同，不能简单断言“达到同等承保准确率”，但已确证显著改善）。导致 Lemonade 仍亏损 <span class="nw">-$1.655 亿</span>的主因，在于<strong>偏小体量下沉重的费用与获客负担</strong>：FY2025 销售营销支出达 2.244 亿美元（占营收 30.4%），技术研发与 G&amp;A 合计 2.337 亿美元（占营收 <strong>31.7%</strong>）。即便充分考虑与 Progressive 21.6% 承保费用率之间的会计口径差异，自动化机器人本身仍无法消除竞价数字 CAC 与跨州固定研发开支。</p>
+
+    <div class="callout navy">
+      <div class="callout-title">区分公司宣传口径与独立证据：对“Giveback 慈善回馈”叙事的客观审视</div>
+      Lemonade 宣传年度 <strong>Giveback</strong>（将剩余资金捐给保户选定公益机构）可消除险企与保户的利益冲突并抑制软欺诈。然而据 2024 年 7 月 18 日与 2025 年 7 月 14 日官方公告，Lemonade 2024 年捐赠 <strong>2,112,608 美元</strong>（43 家机构）、2025 年捐赠 <strong>2,104,557 美元</strong>（45 家机构；累计超 1,200 万美元）——仅占 <strong>FY2025 GEP（$10.508 亿）的 0.20%</strong>，且 2026 年中部分机制转向定向季度拨款。Giveback 是高效的低成本行为营销工具，但相对于 <span class="nw">-$1.655 亿</span> GAAP 亏损与 $2.244 亿营销开支，其财务权重微乎其微。
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 金融科技公司案例研究 — Lemonade, Inc. (NYSE: LMND)（中文版副本）</span>
+    <span>第 5 页 / 共 10 页</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 6: SECTION 4A ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — 商业模式与金融科技评估（中文副本）</span>
+    <span>第四部分：截至 2026 Q3 的业绩证据评估</span>
+  </div>
+  <div class="page-content">
+    <h1 class="sec-title"><span class="sec-num">4.</span>证据检验、核心风险、监管环境与综合评估</h1>
+
+    <h2 class="sub-title">4.1 截至 2026 Q3 的积极业绩证据</h2>
+    <p>截至 <strong>2026 年 Q3（Form 10-Q 与致股东信于 2026 年 11 月 5 日发布）</strong>的带日期披露表明，Lemonade 较上市初期已实现实质性运营改善：</p>
+    <ul>
+      <li><strong>连续 12 季保费加速增长：</strong>2026 年 Q3 创下连续 12 季 IFP 增速加快纪录，达 <strong>15.508 亿美元（$1.55B，同比 +34%）</strong>，由约 23% 的客户增长（3,520,555 人）和 9% 的户均保费提升（$440）共同拉动。管理层于 2026 年 11 月 5 日 Q3 业绩电话会上披露，年内交叉销售保费已超 <strong>1 亿美元</strong>，且 2026 年中个人车险同比增速超 60%。</li>
+      <li><strong>跨年度赔付率大幅压降：</strong>借助更严核保门槛、各州费率上调批复及 Blender 模型迭代，年度毛赔付率累计下降 <strong>26 个百分点</strong>——从 <strong>FY2022 的 90%</strong> 降至 <strong>FY2023 的 85%</strong>、<strong>FY2024 的 73%</strong> 与 <strong>FY2025 的 64%</strong>，单季更在 <strong>2025 Q4 探底至 52%</strong>、<strong>2026 Q2 维持 60%</strong>。</li>
+      <li><strong>临近非 GAAP 经营拐点：</strong>年度经调整 EBITDA 亏损由 <span class="nw">-$2.251 亿</span>（FY22）稳步收窄至 <span class="nw">-$1.726 亿</span>（FY23）、<span class="nw">-$1.497 亿</span>（FY24）与 <span class="nw">-$1.181 亿</span>（FY25）。Q3 2026 股东信重申预计 <strong>2026 Q4 首次实现单季经调整 EBITDA 转正（+$500 万至 +$900 万，管理层预测）</strong>，管理层并在 11 月 5 日业绩电话会上重申 2027 全年经调整 EBITDA 转正目标。</li>
+    </ul>
+
+    <h2 class="sub-title">4.2 反向警示证据：承保周期波动与非 GAAP / GAAP 盈利鸿沟</h2>
+    <p>对 Q3 2026 财报与股东信附录进行独立复核，暴露出两项不可忽视的警示信号：</p>
+    <ul>
+      <li><strong>理赔通胀抬头与天气敏感度未消：</strong>继 2026 Q2 降至 60% 后，Lemonade 总毛赔付率在 <strong>2026 Q3 反弹至 65%</strong>（高于 2025 Q3 的 62%）。据 Q3 2026 股东信附录，<strong>剔除全部巨灾（ex-CAT）的毛赔付率</strong>由上年同期的 <strong>56% 升至 63%</strong>，而进一步剔除理赔费用及前期准备金变动的 <strong>Attritional 毛赔付率</strong>则由 <strong>56% 升至 60%</strong>；分险种看，<strong>宠物险毛赔付率由 69% 跃升至 75%</strong>——管理层于 11 月 5 日业绩电话会将其归因于兽医医疗成本上涨，叠加欧洲天气巨灾冲击。回顾 <strong>2024 Q1–Q2（79%）</strong> 与 <strong>2025 Q1（78%）</strong> 野火及极端天气峰值，AI 核保无法免疫气象巨灾与行业通胀。</li>
+      <li><strong>经调整 EBITDA 掩盖了扩大的 GAAP 净亏损：</strong>尽管管理层强调 2026 Q4E 经调整 EBITDA 转正，但<strong>该指标剔除了股权激励（SBC）与增长融资利息等真实持续支出</strong>。因此即便 2026 Q3 经调整 EBITDA 改善至 <span class="nw">-$2,040 万</span>（2025 Q3 为 <span class="nw">-$2,560 万</span>），<strong>2026 Q3 GAAP 净亏损却同比扩大至 <span class="nw">-$4,370 万</span></strong>（上年同期 <span class="nw">-$3,750 万</span>）。将非 GAAP 指标等同于可持续股东盈利仍为时尚早。</li>
+    </ul>
+
+    <div class="exhibit">
+      <div class="exhibit-hdr"><span>图 5（Exhibit 5）：</span>季度毛赔付率（%）与经调整 EBITDA（百万美元）走势图（2024 Q1–2026 Q4E）</div>
+      <img src="figures_zh/exhibit5_quarterly_trajectory_cn.png" class="tall-fig" alt="季度毛赔付率与经调整EBITDA走势图">
+      <div class="exhibit-src"><strong>日期与单位：</strong>2024 Q1–2026 Q3 为实际披露季报数据，2026 Q4E 为管理层指引（%；百万美元）。*2026 Q4E 经调整 EBITDA（+$500万至+$900万；以中值 $700 万配区间误差线绘制）显式标注为<strong>前瞻性管理层预测</strong>。Progressive 65.9% 虚线为 <strong>FY2025 个人险净赔付及理赔费用率参考值</strong>（不同险种结构与净口径）。<strong>来源：</strong>Lemonade Q1–Q3 2026 Form 10-Q 与股东信（截至 2026-11-05）；Progressive FY2025 Form 10-K（2026-03-02）。</div>
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 金融科技公司案例研究 — Lemonade, Inc. (NYSE: LMND)（中文版副本）</span>
+    <span>第 6 页 / 共 10 页</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 7: SECTION 4B ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — 商业模式与金融科技评估（中文副本）</span>
+    <span>第四部分：核心商业风险与 AI 监管约束</span>
+  </div>
+  <div class="page-content">
+    <h2 class="sub-title" style="margin-top:0;">4.3 四大核心运营与财务风险</h2>
+    <p>审视 Lemonade 从高增长挑战者向自我造血险企的转型过程，有四类相互交织的结构性风险直接威胁其利润率与资本充足率：</p>
+
+    <div class="two-col">
+      <div>
+        <p><strong>1. 下调成数分保后名义留存比例上升：</strong>将整账成数分保比例从约 55% 砍至 20%（2025 年 7 月）及 <strong>约 18%（2026 年 7 月）</strong>，在温和天气季度显著增厚自留营收。尽管实际巨灾净敞口仍受独立超赔（XOL）层级与限额约束，但在该成数合同下 <strong>约 82% 的名义留存比例</strong>意味着严重野火、风暴或欧洲洪灾发生时，利润表与法定盈余资本波动将明显放大。</p>
+        <p><strong>2. 理赔通胀跑赢监管调价审批：</strong>不同于可随时提价的软件公司，持牌险企必须逐州申报费率调整。正如 2026 Q3 剔除全部巨灾毛赔付率由 56% 跳升至 63%（Attritional 56% &rarr; 60%；宠物险 69% &rarr; 75%）所示，兽医与维修通胀在长达数月的州保险局审批滞后期内持续挤压承保利润。</p>
+      </div>
+      <div>
+        <p><strong>3. 线上获客竞价与合同融资成本敏感性：</strong>维持 30%+ IFP 增速在 FY2025 消耗了 <strong>2.244 亿美元营销费用</strong>（占营收 30.4%），车房险数字广告竞价激烈。尽管 General Catalyst（50%–80% 垫付、16% 合同回报）及 Hannover Re 2027–2028 协议（最高 $2.5 亿、回报上限 max(0%, 3 年期美债) + 5.8%）避免股权稀释，但融资利息直接扩大 GAAP 亏损，并使未来获客资金成本受美债利率波动影响。</p>
+        <p><strong>4. 传统巨头的数字化追平：</strong>Lemonade 早期移动体验护城河收窄。Progressive、GEICO 与 State Farm 均已上线极速手机报价、车联网 App 与 AI 拍照定损，同时坐拥约 21%–25% 承保费用率与雄厚投资浮存金（Progressive FY2025 净利润 113.08 亿美元）。</p>
+      </div>
+    </div>
+
+    <h2 class="sub-title">4.4 监管环境：州级保险准入叠加算法治理新规</h2>
+    <p>由于 Lemonade 同时涉足强监管金融产品（个人财险）与自动化 AI 决策，它正面临双重监管框架的成本与合规约束：</p>
+    <ul>
+      <li><strong>碎片化的美国 50 州费率与偿付能力监管（State DOIs）：</strong>美国保险业由 50 个州级保险局分别监管。向高客单价车险与房屋险扩张要求维持严格的州级风险资本（RBC）比率——在成数再保降至约 18% 后资本占用进一步提高——同时在加州、纽约等严管大州面临漫长的费率事先审批周期。</li>
+      <li><strong>NAIC《保险业 AI 系统示范公告》（2023–2026）：</strong>美国全国保险监督官协会（NAIC）于 2023 年 12 月通过该公告，截至 <strong>2025–2026 年已被近 30 个美国司法辖区采纳实施</strong>。公告明确将现行<em>反不公平交易</em>与<em>反不公平歧视</em>法律严格延伸至全自动决策（<strong>AI Maya</strong> 报价、<strong>AI Jim</strong> 自动赔付）及 AI 辅助决策（<strong>Blender</strong> 核保定价）。险企必须建立跨法务、精算与数据科学的正式 <strong>AI 系统治理计划（AIS Program）</strong>，开展持续偏见与公平性测试、管控第三方数据供应商并保留完整审计追踪记录。</li>
+      <li><strong>更严苛的州级算法专项法规（科罗拉多州与纽约州）：</strong>关键市场叠加了更高门槛：科罗拉多州依据 <strong>SB21-169</strong> 推行的外部消费者数据与算法治理规则，以及纽约州金融服务局 <strong>NYDFS 2024 年第 7 号通函（Circular Letter No. 7）</strong>，均要求使用非传统行为或生活方式数据定价的险企自证算法变量不会构成对受保护群体的“代理歧视（Proxy Discrimination）”。</li>
+    </ul>
+
+    <div class="callout crimson">
+      <div class="callout-title">战略级监管启示：可解释性要求 vs. 黑箱算法迭代速度</div>
+      像 Blender 这类机器学习模型的定价优势，很大程度上来自捕捉细微的非传统行为变量。但在 NAIC AI 示范公告及科罗拉多/纽约反代理歧视新规下，难以解释的“黑箱”特征面临更高的费率申报驳回与合规审查风险。这不仅削弱了 Lemonade 在车险与房屋险等复杂险种上的迭代速度优势，还额外增加了固定法务、精算与模型审计开支——进一步强化了第三部分指出的费用压力。
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 金融科技公司案例研究 — Lemonade, Inc. (NYSE: LMND)（中文版副本）</span>
+    <span>第 7 页 / 共 10 页</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 8: SECTION 4C ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — 商业模式与金融科技评估（中文副本）</span>
+    <span>第四部分：风险评估矩阵与可持续性结论</span>
+  </div>
+  <div class="page-content">
+    <h2 class="sub-title" style="margin-top:0;">4.5 综合风险与商业模式可持续性矩阵</h2>
+    <p><strong>表 6（Exhibit 6）</strong>汇总了 Lemonade 五大核心结构性挑战的财务传导机制、严重程度以及 2027–2028 年可验证的关键检验指标：</p>
+
+    <div class="exhibit">
+      <div class="exhibit-hdr"><span>表 6（Exhibit 6）：</span>风险、监管与商业模式可持续性评估矩阵（截至 2026 年 11 月）</div>
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th style="width:19%;">风险 / 约束维度</th>
+            <th style="width:32%;">向财务报表的传导机制</th>
+            <th style="width:10%;">严重程度</th>
+            <th style="width:39%;">2027–2028 可持续性验证标准（Proof Points）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="dim">名义留存比例上升（约 18% 成数分保）</td>
+            <td>成数合同名义留存约 82%（实际巨灾敞口仍受独立 XOL 层级/限额约束），大型天气事件利润与 RBC 波动加大。</td>
+            <td><span class="badge badge-high">高（High）</span></td>
+            <td>在遭遇重大巨灾年份时，维持全年毛赔付率 &le; 65% 并守住法定 RBC 资本充足率，无需紧急股权增发。</td>
+          </tr>
+          <tr>
+            <td class="dim">非赔付费用与合同融资重负</td>
+            <td>FY25 非赔付费用达 $5.518 亿（占营收 74.8%），叠加 SBC 与合同融资成本（GC 16% / Hannover Re 美债+5.8%）令 26Q3 GAAP 净亏扩大至 <span class="nw">-$4,370 万</span>。</td>
+            <td><span class="badge badge-high">高（High）</span></td>
+            <td>借低 CAC 内部交叉销售将户均保费推升至 $550+，大幅压降非赔付费用占 GEP 比重并控制 SBC 稀释。</td>
+          </tr>
+          <tr>
+            <td class="dim">理赔通胀与州级费率审批滞后</td>
+            <td>兽医与维修通胀（26Q3 剔除巨灾 56% &rarr; 63%；Attritional 56% &rarr; 60%；宠物险 69% &rarr; 75%）跑赢州保险局审批。</td>
+            <td><span class="badge badge-medhigh">中高</span></td>
+            <td>在宠物、房屋与车险领域展现更敏捷的多州前瞻性调价申报能力，使 Attritional 赔付率稳居 60% 附近或以下。</td>
+          </tr>
+          <tr>
+            <td class="dim">NAIC 与各州 AI 算法公平合规</td>
+            <td>近 30 州采纳 NAIC 公告及科罗拉多/纽约新规，强制要求 AIS 治理、反歧视审计与变量可解释性。</td>
+            <td><span class="badge badge-med">中（Med）</span></td>
+            <td>顺利通过州级市场行为与算法偏见检查，同时不丧失 Blender 的承保定价效力或拖慢车/房险扩张。</td>
+          </tr>
+          <tr>
+            <td class="dim">传统巨头数字化追平</td>
+            <td>Progressive（集团 CR 87.4% / 个人险 87.5%；个人险承保费用率 21.6%）补齐数字体验，并拥约 95–109 倍 NPW 规模优势。</td>
+            <td><span class="badge badge-medhigh">中高</span></td>
+            <td>在不陷入高价广告军备竞赛的前提下，守住年轻租客升级购置高价值房屋险与车险时的客户留存率。</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="exhibit-src"><strong>日期与范围：</strong>本小组截至 2026 年 11 月的风险评估，依据 FY2022–2026 Q3 SEC 财报、NAIC 监管动态及 Progressive FY2025 Form 10-K 基准综合形成。</div>
+    </div>
+
+    <div class="verdict-box">
+      <h3>4.6 最终评估结论：Lemonade 的商业模式能否成功？</h3>
+      <p>回到本文核心研究问题——<em>Lemonade 如何利用金融科技服务客户、赚取收入或降低成本，并维持其商业模式的可持续性</em>——基于带日期实证数据的判断清晰而克制：<strong>Lemonade 的商业模式作为一家盈利的中型数字保险公司“有条件可行”，但绝非其 IPO 时代所描绘的高利润率、轻资产“AI 科技垄断”。</strong></p>
+      <p><strong>技术已经证明的价值：</strong>Lemonade 成功借 AI Maya、AI Jim 与 Blender 打通了传统险企无暇顾及的年轻低单价市场，无需支付永续代理人佣金即累积 352 万客户，并将年度毛赔付率压缩 <strong>26 个百分点（FY2022 的 90% &rarr; FY2025 的 64%）</strong>，使披露赔付率步入与规模化传统巨头 Progressive（个人险净赔付及理赔费用率 65.9%）相近的 60%–65% 区间（尽管两家险种组合存在显著差异）。</p>
+      <p><strong>GAAP 盈利尚未跑通的根源：</strong>技术并未改写保险业重资本的底层规律。与 Progressive 的对标表明，Lemonade 的核心约束已转向<strong>运营规模与获客经济学</strong>：其全集团非赔付运营费用（5.518 亿美元，占 GEP 52.5%、占总营收 74.8%）构成显著重于 Progressive 个人险 21.6% 承保费用率的开销负担（即便充分考虑会计口径差异）。与此同时，2026 Q3 高达 +73% 的账面营收增速源于总赚保费增长（+$8,940 万）与实际分出率骤降（49% &rarr; 19%）的共同推动，同期 GAAP 净亏损反而同比扩大至 <span class="nw">-$4,370 万</span>，哪怕管理层预计 2026 Q4E 实现首次经调整 EBITDA 转正（+$500 万至 +$900 万）。</p>
+      <p><strong>长期可持续的三大必要条件（2027–2028）：</strong>Lemonade 唯有<strong>同时满足以下三项检验</strong>，才能从非 GAAP 拐点真正迈向可持续 GAAP 盈利：<strong>(1) 承保韧性</strong>——在约 82% 成数分保名义留存比例下（配合独立 XOL 保护）经历重大巨灾周期仍守住 60%–65% 赔付率；<strong>(2) 交叉销售规模杠杆</strong>——以快于数字 CAC 及合同融资成本（General Catalyst 16%；Hannover Re 3 年期美债 + 5.8%）侵蚀的速度，将 352 万客群转化为高客单价多保单家庭；<strong>(3) GAAP 费用纪律</strong>——收紧股权激励与 AI 合规开销，推动 GAAP 净利润向经调整 EBITDA 收敛。若三者齐备，Lemonade 有望在美国数字财险细分赛道确立稳健盈利地位；若巨灾或获客通胀打断进程，其偏小的规模底座使其容错空间远低于 Progressive 等传统巨无霸。</p>
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 金融科技公司案例研究 — Lemonade, Inc. (NYSE: LMND)（中文版副本）</span>
+    <span>第 8 页 / 共 10 页</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 9: REFERENCES ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — 商业模式与金融科技评估（中文副本）</span>
+    <span>参考文献（References）</span>
+  </div>
+  <div class="page-content">
+    <h1 class="sec-title">参考文献（References）</h1>
+    <p style="font-size:8.0pt; color:#4B5563; margin-bottom:4.5pt;">本报告全部事实陈述、财务序列与监管框架均基于带日期的一手 SEC 申报文件、竞品年报、官方监管文献及独立行业媒体报道，正文中严格区分了公司宣称口径与小组独立结论（文献保留原始英文出处及精确 SEC 提交日期以便核验）。</p>
+
+    <div class="ref-cat">一、 公司一手披露文件 — Lemonade, Inc.（SEC 申报、公告与业绩电话会）</div>
+    <ul class="ref-list">
+      <li>Lemonade, Inc. (2026, February 25). <em>Annual Report on Form 10-K for the Fiscal Year Ended December 31, 2025</em> (Accession No. 0001691421-26-000016). U.S. SEC EDGAR. https://www.sec.gov/edgar/browse/?CIK=0001691421</li>
+      <li>Lemonade, Inc. (2025, February 26). <em>Annual Report on Form 10-K for the Fiscal Year Ended December 31, 2024</em> (Accession No. 0001691421-25-000031). U.S. SEC EDGAR.</li>
+      <li>Lemonade, Inc. (2023, March 3). <em>Annual Report on Form 10-K for the Fiscal Year Ended December 31, 2022</em>. U.S. SEC EDGAR.</li>
+      <li>Lemonade, Inc. (2026, November 5). <em>Form 10-Q for the Quarterly Period Ended September 30, 2026</em>, and <em>Q3 2026 Shareholder Letter (Form 8-K, Exhibit 99.1; 含附录赔付率拆分)</em>. U.S. SEC EDGAR / Lemonade Investor Relations.</li>
+      <li>Lemonade, Inc. (2026, November 5). <em>Q3 2026 Earnings Conference Call Transcript</em>（含管理层关于年内交叉销售超 $1 亿、2027 全年经调整 EBITDA 预期及兽医医疗通胀陈述）. Lemonade Investor Relations.</li>
+      <li>Lemonade, Inc. (2026, July 29; 2026, August 4). <em>Q2 2026 Shareholder Letter（2026 年 7 月 29 日发布）</em> and <em>Q2 2026 Form 10-Q（2026 年 8 月 4 日提交）</em>. U.S. SEC EDGAR / Lemonade Investor Relations.</li>
+      <li>Lemonade, Inc. (2026, June 24). <em>Current Report on Form 8-K: New Business Financing Agreement with Hannover Re (Ireland) DAC（2026-06-22 签署；2027-01-01 至 2028-12-31 生效）</em>. U.S. SEC EDGAR.</li>
+      <li>Lemonade, Inc. (2024, July 18; 2025, July 14). <em>Annual Giveback Announcements</em>（2024 年向 43 家机构捐赠 $2,112,608；2025 年向 45 家机构捐赠 $2,104,557）. https://www.lemonade.com/giveback</li>
+      <li>Lemonade, Inc. &amp; General Catalyst. (2023, June 29). <em>Lemonade and General Catalyst Announce Synthetic Agents Program</em> [新闻稿；协议 2023-06-28 签署，2023-07-01 生效]. Business Wire.</li>
+    </ul>
+
+    <div class="ref-cat">二、 对标竞品披露文件 — The Progressive Corporation</div>
+    <ul class="ref-list">
+      <li>The Progressive Corporation. (2026, March 2). <em>Annual Report on Form 10-K for the Fiscal Year Ended December 31, 2025 (including Exhibit 13 Annual Financial Report)</em>（集团 NPW $83,174M、NPE $81,661M、净利润 $11,308M、CR 87.4%；个人险 NPW $72,558M、NPE $70,778M、保单 37.428M、Loss &amp; LAE 65.9%、UW 费用率 21.6% 含佛州抵扣 1.7 pts、CR 87.5%；个人财产险承保利润率 24.9%）. U.S. SEC EDGAR / Progressive Investor Relations.</li>
+    </ul>
+
+    <div class="ref-cat">三、 官方监管文献与 AI 治理规范</div>
+    <ul class="ref-list">
+      <li>National Association of Insurance Commissioners (NAIC). (2023, December 4). <em>NAIC Model Bulletin: Use of Artificial Intelligence Systems by Insurers</em>（及 2025–2026 覆盖近 30 个美国司法辖区的各州采纳追踪）. https://content.naic.org</li>
+      <li>Colorado Division of Insurance. (2023–2025). <em>Governance and Risk Management Framework Requirements for Insurers’ Use of External Consumer Data and Information Sources (ECDIS), Algorithms, and Predictive Models (SB21-169)</em>. DORA, State of Colorado.</li>
+      <li>New York State Department of Financial Services (NYDFS). (2024, July 11). <em>Insurance Circular Letter No. 7 (2024): Use of Artificial Intelligence Systems and External Consumer Data and Information Sources in Insurance Underwriting and Pricing</em>. State of New York.</li>
+    </ul>
+
+    <div class="ref-cat">四、 独立财经媒体与保险行业研究</div>
+    <ul class="ref-list">
+      <li>Insurance Journal. (2026, November). <em>Lemonade Posts 12th Straight Quarter of Accelerating IFP Growth in Q3 2026 as Net Loss Widens on SBC and Interest Costs</em>. Wells Media Group.</li>
+      <li>Reinsurance News. (2025, July; 2026, June, July &amp; November). <em>Coverage of Lemonade’s Quota-Share Reductions (20% in Jul 2025; ~18% in Jul 2026), Hannover Re $250M New Business Financing Agreement, and Q3 2026 Results</em>.</li>
+      <li>Forbes. (2026, mid-year). <em>Coverage of Lemonade’s Evolution from Annual Broad Giveback Distributions Toward Targeted Quarterly Impact Grants</em>.</li>
+    </ul>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 金融科技公司案例研究 — Lemonade, Inc. (NYSE: LMND)（中文版副本）</span>
+    <span>第 9 页 / 共 10 页</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 10: GENAI DISCLOSURE & DEFINITIONS ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — 商业模式与金融科技评估（中文副本）</span>
+    <span>生成式 AI 使用披露与核心口径注释</span>
+  </div>
+  <div class="page-content">
+    <h1 class="sec-title">生成式 AI 使用披露与方法论注释</h1>
+
+    <h2 class="sub-title">A. 生成式 AI 使用披露（Generative AI Usage Disclosure）</h2>
+    <div class="callout navy">
+      <div class="callout-title">透明度声明（依据 EF5560 证据与评估标准）</div>
+      <p style="margin-bottom:3.5pt;">本小组在项目中将生成式 AI 工具用于四项边界清晰的辅助环节：(1) 对照课程评分框架搭建 10 页报告结构提纲；(2) 初步检索与整理 Lemonade（FY2022–2026 Q3）、Progressive（FY2025）及 NAIC 监管公开线索；(3) 编写 Python / Matplotlib 脚本生成图 2、图 3 与图 5；(4) 进行英文学术表达润色与中文审阅副本翻译。</p>
+      <p style="margin-bottom:0;"><strong>核验责任声明：</strong>所有商业判断与最终结论均由小组成员独立负责。文中全部财务数字、GAAP/非 GAAP 调节项、合同融资公式、SEC 提交日期及跨公司计算均已逐项对照 SEC EDGAR 原始 Form 10-K/10-Q/8-K 文件（LMND 与 PGR）、官方业绩电话会记录及 NAIC 官方文献完成复核。</p>
+    </div>
+
+    <h2 class="sub-title">B. 核心指标定义、范围说明与显式标注的推算/预测值</h2>
+    <p style="font-size:8.4pt;">为严格区分公司原始披露数据、团队自行推算比率以及前瞻性管理层预测，<strong>附表 A1</strong> 集中列出全文使用的核心指标口径：</p>
+
+    <div class="exhibit" style="margin-top:3.5pt;">
+      <div class="exhibit-hdr"><span>附表 A1（Table A1）：</span>核心指标定义、团队推算项与管理层预测标注表</div>
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th style="width:22%;">术语 / 指标</th>
+            <th style="width:18%;">数据属性分类</th>
+            <th style="width:60%;">精确定义与方法论说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="dim">有效保费（IFP）与净签单保费（NPW）</td>
+            <td>公司披露运营与财务指标</td>
+            <td>IFP 为期末全部有效保单年化总保费（FY25 为 $12.365 亿；26Q3 为 $15.508 亿），属规模指标而<strong>非</strong> GAAP 营收。表 4 同口径规模倍数采用 FY2025 全年 NPW（Lemonade $7.635 亿 vs. Progressive 集团 $831.74 亿 / 个人险 $725.58 亿）。</td>
+          </tr>
+          <tr>
+            <td class="dim">毛/净/剔除巨灾与 Attritional 赔付率</td>
+            <td>SEC 披露比率（10-K / 附录）+ 团队计算</td>
+            <td>依 10-K 定义，毛赔付率（FY25 为 64%）与净赔付率（官方整数 65%；团队计算未舍入值 64.7% = $347.0M &divide; $536.3M）均含 LAE。Q3 2026 股东信附录显示：剔除全部巨灾毛赔付率 56% &rarr; 63%，另剔除 LAE 与前期准备金变动的 Attritional 毛赔付率 56% &rarr; 60%（宠物险 69% &rarr; 75%）。</td>
+          </tr>
+          <tr>
+            <td class="dim">FY2025 分出已赚保费</td>
+            <td><strong>Form 10-K 直接披露</strong></td>
+            <td>FY2025 分出已赚保费 <strong>$5.145 亿（占 $10.508 亿 GEP 的 49%）</strong>由 10-K 直接披露（GEP $10.508 亿 − 分出 $5.145 亿 = $5.363 亿 NEP）。Q3 2026 10-Q 披露实际分出已赚保费率由 49% 降至 19%（含 $350 万旧合同结清调整）。</td>
+          </tr>
+          <tr>
+            <td class="dim">FY2025 非赔付运营费用率</td>
+            <td><strong>团队计算值</strong>（基于 10-K）</td>
+            <td>合计 FY2025 其他保险费用（$9,370 万）+ 销售营销（$2.244 亿）+ 技术研发（$9,390 万）+ G&amp;A（$1.398 亿）= <strong>$5.518 亿</strong>，占 <strong>GAAP 总营收（$7.379 亿）的 74.8%</strong> 或 <strong>GEP（$10.508 亿）的 52.5%</strong>。与 Progressive 21.6% 个人险承保费用率（NPE 分母、净费用收入、含佛州抵扣 1.7 pts）并非同一口径。</td>
+          </tr>
+          <tr>
+            <td class="dim">经调整 EBITDA vs. GAAP 净亏损</td>
+            <td>非 GAAP vs. GAAP 披露对比</td>
+            <td>经调整 EBITDA 剔除利息（含增长融资）、税项、折旧摊销与 SBC。FY22–FY25 分别为 <span class="nw">-$225.1M</span>、<span class="nw">-$172.6M</span>、<span class="nw">-$149.7M</span>、<span class="nw">-$118.1M</span>。26Q3 经调整 EBITDA（<span class="nw">-$20.4M</span>）与 GAAP 净亏损（<span class="nw">-$43.7M</span>）背离源于 SBC 与利息支出增加。</td>
+          </tr>
+          <tr>
+            <td class="dim">Synthetic Agents 合同融资条款</td>
+            <td>SEC 披露合同条款（10-Q &amp; 8-K）</td>
+            <td>General Catalyst（2023-06-28 签署）：垫付 50%–80% 增长支出，合同回报率 16%。Hannover Re（2026-06-24 Form 8-K；2027-01-01 至 2028-12-31 生效）：总额度最高 $2.5 亿（2027 上限 $1.5 亿），单批最高垫付 80%（上限 $2,000 万），回报上限 max(0%, 3 年期美债) + 5.8%。</td>
+          </tr>
+          <tr>
+            <td class="dim">2026 Q4E 经调整 EBITDA（+$500万至+$900万）</td>
+            <td><strong>管理层预测 / 指引</strong></td>
+            <td>2026 年 11 月 5 日 Q3 股东信重申的前瞻性目标区间；图 5 中以斜线柱标注为预测值。合并 SEC 财报另含小比例欧洲财险及代理寿险佣金。</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="exhibit-src"><strong>日期：</strong>2026 年 11 月。<strong>来源：</strong>Lemonade FY2022–FY2025 Form 10-K、Form 8-K（2026-06-24）、Q3 2026 Form 10-Q / 股东信（2026-11-05）及 Progressive FY2025 Form 10-K（2026-03-02）。</div>
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 金融科技公司案例研究 — Lemonade, Inc. (NYSE: LMND)（中文版副本）</span>
+    <span>第 10 页 / 共 10 页</span>
+  </div>
+</div>
+
+</body>
+</html>

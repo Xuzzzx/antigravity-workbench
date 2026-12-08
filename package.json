@@ -1,0 +1,16 @@
+{
+  "name": "antigravity-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal Antigravity deliverables workbench & showcase portal",
+  "scripts": {
+    "sync": "node scripts/sync-workbench.mjs",
+    "verify": "node scripts/verify-workbench.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "check": "npm run sync && npm run verify"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

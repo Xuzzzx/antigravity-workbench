@@ -1,0 +1,770 @@
+{
+  "count": 153,
+  "entries": [
+    {
+      "source": "(Model Context Protocol)",
+      "target": "（移除冗余英文括号）",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "(Pre Tool Use)",
+      "target": "（移除冗余英文括号）",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "(Post Tool Use)",
+      "target": "（移除冗余英文括号）",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "(Pre Invocation)",
+      "target": "（移除冗余英文括号）",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "(Post Invocation)",
+      "target": "（移除冗余英文括号）",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "(Hooks)",
+      "target": "（移除冗余英文括号）",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "(PR)",
+      "target": "（移除冗余英文括号）",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "(VCS)",
+      "target": "（移除冗余英文括号）",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "(HEAD)",
+      "target": "（移除冗余英文括号）",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "(Best of N)",
+      "target": "（移除冗余英文括号）",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "(Best-of-N)",
+      "target": "（移除冗余英文括号）",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "子 Agent",
+      "target": "子智能体",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Agent",
+      "target": "智能体",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Artifact",
+      "target": "工件",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Worktree...",
+      "target": "工作树…",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Worktree",
+      "target": "工作树",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Token",
+      "target": "词元",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "CLI",
+      "target": "命令行",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "IDE",
+      "target": "集成开发环境",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Hooks",
+      "target": "钩子",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Shell",
+      "target": "命令行环境",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Issue",
+      "target": "议题",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "PR",
+      "target": "拉取请求",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "VCS",
+      "target": "版本控制",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Insiders",
+      "target": "预览版",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Best-of-N",
+      "target": "多方案择优",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Best of N",
+      "target": "多方案择优",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Google Docs",
+      "target": "Google 文档",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Google Drive",
+      "target": "Google 云端硬盘",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Docs、Sheets、Slides、Drive 与 Calendar",
+      "target": "文档、表格、幻灯片、云端硬盘与日历",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Docs、Sheets、Slides、Drive、Calendar",
+      "target": "文档、表格、幻灯片、云端硬盘、日历",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "CRM",
+      "target": "客户关系管理",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "URL",
+      "target": "网址",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "JS ",
+      "target": "JavaScript ",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Cookie",
+      "target": "网站缓存（Cookie）",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Tab 补全",
+      "target": "智能补全",
+      "group": "核心术语替换 (glossary)"
+    },
+    {
+      "source": "Gemini",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Claude",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "GPT",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "GPT-OSS",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Opus",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Sonnet",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Haiku",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Argon",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Carbon",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Hydrogen",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Google",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Antigravity",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "GitHub",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Chrome",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Chromium",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Android",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Windows",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Linux",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "macOS",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "WSL",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Google Cloud",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Google One",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Google Workspace",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "AI Studio",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Google AI Ultra",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Gemini Live",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Fig",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Piper",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "JJ",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Google3",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "MCP",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "AI",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "JSON",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "HTML",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "PDF",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "ZIP",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "SSH",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Git",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "KB",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "MB",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "ID",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "API",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "CDP",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "JavaScript",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Markdown",
+      "target": "保持英文原样",
+      "group": "锁定英文原名 (keep)"
+    },
+    {
+      "source": "Artifacts",
+      "target": "工件",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Subagents",
+      "target": "子智能体",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "CLI Project",
+      "target": "命令行项目",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Open IDE",
+      "target": "打开集成开发环境",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Open in IDE",
+      "target": "在集成开发环境中打开",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Open Antigravity IDE",
+      "target": "打开 Antigravity 集成开发环境",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Open in Antigravity IDE",
+      "target": "在 Antigravity 集成开发环境中打开",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Switch IDE Workspace",
+      "target": "切换开发环境工作区",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Browser Javascript Execution Policy",
+      "target": "浏览器脚本执行策略",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Configure hooks that run on agent lifecycle events.",
+      "target": "配置在智能体生命周期事件中触发的钩子脚本。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "A shell setup script run before every command the agent executes in this project. Overrides the global script.",
+      "target": "智能体在此项目中执行每条命令前运行的命令行初始化脚本，将覆盖全局脚本。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "A shell setup script run before every command the agent executes.",
+      "target": "智能体执行每条终端命令前自动运行的命令行环境初始化脚本。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Manage Antigravity Insiders app settings.",
+      "target": "管理 Antigravity 预览版应用设置。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Manage Antigravity Insiders app settings",
+      "target": "管理 Antigravity 预览版应用设置",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Configure external tools via Model Context Protocol.",
+      "target": "通过模型上下文协议（MCP）配置外部工具。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Choose between the Default and Project 4K experience.",
+      "target": "在默认体验与 4K 项目体验之间切换。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Tab",
+      "target": "智能补全",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Configure tab completion, suggestions, and navigation behavior.",
+      "target": "配置智能补全、代码建议及导航行为。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Build With Google Plugins",
+      "target": "Google 官方构建插件",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Browse and enable plugins from the Build With Google catalog.",
+      "target": "浏览并启用 Google 官方构建插件目录中的插件。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Block all browser JavaScript execution.",
+      "target": "禁止执行任何浏览器端脚本。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Browser CDP Port",
+      "target": "浏览器调试端口",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Port number for Chrome DevTools Protocol remote debugging. Leave empty for default (9222).",
+      "target": "Chrome 开发者工具协议远程调试端口号，留空则使用默认值（9222）。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Path to the Chrome/Chromium executable. Leave empty for auto-detection.",
+      "target": "Chrome/Chromium 可执行文件路径，留空则自动检测。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Google Workspace",
+      "target": "Google Workspace 办公套件",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Connect to Google Workspace, including Docs, Sheets, Slides, Drive, and Calendar.",
+      "target": "连接 Google Workspace，包括文档、表格、幻灯片、云端硬盘与日历。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Payments, CRM, accounting, data, identity, customer support, marketing, and workflow automation.",
+      "target": "涵盖支付、客户关系管理、财务、数据、身份认证、客户支持、营销与工作流自动化。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Best of N Models",
+      "target": "多模型择优",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Best of N mode is not available",
+      "target": "当前不支持多方案择优模式",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Best of N",
+      "target": "多方案择优",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Use full VCS clones for Best of N",
+      "target": "多方案择优时使用完整版本控制克隆",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Use full Git clones for Best of N",
+      "target": "多方案择优时使用完整 Git 克隆",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Ask /btw",
+      "target": "支线提问（/btw）",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Issue creation",
+      "target": "创建议题",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Allow creating issues and grant access to specific issues.",
+      "target": "允许创建议题，并授予特定议题的访问权限。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Toggle this on to allow creating new issues.",
+      "target": "开启后允许新建议题。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Pull requests",
+      "target": "拉取请求",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Allow opening pull requests and grant access to specific PRs.",
+      "target": "允许发起拉取请求，并授予特定拉取请求的访问权限。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Hooks",
+      "target": "钩子",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Agent Hooks Configuration",
+      "target": "智能体钩子配置",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Pre Tool Use",
+      "target": "工具调用前",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Post Tool Use",
+      "target": "工具调用后",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Pre Invocation",
+      "target": "调用开始前",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Post Invocation",
+      "target": "调用结束后",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Default Workspace VCS",
+      "target": "默认工作区版本控制",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Sync JJ Worktrees to Head",
+      "target": "将 JJ 工作树同步至最新提交",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Sync newly created JJ worktrees to head when starting a conversation.",
+      "target": "开始新对话时，将新建的 JJ 工作树自动同步至最新提交。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Google One Referral",
+      "target": "Google One 邀请推荐",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "To @all",
+      "target": "广播给全体（@all）",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Expand @all",
+      "target": "展开 @all 广播连线",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "via @all",
+      "target": "经由 @all 广播",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "main: the whole swarm reads it",
+      "target": "main：全体蜂群成员可见",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Clear cookies and site data",
+      "target": "清除网站缓存与数据",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Cookies and site data",
+      "target": "网站缓存与数据",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Match Case (Aa)",
+      "target": "区分大小写（Aa）",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Match Whole Word (ab)",
+      "target": "全字匹配（ab）",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Do not use for PII/NTK data.",
+      "target": "请勿用于个人隐私或需知密级数据。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "narrator's page · AI-generated",
+      "target": "纪要员页面 · AI 生成",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Narrator view (AI-generated)",
+      "target": "纪要员视图（AI 生成）",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "New Fig Workspace",
+      "target": "新建 Fig 工作区",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Uploading to Google Drive…",
+      "target": "正在上传到 Google 云端硬盘…",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Uploaded to Google Drive",
+      "target": "已上传到 Google 云端硬盘",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Couldn't load Google Drive link title",
+      "target": "无法加载 Google 云端硬盘链接标题",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Open in Google Docs",
+      "target": "在 Google 文档中打开",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Import AI Studio Project",
+      "target": "导入 AI Studio 项目",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Continue with Google Cloud",
+      "target": "使用 Google Cloud 继续",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Waiting on @coordinator",
+      "target": "等待协调器（@coordinator）",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Enter a URL (e.g. http://localhost:8080)",
+      "target": "输入网址（例如 http://localhost:8080）",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires",
+      "target": "配置浏览器子智能体（通过 /browser 调用）允许或禁止访问的网址。需要安装",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "to be installed. The browser subagent can be invoked by typing /browser in the conversation input box.",
+      "target": "。在对话输入框中输入 /browser 即可调用浏览器子智能体。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "The browser subagent can be invoked by typing /browser in the conversation input box.",
+      "target": "在对话输入框中输入 /browser 即可调用浏览器子智能体。",
+      "group": "人工精校词条 (manual)"
+    },
+    {
+      "source": "Controls whether the agent can run custom JavaScript to automate complex browser actions.",
+      "target": "控制智能体是否可以运行自定义 JavaScript 脚本以自动执行复杂的浏览器操作。",
+      "group": "人工精校词条 (manual)"
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuantPulse Lab — 投资组合风险分析与蒙特卡洛模拟器</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">QP</div>
+        <div>
+          <h1>QuantPulse Lab</h1>
+          <p>现代投资组合理论 (MPT) × 蒙特卡洛随机模拟与风险归因工作台</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-resample" class="btn btn-soft" type="button">🎲 重新抽样模拟</button>
+        <button id="btn-copy-report" class="btn" type="button">复制 Markdown 报告</button>
+        <button id="btn-download-report" class="btn btn-primary" type="button">导出诊断报告 (.md)</button>
+        <button id="btn-theme" class="btn" type="button">深色终端</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="preset-bar" aria-label="策略模板与数据导入">
+    <div class="preset-group">
+      <span class="preset-label">经典配置模板：</span>
+      <div id="preset-container" style="display:flex;gap:7px;flex-wrap:wrap;"></div>
+    </div>
+    <div class="preset-group">
+      <label class="btn btn-sm" style="cursor:pointer;">
+        📂 导入收益率 CSV
+        <input id="csv-upload" type="file" accept=".csv,.txt" hidden />
+      </label>
+      <button id="btn-sample-csv" class="btn btn-sm" type="button">下载示例 CSV</button>
+      <button id="btn-reset-default" class="btn btn-sm" type="button" hidden>恢复内置 6 类资产</button>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <!-- Left Column: Portfolio Weights & Monte Carlo Parameters -->
+    <section class="col-stack" aria-label="配置与模拟参数控制区">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">1. 资产权重配置（实时计算）</h2>
+            <p id="asset-source-subtitle" class="card-subtitle">拖动滑块实时调节配置权重，系统自动按归一化比例计算组合风险</p>
+          </div>
+        </div>
+
+        <div class="weight-bar-summary">
+          <span>当前输入权重合计：<span id="raw-weight-sum" class="weight-sum-val">100%</span></span>
+          <button id="btn-normalize" class="btn btn-sm" type="button">一键归一化至 100%</button>
+        </div>
+
+        <div id="asset-list" class="asset-list"></div>
+
+        <div class="quick-opt-bar">
+          <button id="btn-opt-sharpe" class="btn btn-soft btn-sm" type="button">✨ 一键应用最大夏普配比</button>
+          <button id="btn-opt-minvol" class="btn btn-pos btn-sm" type="button">🛡️ 一键应用最小波动配比</button>
+          <button id="btn-equal-weight" class="btn btn-sm" type="button">等权配置</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">2. 蒙特卡洛参数与宏观压力测试</h2>
+            <p class="card-subtitle">基于几何布朗运动 (GBM) 逐月模拟未来复利轨迹、回撤与 VaR</p>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="field">
+            <label for="sim-initial">初始本金 (¥)</label>
+            <input id="sim-initial" type="number" step="10000" min="0" value="100000" />
+          </div>
+          <div class="field">
+            <label for="sim-monthly">每月定投 (¥)</label>
+            <input id="sim-monthly" type="number" step="500" min="0" value="3000" />
+          </div>
+          <div class="field">
+            <label for="sim-years">投资期限 (年)</label>
+            <input id="sim-years" type="number" step="1" min="1" max="30" value="10" />
+          </div>
+          <div class="field">
+            <label for="sim-target">目标财富 (¥)</label>
+            <input id="sim-target" type="number" step="50000" min="10000" value="750000" />
+          </div>
+          <div class="field">
+            <label for="sim-rf">无风险利率 (%)</label>
+            <input id="sim-rf" type="number" step="0.1" min="0" max="15" value="2.5" />
+          </div>
+          <div class="field">
+            <label for="sim-paths">模拟路径数量</label>
+            <select id="sim-paths">
+              <option value="300">300 条（极速）</option>
+              <option value="600">600 条（均衡）</option>
+              <option value="1000" selected>1,000 条（推荐）</option>
+              <option value="2000">2,000 条（高精度）</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div style="font-size:12px;font-weight:700;color:var(--text-secondary);">宏观压力测试情景 (Stress Testing)</div>
+          <div id="stress-grid" class="stress-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Real-Time Analytics Dashboard -->
+    <section class="col-stack" aria-label="量化分析与可视化仪表盘">
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-label">预期年化收益率</div>
+          <div>
+            <div id="kpi-ret" class="kpi-value">--</div>
+            <div id="kpi-cagr" class="kpi-sub">模拟中位 CAGR --</div>
+          </div>
+          <span id="kpi-ret-pill" class="pill pill-info">--</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">年化波动率 (σ)</div>
+          <div>
+            <div id="kpi-vol" class="kpi-value">--</div>
+            <div id="kpi-div" class="kpi-sub">分散化比率 --</div>
+          </div>
+          <span id="kpi-vol-pill" class="pill pill-info">--</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">夏普比率 (Sharpe)</div>
+          <div>
+            <div id="kpi-sharpe" class="kpi-value">--</div>
+            <div id="kpi-max-sharpe" class="kpi-sub">前沿最优 --</div>
+          </div>
+          <span id="kpi-sharpe-pill" class="pill pill-info">--</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">目标财富达成概率</div>
+          <div>
+            <div id="kpi-goal-prob" class="kpi-value">--</div>
+            <div id="kpi-dd-sub" class="kpi-sub">P95 最大回撤 --</div>
+          </div>
+          <span id="kpi-goal-pill" class="pill pill-info">--</span>
+        </div>
+      </div>
+
+      <!-- Monte Carlo Fan Chart Card -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">蒙特卡洛未来财富置信区间模拟 (P5 / P25 / P50 / P75 / P95)</h3>
+            <p class="card-subtitle">蓝实线为中位预期 (P50)，深浅蓝带分别为 50% 与 90% 置信区间，灰虚线为累计投入本金</p>
+          </div>
+          <span id="mc-seed-badge" class="pill pill-info">1,000 条路径</span>
+        </div>
+
+        <div id="mc-fan-container"></div>
+
+        <div class="mc-summary-row">
+          <div class="mini-stat">
+            <span>累计投入本金</span>
+            <strong id="stat-principal">--</strong>
+          </div>
+          <div class="mini-stat">
+            <span>期末中位财富 (P50)</span>
+            <strong id="stat-p50">--</strong>
+          </div>
+          <div class="mini-stat">
+            <span>极端悲观 (P5 / CVaR)</span>
+            <strong id="stat-p5">--</strong>
+          </div>
+          <div class="mini-stat">
+            <span>1年期 VaR(95%) / 破本概率</span>
+            <strong id="stat-var">--</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Efficient Frontier + Terminal Distribution Histogram -->
+      <div class="two-col-charts">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">马科维茨有效前沿 (Efficient Frontier)</h3>
+              <p class="card-subtitle">对比当前组合与前沿最优切点，悬停节点查看参数</p>
+            </div>
+          </div>
+          <div id="ef-container"></div>
+          <div class="legend-inline">
+            <span><i class="dot-inline" style="background:var(--accent)"></i>当前组合</span>
+            <span><i class="dot-inline" style="background:var(--warn)"></i>最大夏普点</span>
+            <span><i class="dot-inline" style="background:var(--pos)"></i>最小波动点</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">期末财富分布直方图与尾部风险</h3>
+              <p class="card-subtitle">红色柱体代表最差 5% 尾部风险区间 (VaR 95% 以下)</p>
+            </div>
+          </div>
+          <div id="hist-container"></div>
+          <div class="legend-inline">
+            <span><i class="dot-inline" style="background:var(--accent)"></i>常规分布区间</span>
+            <span><i class="dot-inline" style="background:var(--risk)"></i>5% 尾部风险 (VaR)</span>
+            <span><i class="dot-inline" style="background:var(--pos)"></i>目标财富线</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Risk Contribution + Correlation Matrix -->
+      <div class="two-col-charts">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">资金权重 vs 风险贡献分解 (%RC)</h3>
+              <p class="card-subtitle">上条为资金占比，下红条为真实波动风险贡献（揭示隐形集中风险）</p>
+            </div>
+          </div>
+          <div id="rc-container" class="rc-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">资产相关性热力图 (Correlation Matrix)</h3>
+              <p class="card-subtitle">蓝=正相关同涨同跌，绿=负相关提供对冲缓冲</p>
+            </div>
+          </div>
+          <div id="corr-container"></div>
+        </div>
+      </div>
+
+      <!-- AI Diagnosis & Markdown Export -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">AI 投资组合诊断与优化建议</h3>
+            <p class="card-subtitle">综合有效前沿偏离度、风险集中度、回撤容忍度与目标达成率生成</p>
+          </div>
+        </div>
+
+        <div id="insights-list" class="insights-list"></div>
+
+        <details class="brief-details">
+          <summary>展开查看完整 Markdown 诊断报告源码</summary>
+          <pre id="report-preview" class="brief-pre"></pre>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

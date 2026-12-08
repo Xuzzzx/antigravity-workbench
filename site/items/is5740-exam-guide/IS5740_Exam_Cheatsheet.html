@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<title>IS5740 期末考场速查手册（5页打印版）</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    color: #111827;
+    background: #ffffff;
+    font-size: 8.1pt;
+    line-height: 1.32;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 7.5mm 9mm 7mm 9mm;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  /* Running Header / Page Nav */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid #111827;
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+  }
+  .topbar-title {
+    font-size: 10.2pt;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .topbar-sub {
+    font-size: 7.1pt;
+    color: #374151;
+    font-weight: 600;
+  }
+  .nav-pills {
+    display: flex;
+    gap: 3px;
+    font-size: 6.8pt;
+    flex-shrink: 0;
+  }
+  .nav-pill {
+    padding: 1.5px 4.5px;
+    border: 1px solid #9ca3af;
+    border-radius: 3px;
+    color: #4b5563;
+    background: #f9fafb;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .nav-pill.active {
+    background: #111827;
+    color: #ffffff;
+    border-color: #111827;
+  }
+
+  /* Section Headers */
+  .sec-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #1e293b;
+    color: #ffffff;
+    padding: 2.4px 6.5px;
+    font-size: 8.3pt;
+    font-weight: 700;
+    border-radius: 2.5px;
+    margin-top: 4px;
+    margin-bottom: 3px;
+  }
+  .sec-hdr:first-of-type {
+    margin-top: 1px;
+  }
+  .sec-hdr .tag {
+    font-size: 6.9pt;
+    font-weight: 600;
+    background: #ffffff;
+    color: #111827;
+    padding: 0.5px 5px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 4px;
+    font-size: 7.5pt;
+    line-height: 1.24;
+  }
+  th, td {
+    border: 0.75px solid #94a3b8;
+    padding: 2.15px 4.2px;
+    vertical-align: top;
+    text-align: left;
+  }
+  thead th {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 7.4pt;
+    border-bottom: 1.2px solid #334155;
+  }
+  tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+  .grp-row td {
+    background: #e5e7eb !important;
+    font-weight: 800;
+    color: #111827;
+    font-size: 7.45pt;
+    padding: 1.8px 5px;
+    border-top: 1.1px solid #475569;
+  }
+
+  /* Inline Code / SAS Terms */
+  .kw {
+    font-family: "Menlo", "SF Mono", Consolas, monospace;
+    font-weight: 700;
+    font-size: 7.2pt;
+    background: #f1f5f9;
+    border: 0.75px solid #64748b;
+    padding: 0.3px 2.5px;
+    border-radius: 2px;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  /* Badges (B&W safe via borders & contrast) */
+  .b-sig {
+    display: inline-block;
+    font-weight: 800;
+    font-size: 7.2pt;
+    padding: 0.5px 3.5px;
+    border-radius: 2px;
+    background: #111827;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+  .b-low {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 7.1pt;
+    padding: 0.5px 3.5px;
+    border-radius: 2px;
+    border: 1px solid #111827;
+    background: #ffffff;
+    color: #111827;
+    white-space: nowrap;
+  }
+  .b-warn {
+    display: inline-block;
+    font-weight: 800;
+    font-size: 7.1pt;
+    padding: 0.5px 3.5px;
+    border-radius: 2px;
+    border: 1.2px dashed #991b1b;
+    background: #fef2f2;
+    color: #991b1b;
+    white-space: nowrap;
+  }
+  .hl {
+    font-weight: 700;
+    color: #991b1b;
+  }
+  .en {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-style: italic;
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+
+  /* Callout Boxes */
+  .box {
+    border: 1px solid #334155;
+    border-left: 3.5px solid #111827;
+    background: #f8fafc;
+    padding: 4px 6.5px;
+    margin-bottom: 4.5px;
+    border-radius: 2px;
+    font-size: 7.7pt;
+  }
+  .box-warn {
+    border: 1px solid #991b1b;
+    border-left: 3.5px solid #991b1b;
+    background: #fef2f2;
+    padding: 3.5px 6.5px;
+    margin-bottom: 4.5px;
+    border-radius: 2px;
+    font-size: 7.65pt;
+  }
+  .box-title {
+    font-weight: 800;
+    font-size: 7.9pt;
+    margin-bottom: 2px;
+    color: #0f172a;
+  }
+
+  /* Grid Layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .grid-2-uneven {
+    display: grid;
+    grid-template-columns: 1.22fr 0.78fr;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5px;
+    margin-bottom: 4px;
+  }
+  .card {
+    border: 0.85px solid #64748b;
+    border-radius: 2.5px;
+    padding: 4px 5.5px;
+    background: #ffffff;
+  }
+  .card-hdr {
+    font-weight: 800;
+    font-size: 7.8pt;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 2px;
+    margin-bottom: 3px;
+    color: #0f172a;
+  }
+
+  /* Flow Bar */
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+    margin-top: 2px;
+    margin-bottom: 3px;
+  }
+  .flow-step {
+    flex: 1;
+    border: 1px solid #1e293b;
+    border-radius: 3px;
+    padding: 2.8px 4.5px;
+    background: #f8fafc;
+    font-size: 7.15pt;
+    line-height: 1.22;
+  }
+  .flow-step b {
+    display: block;
+    font-size: 7.45pt;
+    color: #0f172a;
+    margin-bottom: 1px;
+  }
+
+  /* Mini Matrix */
+  .cm-table {
+    margin-bottom: 3px;
+    font-size: 7.4pt;
+  }
+  .cm-table th, .cm-table td {
+    text-align: center;
+    padding: 2.5px 3px;
+  }
+
+  ul.compact {
+    padding-left: 13px;
+    margin: 0;
+  }
+  ul.compact li {
+    margin-bottom: 1.5px;
+  }
+
+  .footer {
+    margin-top: auto;
+    border-top: 0.75px solid #cbd5e1;
+    padding-top: 2.5px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 6.9pt;
+    color: #4b5563;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: MASTER INDEX ==================== -->
+<div class="page">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">IS5740 期末考场速查手册 · SAS 指标 &amp; 解读/评估模板</div>
+      <div class="topbar-sub">仅限纸质携带 · 禁带计算器 · 覆盖 W02–W11 全部 SAS 输出表 &amp; How to Interpret / Evaluate</div>
+    </div>
+    <div class="nav-pills">
+      <span class="nav-pill active">P1 总索引</span>
+      <span class="nav-pill">P2 线回+清洗</span>
+      <span class="nav-pill">P3 逻回+评估</span>
+      <span class="nav-pill">P4 树+集成+NN</span>
+      <span class="nav-pill">P5 探索+无监督</span>
+    </div>
+  </div>
+
+  <div class="sec-hdr">
+    <span>一、考场 3 秒词典：看到 SAS 表格里的词 / 阈值，直接对应怎么判、怎么写</span>
+    <span class="tag">按高频关键词速查</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">表中关键词 / 列名</th>
+        <th style="width:16%;">出现位置 (模型)</th>
+        <th style="width:24%;">核心判断阈值 / 方向</th>
+        <th style="width:42%;">考场一句话结论（怎么用 + 必避坑）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="grp-row"><td colspan="4">A. 显著性检验（p-value 家族 · 铁律：统一看是否 &lt; 0.05，&lt;.0001 代表极显著！）</td></tr>
+      <tr>
+        <td><span class="kw">Pr &gt; F</span></td>
+        <td>Analysis of Variance<br>(线性回归 W05/W08)</td>
+        <td><span class="b-sig">&lt; 0.05 显著</span> &nbsp; <span class="b-low">≥ 0.05 不显著</span></td>
+        <td>检验<b>整个线性回归模型</b>是否显著（F 检验）。若 <code>&lt; 0.05</code>，说明模型整体统计显著（至少有变量有效）；也见于 <code>Type 3 Analysis of Effects</code>（整个分类因子是否显著）。</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Pr &gt; |t|</span></td>
+        <td>MLE Estimates 表<br>(线性回归 W05/W08)</td>
+        <td><span class="b-sig">&lt; 0.05 显著</span> &nbsp; <span class="b-low">≥ 0.05 不显著</span></td>
+        <td>检验<b>单个自变量 X</b> 对连续目标 Y 的影响是否显著（t 检验）。数值越小越显著；<code>≥ 0.05</code> 则不能说明该变量有显著影响。</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Pr &gt; ChiSq</span><br>(Likelihood Ratio)</td>
+        <td>Global Null Hypothesis:<br>BETA=0 (逻辑回归 W06)</td>
+        <td><span class="b-sig">&lt; 0.05 显著</span> &nbsp; <span class="b-low">≥ 0.05 不显著</span></td>
+        <td>检验<b>整个逻辑回归模型</b>是否统计显著（似然比卡方检验）。若 <code>&lt; 0.05</code>，说明整体分类模型有效。</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Pr &gt; ChiSq</span><br>(Wald Chi-Square)</td>
+        <td>MLE Estimates 表<br>(逻辑回归 W06/W08)</td>
+        <td><span class="b-sig">&lt; 0.05 显著</span> &nbsp; <span class="b-low">≥ 0.05 不显著</span></td>
+        <td>检验<b>单个自变量 X</b> 对二元目标 Y 的影响是否显著（Wald 卡方检验）。<b>做题先扫这一列</b>，只重点解读 <code>&lt; 0.05</code> 的显著变量！</td>
+      </tr>
+
+      <tr class="grp-row"><td colspan="4">B. 回归系数与效应量（先确认上面 p &lt; 0.05 显著，再解读本组！）</td></tr>
+      <tr>
+        <td><span class="kw">Intercept</span> (β₀)</td>
+        <td>MLE Estimates 表<br>(线性 / 逻辑回归)</td>
+        <td>基准截距值</td>
+        <td>所有自变量均为 0 时的预测值（线性回归为 Y 预测值；逻辑回归为基准 log-odds）。</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Estimate</span> (β)</td>
+        <td>MLE Estimates 表<br>(线性回归 vs 逻辑回归)</td>
+        <td><b>+ 正向影响 / <span class="nowrap">-</span> 负向影响</b></td>
+        <td><b>线性回归</b>：X 每增 1 单位，Y 平均增/减 <b>|Estimate|</b>（控制其他变量不变）。<br><b>逻辑回归</b>：<span class="b-warn">大坑</span> 仅看对 <code>log(p/(1-p))</code> 的<b>方向</b>，<b>绝不能</b>直接读成概率或几率百分比变化！</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Exp(Est)</span><br>(Odds Ratio, e<sup>β</sup>)</td>
+        <td>MLE Estimates 表<br>(仅逻辑回归 W06/W08)</td>
+        <td><span class="b-sig">&gt; 1 正向</span> &nbsp; <b>= 1 无影响</b><br><span class="b-low">&lt; 1 负向</span> &nbsp; <code>999.000</code>=&gt;1000</td>
+        <td><b>几率变化百分比 = |Exp(Est) - 1| × 100%</b>。例：<code>1.025</code> → 几率提高 <b>2.5%</b>；<code>0.937</code> → 几率降低 <b>6.3%</b>。若显示 <code>999.000</code> 表示真实 Odds Ratio &gt; 1000。</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Standardized Est.</span></td>
+        <td>MLE Estimates 表</td>
+        <td>绝对值越大，影响越强</td>
+        <td>消除量纲后比较各连续变量谁对 Y 影响最大（忽略正负号比绝对值）。</td>
+      </tr>
+
+      <tr class="grp-row"><td colspan="4">C. 模型拟合与多模型对比（铁律：评估泛化/选最优模型，永远优先看 Validation，防 Overfitting！）</td></tr>
+      <tr>
+        <td><span class="kw">R-Square</span> / <span class="kw">Adj R-Sq</span></td>
+        <td>Model Fit Statistics<br>(线性回归 W05/W08)</td>
+        <td>0–1，<span class="b-sig">越大越好</span></td>
+        <td><code>R² = 1 - SSE/SST</code>（X 解释 Y 变异的比例）。比变量数不同的模型（Full vs Reduced）必须看 <b>Adj R-Sq</b>（惩罚多余变量，越大解释力越强）。</td>
+      </tr>
+      <tr>
+        <td><span class="kw">_RMSE_</span></td>
+        <td>Fit Statistics<br>(线性回归 W05/W08)</td>
+        <td><span class="b-low">Valid 越小越好</span></td>
+        <td>Root Mean Squared Error（预测值与真实值偏差）。<b>线性回归选最稳健模型的核心指标</b>，永远先比 <b>Validation RMSE</b>！</td>
+      </tr>
+      <tr>
+        <td><span class="kw">_ASE_</span></td>
+        <td>Fit Statistics / Subtree<br>(树剪枝 W09 / 回归)</td>
+        <td><span class="b-low">Valid 越小越好</span></td>
+        <td>Average Squared Error。<b>决策树剪枝（Subtree Assessment）</b>和回归对比核心指标：找 <b>Validation ASE 最低点</b>对应的叶节点数。</td>
+      </tr>
+      <tr>
+        <td><span class="kw">_MISC_</span></td>
+        <td>Fit Statistics /<br>Model Comparison (分类)</td>
+        <td><span class="b-low">Valid 越小越好</span></td>
+        <td>Misclassification Rate = <code>1 - Accuracy</code>。SAS 分类 <code>Model Comparison</code> <b>默认选模基准</b>（<code>Selection Criterion: Valid: Misclassification Rate</code>）。</td>
+      </tr>
+      <tr>
+        <td><span class="kw">_AIC_</span> / <span class="kw">_SBC_</span></td>
+        <td>Fit Statistics (Train)</td>
+        <td><span class="b-low">越小越好</span></td>
+        <td>平衡拟合优度与模型复杂度的信息准则（仅在 Train 上计算，辅助判断简洁性）。</td>
+      </tr>
+      <tr>
+        <td><span class="kw">ROC</span> / <span class="kw">AUC</span></td>
+        <td>ROC Chart (分类 W06–11)</td>
+        <td><span class="b-sig">越靠左上 / AUC越大越好</span></td>
+        <td>纵轴 Sensitivity、横轴 1-Specificity；45°对角线 = Baseline (随机猜测)。同时看 Train 与 <b>Validate</b>，曲线始终在上方者胜。</td>
+      </tr>
+
+      <tr class="grp-row"><td colspan="4">D. 清洗 / 树分裂 / 关联 / 聚类专属关键词</td></tr>
+      <tr>
+        <td><span class="kw">Skewness</span> / <span class="kw">Kurtosis</span></td>
+        <td>StatExplore (W02/W08)</td>
+        <td><code>|Skew|&gt;1</code> 高度偏态<br><code>Kurt&gt;3</code> 尖峰 / <code>&lt;3</code> 平缓</td>
+        <td><code>Skew ∈ [-0.5, 0.5]</code> 近似对称；<code>Skew &gt; 1</code>（严重右偏）常需 <b>Log 变换</b>。</td>
+      </tr>
+      <tr>
+        <td><span class="kw">IMP_</span> / <span class="kw">LOG_</span> / <span class="kw">BIT_</span></td>
+        <td>Transform / Impute (W08)</td>
+        <td>SAS 自动变量前缀</td>
+        <td><code>IMP_</code> 缺失值插补后变量；<code>LOG_</code> 对数变换变量；<code>BIT_</code> 二元化指示变量（0/1）。</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Support</span> / <span class="kw">Conf.</span> / <span class="kw">Lift</span></td>
+        <td>Association Rules (W03)</td>
+        <td><span class="b-sig">Lift &gt; 1 正关联</span><br>三指标综合择优</td>
+        <td><code>Support</code>=同时出现占总交易比；<code>Conf</code>=买 A 条件下买 C 的概率；<code>EXP_CONF</code>=P(C)；<code>Lift=Conf/EXP_CONF</code>（&gt;1 互补，=1 独立，&lt;1 替代）。</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Logworth</span> / <span class="kw">IG</span> / <span class="kw">Gini</span></td>
+        <td>Decision Tree (W09)</td>
+        <td><code>Logworth / IG</code> <span class="b-sig">越大越好</span><br><code>Gini / Entropy</code> <span class="b-low">越小越纯</span></td>
+        <td>SAS <code>Split Node</code> 弹窗用 <code>-Log(p)</code>（Logworth）近似信息增益，<b>挑数值最大的变量分裂</b>；<code>Variable Importance</code> 越近 1 越重要。</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Iteration Plot</span></td>
+        <td>Neural Network (W11)</td>
+        <td><span class="b-low">Valid Error 最低点</span></td>
+        <td>找 <b>Validation Error 最低</b>的迭代次数（如 Iteration 6），之后反弹 = Overfitting → 设 <code>Maximum Iterations</code> 为该点。</td>
+      </tr>
+      <tr>
+        <td><span class="kw">_SEGMENT_</span> / <span class="kw">Profile</span></td>
+        <td>Cluster / Seg.Profile (W04)</td>
+        <td>无监督（不划分数据）</td>
+        <td><code>_SEGMENT_</code> 为分配的簇编号；多于 3 个变量时用 <b>Segment Profile</b> 将单簇分布与总体对比以提炼客户画像。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-hdr">
+    <span>二、考场遇到大表格分析题的“5 步黄金答题流”</span>
+    <span class="tag">照步写不漏分</span>
+  </div>
+  <div class="flow">
+    <div class="flow-step"><b>① 辨模型与任务</b>连续 Y → 线性回归 (P2)<br>二元 Y → 逻回/树/集成/NN (P3–4)<br>无 Y → 关联/聚类 (P5)</div>
+    <div class="flow-step"><b>② 判整体显著性</b>线性看 <code>Pr &gt; F &lt; 0.05</code><br>逻辑看 LR <code>Pr &gt; ChiSq &lt; 0.05</code><br>再写 <code>R² / Adj R-Sq</code></div>
+    <div class="flow-step"><b>③ 筛显著自变量</b>扫 <code>Pr &gt; |t|</code> 或 <code>Pr &gt; ChiSq</code><br><code>&lt; 0.05</code> 显著；<code>≥ 0.05</code> 不显著<br>（千万别漏 <code>&lt;.0001</code>！）</div>
+    <div class="flow-step"><b>④ 套模板解系数</b>线性用 <code>Estimate</code> 绝对增减<br>逻辑用 <code>Exp(Est)</code> 算 <code>|OR-1|%</code><br>加句 <i>holding others constant</i></div>
+    <div class="flow-step"><b>⑤ 选模型防过拟合</b>永远看 <b>Validation</b> 指标最低<br>(RMSE / ASE / MISC) 或最高 AUC<br>Train极低但Valid高 = Overfit</div>
+  </div>
+
+  <div class="footer">
+    <span>IS5740 Management Support &amp; Business Intelligence Systems · 考场速查手册</span>
+    <span>第 1 页 / 共 5 页 · 词典总索引</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: LINEAR REG + W08 DATA PREP ==================== -->
+<div class="page">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">P2 · 线性回归解读与选模 (W05) ＋ 插补 / 异常值 / 变换 (W08)</div>
+      <div class="topbar-sub">Target Y = 连续数值变量 (Interval)，例：BoxOffice 票房、Sales 销量、Hospital Length of Stay</div>
+    </div>
+    <div class="nav-pills">
+      <span class="nav-pill">P1 总索引</span>
+      <span class="nav-pill active">P2 线回+清洗</span>
+      <span class="nav-pill">P3 逻回+评估</span>
+      <span class="nav-pill">P4 树+集成+NN</span>
+      <span class="nav-pill">P5 探索+无监督</span>
+    </div>
+  </div>
+
+  <div class="sec-hdr">
+    <span>一、Linear Regression：SAS 三大输出表如何逐行解读 (How to Interpret, W05 P209–215)</span>
+    <span class="tag">必考大题模板</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:21%;">SAS 输出表 &amp; 关键项</th>
+        <th style="width:25%;">怎么判读（规则 + 示例）</th>
+        <th style="width:54%;">考场可直接套写的英文答题句式（填括号即可）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>1. Analysis of Variance</b><br><span class="kw">F Value</span> &amp; <span class="kw">Pr &gt; F</span></td>
+        <td><code>Pr &gt; F &lt; 0.05</code> → 整体显著<br>例：<code>F=22.90, Pr&gt;F=&lt;.0001</code></td>
+        <td><span class="en">"Since the F-statistic p-value (Pr &gt; F = [&lt;.0001]) is less than 0.05, the overall linear regression model is statistically significant."</span></td>
+      </tr>
+      <tr>
+        <td><b>2. Model Fit Statistics</b><br><span class="kw">R-Square</span> &amp; <span class="kw">Adj R-Sq</span></td>
+        <td>范围 0–1，越大越好。<br>例：<code>R²=0.6571, Adj=0.6284</code><br>比较不同变量数模型看 <b>Adj R-Sq</b></td>
+        <td><span class="en">"R-Square is [0.6571], meaning [65.71%] of the variance in [BoxOffice] is explained by the input variables. Compared with the full model, the reduced model has a higher Adjusted R-Square ([0.6302] vs. [0.6284]), showing better explanatory power."</span></td>
+      </tr>
+      <tr>
+        <td><b>3. MLE Estimates (连续变量)</b><br><span class="kw">Estimate</span> &amp; <span class="kw">Pr &gt; |t|</span></td>
+        <td>先看 <code>Pr &gt; |t| &lt; 0.05</code>。<br>例：<code>Budget: Est=1.4561, p&lt;.0001</code><br><code>Prod_exp: Est=<span class="nowrap">-238.9</span>, p=0.0071</code></td>
+        <td><b>显著 (+):</b> <span class="en">"Since Pr &gt; |t| ([&lt;.0001]) &lt; 0.05, [Budget] is statistically significant. A one-unit increase in [Budget] increases [BoxOffice] by [1.4561] on average, holding all other variables constant."</span><br><b>显著 (-):</b> 把 increases 改为 <b>decreases</b>，后接绝对值 <code>[238.9]</code>。<br><b>不显著 (p ≥ 0.05):</b> <span class="en">"Since Pr &gt; |t| ([0.2538]) ≥ 0.05, [Avg_age_actors] is NOT statistically significant at the 0.05 level."</span></td>
+      </tr>
+      <tr>
+        <td><b>4. 分类/虚拟变量 (Dummy)</b><br>例：<span class="kw">Genre Action</span><br>(W05 P214)</td>
+        <td>k 个类别转 <b>k-1</b> 个虚拟变量，省略的类别为 <b>Baseline</b>（例：Action/Comedy/Drama，省略 Thriller）。</td>
+        <td><span class="en">"With [Thriller] as the omitted baseline category, the coefficient of [Action] is [-1112.7], indicating that [Action] movies' box offices are [1112.7] lower than [Thriller] movies on average (note: if p ≥ 0.05, this difference is not statistically significant)."</span><br><span style="color:#4b5563;">注：若 W10 把 <code>_SEGMENT_</code> 用 SAS 默认 Deviation coding 放进回归，系数的正负反映各 Cluster 相对总体均值的偏离方向（高/低）。</span></td>
+      </tr>
+      <tr>
+        <td><b>5. Fit Statistics (选模)</b><br><span class="kw">_RMSE_</span> / <span class="kw">_ASE_</span></td>
+        <td>比较 <b>Train vs Validation</b>。<br>永远以 <b>Validation RMSE 最低</b>为最稳健模型！</td>
+        <td><span class="en">"The [Reduced] regression model is more robust because it achieves a lower Validation RMSE ([11,639.41] vs. [11,682.47]) and lower Validation ASE, indicating better generalization to unseen data."</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-hdr">
+    <span>二、多重共线性、变量筛选 (Full / Reduced / Forward / Backward) 与过拟合 (W05 P217–226)</span>
+    <span class="tag">高频对比考点</span>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-hdr">如何识别与解决多重共线性 (Multicollinearity)</div>
+      <ul class="compact">
+        <li><b>识别工具</b>：看 <b>Scatterplot Matrix</b> 或 <b>Correlation Matrix</b>（如 Director / Actor / Actress / Producer ratings 彼此高度相关）。</li>
+        <li><b>危害</b>：加入高度相关的冗余变量会破坏系数稳定性与显著性，<b>不会</b>提升预测精度！</li>
+        <li><b>经典现象 (W05 P219)</b>：剔除高度相关的冗余评分变量后，<code>Director_rating</code> 从 <b>不显著 (p=0.4241)</b> 瞬间变为 <b>极显著 (p&lt;.0001)</b>，且 Reduced 模型 <b>Adj R-Sq 升高、Valid RMSE 降低</b>！</li>
+        <li><b>Overfitting 判据</b>：变量过多 → Train 表现极佳（RMSE 低、R² 高），但 <b>Validation 表现变差（RMSE 升高）</b>。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-hdr">系统选变量：Backward vs Forward（必考局限性！）</div>
+      <ul class="compact">
+        <li><b>Backward Elimination（向后剔除）</b>：Step 0 放入<b>全部变量</b> → 每次剔除最不显著（p 最大）的 1 个 → 直到剩余变量全部显著为止。</li>
+        <li><b>Forward Selection（向前引入）</b>：Step 0 为 <b>0 个变量</b> → 每次加入最显著（贡献最大）的 1 个 → 直到剩余未入选变量均不显著为止。</li>
+        <li><span class="b-warn">致命考点 (P226)</span> Forward / Backward 只看训练显著性，给出的是“候选好模型”，<b>不能自动检测 Overfitting</b>，也不保证一定是全局最优 → <b>必须用 Model Comparison 比较 Validation RMSE 才能定夺！</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-hdr">
+    <span>三、回归进阶预处理：缺失值插补 (Imputation)、异常值 (Outliers) 与偏态变换 (Transformation) (W08 P299–323)</span>
+    <span class="tag">W08 核心考题</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:17%;">数据问题 &amp; 前缀</th>
+        <th style="width:27%;">为什么必须处理 / 怎么识别</th>
+        <th style="width:34%;">SAS 正确处理方法与规则</th>
+        <th style="width:22%;">考场高频陷阱 / 结论</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>1. Missing Values</b><br>Imputation<br>生成 <span class="kw">IMP_</span> 前缀</td>
+        <td><b>回归模型会直接忽略整行含缺失值的观测</b>，若缺失多会导致丢掉大半样本。<br>（从 <code>StatExplore</code> 的 <code>Missing</code> 列发现）</td>
+        <td>三种思路：① 删行（丢样本多时不可取）；② 不使用该变量（不重要时）；③ <b>Imputation（重要变量缺失多时）</b>：<br>• <b>Categorical (Nominal)</b>：<code>Count (Mode 众数)</code> / Default Constant / Distribution / Tree。<br>• <b>Interval (连续)</b>：默认 <code>Mean</code>；有偏态/异常值时选 <code>Median</code> / Midrange / Distribution / Tree。</td>
+        <td><span class="b-warn">易错辨析</span><br>插补的目的是<b>保留样本</b>，不是“稳定方差/消非线性”（那是变换的目的！）。名义与连续变量须分别设插补方式。</td>
+      </tr>
+      <tr>
+        <td><b>2. Outliers</b><br>异常值处理<br>(W08 P310–312)</td>
+        <td>用 <b>Histogram / Boxplot / Scatterplot</b> 识别明显偏离主群的极值点。<br><b>第一步永远先核查真实性 (Validity)！</b></td>
+        <td>• <b>无效/不可能的录入错误</b>（如年龄 = 200、人口密度异常 0）：用 Filter 节点 <b>Remove (删除)</b>。<br>• <b>真实且有业务原因的峰值</b>（如复活节鸡蛋销量暴涨）：<b>Keep (保留观测) + 新增一个 Binary Dummy 变量</b>（是否复活节期间）吸收特殊效应！</td>
+        <td><span class="b-warn">三大坑</span><br>① 绝不能见异常值就删；<br>② 绝不能“总是做变换”；<br>③ 复活节题选 <b>Keep + add binary variable</b>！</td>
+      </tr>
+      <tr>
+        <td><b>3. Skewness</b><br>Transformation<br>生成 <span class="kw">LOG_</span> / <span class="kw">BIT_</span></td>
+        <td>看 Histogram 和 <code>Skewness</code>：<br>• 严重右偏（最高柱紧贴 0、向右拖长尾，<code>Skew &gt; 1</code>，如 <code>IMP_YOJ</code>、<code>census</code>）→ <b>Log 变换</b>。<br>• 大量 0 值 + 少量正值（如 <code>DELINQ</code>、<code>DEROG</code>）→ <b>Binary 变换</b>（<code>&gt;0</code> 为 1，否则 0）。</td>
+        <td><b>变换目的</b>：Stabilize variance（稳定方差）、reduce nonlinearity（减少非线性）、reduce skewness / bring closer to normality（缓解偏态）、improve model fit。<br><b>效果检验 (P323 医院案例)</b>：<code>census</code> (Skew=1.58) 取 <code>LOG_census</code> (Skew=0.26) 后：R² <code>0.1279→0.1734</code>，Valid RMSE <code>2.123→2.110</code>，预测力提升。</td>
+        <td><span class="b-warn">必考坑</span><br><b>变换不保证总是提升预测力</b>（not always guarantees improvement），必须把变换前后放入 <code>Model Comparison</code> 看 <b>Validation 误差</b>确认！</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box">
+    <div class="box-title">W05 + W08 考场检查清单：写完回归分析题前扫一眼</div>
+    <b>①</b> 说了整体显著性（<code>Pr &gt; F &lt; 0.05</code>）吗？ <b>②</b> 说了 <code>R-Square / Adj R-Sq</code> 吗？ <b>③</b> 每个重点变量都先提了 <code>Pr &gt; |t|</code> 是否 &lt; 0.05 再解释 <code>Estimate</code> 方向和大小吗？ <b>④</b> 加上了 <i>"holding all other variables constant"</i> 吗？ <b>⑤</b> 对比模型时引用了 <b>Validation RMSE</b>（而非只看 Train）吗？
+  </div>
+
+  <div class="footer">
+    <span>IS5740 Management Support &amp; Business Intelligence Systems · 考场速查手册</span>
+    <span>第 2 页 / 共 5 页 · 线性回归 &amp; 数据预处理</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3: LOGISTIC REG + CLASSIFICATION EVAL ==================== -->
+<div class="page">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">P3 · 逻辑回归解读 (W06) ＋ 分类评估 (Confusion Matrix / ROC)</div>
+      <div class="topbar-sub">Target Y = 二元分类变量 (Binary: 0/1, Yes/No)，例：Success 众筹成功、Oscar 获奖、Default 违约、Movie Hit</div>
+    </div>
+    <div class="nav-pills">
+      <span class="nav-pill">P1 总索引</span>
+      <span class="nav-pill">P2 线回+清洗</span>
+      <span class="nav-pill active">P3 逻回+评估</span>
+      <span class="nav-pill">P4 树+集成+NN</span>
+      <span class="nav-pill">P5 探索+无监督</span>
+    </div>
+  </div>
+
+  <div class="sec-hdr">
+    <span>一、Logistic Regression 核心概念 &amp; SAS 输出逐列解读 (How to Interpret, W06 P246–258, P279–280)</span>
+    <span class="tag">考场最高频大题</span>
+  </div>
+
+  <div class="box">
+    <b>核心方程与 Odds 定义</b>：<code>log(p / (1 - p)) = β₀ + β₁X₁ + ... + ε</code> &nbsp;|&nbsp; <b>Odds（几率）</b> = <code>p / (1 - p)</code> = 事件发生概率 ÷ 不发生概率（<b>不是</b>概率 p 本身！当 <code>p = 0.5</code> 时，<code>Odds = 1</code>，<code>log-odds = 0</code>）。<br>
+    <b>分类规则</b>：模型先算预测概率 <code>p ∈ [0, 1]</code>，再按默认阈值 <b>cut-off = 0.5 (50%)</b> 划分：<code>p &gt; 0.5</code> 判为 1 (Yes)，<code>p &lt; 0.5</code> 判为 0 (No)。仅数值输入可直接建模，k 类名义变量需转为 <b>k-1 个 Dummy</b>。
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%;">SAS 表 / 列名</th>
+        <th style="width:28%;">判读逻辑 &amp; 算式（无计算器心算）</th>
+        <th style="width:52%;">考场可直接套写的英文答题句式（带课件真题数字示范）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Target Profile</b><br>(W06 P256)</td>
+        <td>展示样本中目标变量 1 与 0 的实际频数（Actual classification）。</td>
+        <td>核对哪一类是 Event (1)，以及样本是否严重类别不平衡（imbalanced）。</td>
+      </tr>
+      <tr>
+        <td><b>Likelihood Ratio Test</b><br><span class="kw">Pr &gt; ChiSq</span></td>
+        <td><span class="b-sig">&lt; 0.05 整体模型显著</span><br>例：<code>ChiSq=943.96, p=&lt;.0001</code></td>
+        <td><span class="en">"Since the Likelihood Ratio Chi-Square p-value (Pr &gt; ChiSq = [&lt;.0001]) is less than 0.05, the overall logistic regression model is statistically significant."</span></td>
+      </tr>
+      <tr>
+        <td><b>MLE Estimates</b><br><span class="kw">Pr &gt; ChiSq</span><br>(配 Wald Chi-Square)</td>
+        <td><span class="b-sig">&lt; 0.05 该变量显著</span><br><span class="b-low">≥ 0.05 不显著</span><br>例：<code>RepaymentTerm: p&lt;.0001</code></td>
+        <td>先筛显著变量再解读：<br><span class="en">"Since Pr &gt; ChiSq ([0.0354]) &lt; 0.05, [Avg_age_actors] has a statistically significant effect on [earning an Oscar award]."</span><br>不显著：<span class="en">"Since Pr &gt; ChiSq ([0.6385]) ≥ 0.05, [Industry Retail] is NOT statistically significant."</span></td>
+      </tr>
+      <tr>
+        <td><b>MLE Estimates</b><br><span class="kw">Estimate</span> (β)</td>
+        <td>仅表示对 <code>log(p/(1-p))</code> 和预测概率的<b>方向</b>：<br><code>β &gt; 0</code> 正向；<code>β &lt; 0</code> 负向。<br><span class="b-warn">不能直接说概率增减 β！</span></td>
+        <td><span class="en">"The negative estimate ([-0.0654]) indicates that [RepaymentTerm] has a negative effect on the log-odds (and probability) of project success."</span><br>（判断题必考：<code>A coefficient directly indicates the magnitude on predicted probability</code> → <b>错！</b>是非线性影响！）</td>
+      </tr>
+      <tr>
+        <td><b>MLE Estimates</b><br><span class="kw">Exp(Est)</span><br>(Odds Ratio, e<sup>β</sup>)</td>
+        <td><b>心算公式</b>：<code>|Exp(Est) - 1| × 100%</code><br>• <code>&gt; 1</code>：正向（提高几率）<br>• <code>&lt; 1</code>：负向（降低几率）<br>• <code>= 1</code>：无影响（<b>不是正向！</b>）<br>• <code>999.000</code>：真实 OR &gt; 1000</td>
+        <td><b>正向例</b> (<code>Avg_age_actors: Exp(Est)=1.025</code> → <code>1.025 - 1 = 0.025 = +2.5%</code>)：<br><span class="en">"A one-unit increase in [Avg_age_actors] <b>increases</b> the <b>odds</b> of [earning an Oscar award] by <b>[2.5%]</b>, holding all other variables constant."</span><br><b>负向例</b> (<code>RepaymentTerm: Exp(Est)=0.937</code> → <code>1 - 0.937 = 0.063 = -6.3%</code>)：<br><span class="en">"A one-unit increase in [RepaymentTerm] <b>decreases</b> the <b>odds</b> of [success] by <b>[6.3%]</b>, holding all other variables constant."</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-hdr">
+    <span>二、How to Evaluate Classification Performance：混淆矩阵、四大指标与商业成本权衡 (W06 P259–271)</span>
+    <span class="tag">计算 + 商业决策必考</span>
+  </div>
+
+  <div class="grid-2-uneven">
+    <div>
+      <table class="cm-table">
+        <thead>
+          <tr>
+            <th colspan="2" rowspan="2">Confusion Matrix<br>(2 × 2 混淆矩阵)</th>
+            <th colspan="2">Predicted Value (预测值)</th>
+          </tr>
+          <tr>
+            <th>Positive (1 / Respond)</th>
+            <th>Negative (0 / Not)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th rowspan="2" style="width:18%;">Actual<br>(实际值)</th>
+            <th style="width:20%;">Positive (1)</th>
+            <td><b>True Positive (TP)</b><br>实际 1，猜对 1</td>
+            <td><b>False Negative (FN)</b><br>实际 1，漏判 0（漏抓）</td>
+          </tr>
+          <tr>
+            <th>Negative (0)</th>
+            <td><b>False Positive (FP)</b><br>实际 0，误判 1（误报）</td>
+            <td><b>True Negative (TN)</b><br>实际 0，猜对 0</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="box-warn" style="margin-bottom:4px;">
+        <b>SAS Event Classification Table 列顺序提醒 (W06 P283)</b>：SAS 输出表横排 4 列顺序通常是 <code>False Negative | True Negative | False Positive | True Positive</code>（FN 在最左！），代公式前一定看清列名并确认是 <b>VALIDATE</b> 行！
+      </div>
+
+      <table>
+        <thead>
+          <tr><th style="width:31%;">评估指标</th><th style="width:37%;">精确公式（手算直接列分数）</th><th style="width:32%;">含义 &amp; 理想方向</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Accuracy</b> (准确率)</td>
+            <td><code>(TP + TN) / (TP + TN + FP + FN)</code></td>
+            <td>总体猜对比例（越高越好；类别极度不平衡时会失真！）</td>
+          </tr>
+          <tr>
+            <td><b>Misclassification Rate</b> (<span class="kw">_MISC_</span>)</td>
+            <td><code>(FP + FN) / Total = 1 - Accuracy</code></td>
+            <td>总体猜错比例（<b>越低越好</b>，SAS 分类选模默认主指标）</td>
+          </tr>
+          <tr>
+            <td><b>Sensitivity</b> (灵敏度 / TPR)</td>
+            <td><code>TP / (TP + FN)</code><br>（分母 = <b>实际正类总数</b>）</td>
+            <td>实际为 1 中成功抓出的比例（<b>理想 = 100%</b>；ROC 纵轴）</td>
+          </tr>
+          <tr>
+            <td><b>Specificity</b> (特异度 / TNR)</td>
+            <td><code>TN / (TN + FP)</code><br>（分母 = <b>实际负类总数</b>）</td>
+            <td>实际为 0 中正确排除的比例（<b>理想 = 100%</b>）</td>
+          </tr>
+          <tr>
+            <td><b>1 - Specificity</b> (FPR)</td>
+            <td><code>FP / (TN + FP)</code></td>
+            <td>把实际 0 错判为 1 的误报率（<b>理想 = 0%</b>；ROC 横轴）</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card" style="margin-top:4px;">
+        <div class="card-hdr">Logistic Regression 优缺点速记 (P272)</div>
+        <ul class="compact">
+          <li><b>优点</b>：不仅能分类，还能清晰给出每个自变量的<b>影响方向、效应大小 (Odds Ratio) 及统计显著性</b>（强可解释性）。</li>
+          <li><b>缺点</b>：仅适用<b>二元目标变量</b>；难以捕捉特征间复杂的非线性/高阶交互关系（复杂关系改用决策树/集成/NN）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:5px;">
+      <div class="card">
+        <div class="card-hdr">商业目标与成本权衡（课件经典邮寄目录题 P265–268）</div>
+        <ul class="compact">
+          <li><b>Accuracy 陷阱 (P268)</b>：1,000 名客户仅 10 人会买；若全部预测“不买”，Accuracy 高达 <b>99%</b> (990/1000)，Specificity = 100%，但 <b>Sensitivity = 0%</b> (0/10)，白白丢掉全部 10 位买家（Earning = $0，Loss = $200）！</li>
+          <li><b>成本/利润决策公式 (P266)</b>：<br>若寄 1 份目录成本 = <code>$1</code>，漏掉 1 位买家净损失 = <code>$20</code>：<br>• <b>Loss = FN × $20 + FP × $1</b>（选 Loss 更低者！）<br>• <b>Earning = TP × $20 - TP × $1</b>（或按题意减全部寄出成本）</li>
+          <li><b>选模结论句式</b>：<span class="en">"Although Model A has higher overall accuracy ([95.5%] vs. [91.0%]), Model B has higher sensitivity ([100%] vs. [50%]) and lower total business loss ([$90] vs. [$140]), making Model B better aligned with our business goal."</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">ROC Curve 怎么看 (W06 P269–271)</div>
+        <ul class="compact">
+          <li><b>坐标轴</b>：纵轴 = <b>Sensitivity</b>；横轴 = <b>1 - Specificity</b>。</li>
+          <li><b>45° 直线 (Baseline)</b>：随机猜测（Sensitivity = 1 - Specificity，如 50% vs 50%，AUC = 0.5）。</li>
+          <li><b>怎么选最优模型</b>：曲线越弯向<b>左上角</b>（高 Sensitivity + 低 1-Specificity）、<b>曲线下面积 (AUC) 越大</b>越好！</li>
+          <li><b>双图核对</b>：同时看 <code>TRAIN</code> 和 <code>VALIDATE</code>，优先看 <b>VALIDATE</b> 曲线位置（例：Full Logit 曲线始终在 Reduced 之上 → Full Logit 更优）。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>IS5740 Management Support &amp; Business Intelligence Systems · 考场速查手册</span>
+    <span>第 3 页 / 共 5 页 · 逻辑回归 &amp; 分类模型评估</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 4: TREE + ENSEMBLE + NEURAL NET ==================== -->
+<div class="page">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">P4 · 决策树 (W09) ＋ 集成学习 (W10) ＋ 神经网络 (W11)</div>
+      <div class="topbar-sub">擅长捕捉复杂非线性与交互关系 · 重点：分裂指标、剪枝防过拟合、Bagging vs Boosting、迭代图与 Model Comparison</div>
+    </div>
+    <div class="nav-pills">
+      <span class="nav-pill">P1 总索引</span>
+      <span class="nav-pill">P2 线回+清洗</span>
+      <span class="nav-pill">P3 逻回+评估</span>
+      <span class="nav-pill active">P4 树+集成+NN</span>
+      <span class="nav-pill">P5 探索+无监督</span>
+    </div>
+  </div>
+
+  <div class="sec-hdr">
+    <span>一、Decision Tree：分裂准则、剪枝 (Subtree Assessment)、规则与重要性解读 (W09 P348–392)</span>
+    <span class="tag">剪枝找最低 Valid ASE 必考</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%;">核心模块 / SAS 表图</th>
+        <th style="width:36%;">公式 / 判读标准</th>
+        <th style="width:44%;">考场答题要点 &amp; 英文模板</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>基本特性 &amp; 树规模</b><br>(P348–349, P373)</td>
+        <td>• <b>Tree Size = 叶节点数 (Number of Leaf Nodes)</b>（不是分支长度/样本数！）。<br>• <b>无需</b>把名义变量转为 Dummy，可直接分裂 Nominal / Ordinal / Interval，且自动挑变量。</td>
+        <td><b>何时优于逻辑回归？</b> 当自变量与目标变量之间存在<b>复杂非线性关系或交互作用</b>时优先选决策树。<br><b>优</b>：易理解解释、自动选变量、支持多类型、捉非线性。<br><b>缺</b>：极易过拟合、对数据微小变化敏感（不稳定）、树太大难解读。</td>
+      </tr>
+      <tr>
+        <td><b>How to Split</b><br><span class="kw">Gini</span> / <span class="kw">Entropy</span><br><span class="kw">Information Gain</span><br><span class="kw">Logworth -log(p)</span></td>
+        <td>• <b>Gini</b> = <code>1 - [p(1)² + p(0)²]</code>（最纯=<b>0</b>，50/50 最乱=<b>0.5</b>）<br>• <b>Entropy</b> = <code>-p(1)log₂p(1) - p(0)log₂p(0)</code>（最纯=<b>0</b>，最乱=<b>1.0</b>）<br>• <b>Info Gain (IG)</b> = <code>Entropy(父) - Σ wᵢ·Entropy(子ᵢ)</code><br>• <b>Logworth (-log(p))</b>：SAS <code>Split Node</code> 弹窗中的 IG 代理指标。</td>
+        <td><b>选最佳分裂铁律</b>：选 <b>Information Gain 最大</b> 或 <b>Logworth (-log(p)) 最大</b> 的变量与切点（即分裂后子节点 Gini/Entropy 降幅最大、纯度提升最多）！<br><span style="color:#4b5563;">例 (P382)：Country 的 <code>-Log(p)=93.29</code> 最高 → 作为根节点第一分裂变量。</span></td>
+      </tr>
+      <tr>
+        <td><b>How to Avoid Overfitting</b><br><span class="kw">Subtree Assessment</span><br>Plot &amp; Table (必考！)</td>
+        <td><b>防过拟合两招</b>：① Stopping Rules（限制 <code>Max Depth</code>、最小 <code>Leaf Size</code>）；② <b>Pruning（剪枝）</b>：先长满 Maximal Tree，再依据 <b>Validation 误差</b>剪回。<br><b>读表/图规则</b>：找 <b>Validation Average Square Error (ASE) 最低点</b>对应的 Leaves 数！</td>
+        <td><span class="b-warn">Quiz 曾错必记</span> 例 (W09 Q5)：21 叶时 Valid ASE = <code>0.1431</code> 最低；23–24 叶 Train 继续降（<code>0.1413→0.1408</code>）但 Valid 反弹（<code>0.1433→0.1436</code>）= <b>Overfitting</b> → 必须剪到 <b>21 叶</b>并 <code>Freeze Tree</code>！<br><span class="en">"We prune the tree to [21] leaves where the Validation ASE reaches its minimum ([0.1431]); larger trees overfit the training data."</span></td>
+      </tr>
+      <tr>
+        <td><b>Node Rules &amp;</b><br><span class="kw">Variable Importance</span></td>
+        <td>• <b>Node Rules</b>：根→叶路径即 <code>IF [条件1] AND [条件2] THEN Predicted Y=1 (概率)</code>。<br>• <b>Variable Importance</b>：列出 <code>Importance</code>、<code>Validation Importance</code>（范围 0–1，越大越重要，0=未参与分裂）。</td>
+        <td><b>解读规则模板</b>：<span class="en">"If [Income ≤ $38,562] and [Age ≤ 37.5], the model predicts [Light beer] with probability [xx%]."</span><br>重要变量排序以 <b>Importance / Validation Importance</b> 高者优先。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-hdr">
+    <span>二、Ensemble Methods：Single Tree vs Bagging (Random Forest) vs Boosting (W10 P397–408)</span>
+    <span class="tag">横向对比 + 选模铁律</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%;">比较维度</th>
+        <th style="width:24%;">Single Decision Tree (单树)</th>
+        <th style="width:30%;">Bagging / Random Forest (<span class="kw">HP Forest</span>)</th>
+        <th style="width:30%;">Boosting (<span class="kw">Gradient Boosting</span>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>建树方式 &amp; 依赖</b></td>
+        <td>仅构建 <b>1 棵树</b></td>
+        <td><b>并行 (In Parallel)</b> 构建多棵树；各树彼此<b>独立 (Independent)</b></td>
+        <td><b>串行 (Sequentially)</b> 构建多棵弱树；后树<b>依赖 (Dependent)</b> 前树纠错</td>
+      </tr>
+      <tr>
+        <td><b>核心机制</b></td>
+        <td>单次递归分裂 + 剪枝</td>
+        <td><b>Bootstrap 随机抽样本</b> + 每次分裂<b>随机抽输入变量</b>，最后投票/平均</td>
+        <td>不断把多个<b>弱学习器 (weak learners)</b> 迭代聚焦于前序错分样本/残差 → 组成<b>强学习器</b></td>
+      </tr>
+      <tr>
+        <td><b>预测力 &amp; 过拟合</b></td>
+        <td>预测力较弱；<b>易过拟合</b>、不稳定</td>
+        <td>预测力显著提升；<b>抗过拟合较强</b>（但并非绝对不过拟合！）</td>
+        <td>预测力极强；但迭代过多易过拟合（常见信号：<b>Train Misc = 0</b> 但 Valid 较高）</td>
+      </tr>
+      <tr>
+        <td><b>可解释性 &amp; 参数</b></td>
+        <td><b>可解释性最强</b>（清晰 IF-THEN 规则）</td>
+        <td>黑盒，<b>可解释性弱</b>；可调最大深度、树数、抽样/分裂方式</td>
+        <td>黑盒，<b>可解释性弱</b>；需额外设 <b>Number of Iterations (树数)</b>、<b>Train Proportion</b></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box-warn">
+    <b>SAS <code>Model Comparison</code> 选最优模型铁律（W10 Quiz Q5 高频坑！）</b>：第一步先盯住列头 <code>Selection Criterion: Valid: Misclassification Rate</code>（分类）或 <code>Valid: Average Squared Error</code>（回归），<b>只选该 Selection Criterion 最低的模型</b>（SAS 也在 <code>Selected Model</code> 列标 <code>Y</code>）。<br>
+    <b>真题避坑</b>：若 HP Forest 的 <code>Valid: Misc = 0.025974</code>，Gradient Boosting 的 <code>Valid: Misc = 0.032468</code>（尽管 Boosting 的 <code>Train Misc = 0</code> 且 <code>Valid ASE</code> 更低），仍必须选 <b>HP Forest</b>！（Boosting <code>Train=0</code> 反而是过拟合信号！）
+  </div>
+
+  <div class="sec-hdr">
+    <span>三、Neural Network：迭代图防过拟合、4 种网络架构与优缺点 (W11 P435–470)</span>
+    <span class="tag">W11 核心考点</span>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-hdr">How NN Learns &amp; 迭代图 (Iteration Plot) 防过拟合</div>
+      <ul class="compact">
+        <li><b>三层结构</b>：Input Layer（输入特征）→ Hidden Layer（隐层提取非线性特征）→ Output Layer（输出最终预测 Y）。</li>
+        <li><b>迭代学习</b>：通过 Forward/Backpropagation 反复调整 <b>Weights &amp; Biases</b> 以降低预测误差。</li>
+        <li><b>Iteration Plot 判读 (P451, P457 必考！)</b>：随着 <code>Training Iterations</code> 增加，Train 误差持续下降，但 <b>Validation Error</b> 先降后升 → <b>找到 Validation Error 最低点对应的迭代数（如 Iteration = 6）</b>，在 Optimization 里将 <code>Maximum Iterations</code> 设为该值以防止 Overfitting！</li>
+        <li><b>结构调参</b>：增加隐层/节点能拟合更复杂非线性，但算力重且更易过拟合 → <b>实务靠多架构对比 Validation 表现</b>（如单层 / Funnel / HP Neural / Auto Neural）。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-hdr">4 种网络架构速认 (P447–450) ＋ 优缺点 (P452)</div>
+      <ul class="compact">
+        <li><b>Single Hidden Layer</b>：1 个隐层，足以捕捉多数非线性关系（最常用基线）。</li>
+        <li><b>Block Network</b>：每个隐层节点数相同（均衡通用）。</li>
+        <li><b>Funnel Network（漏斗）</b>：隐层节点数逐层递减，先抓广泛交互再压缩特征。</li>
+        <li><b>Cascade Network（级联）</b>：逐个顺序新增隐节点并与已有节点相连，<b>冻结之前学好的权重与偏置</b>。</li>
+        <li><b>优点</b>：预测性能优异，能识别输入与输出间高度复杂的非线性关系。</li>
+        <li><b>缺点</b>：① <b>“Black box” 黑盒</b>，无法解释单个变量对结果的影响方向/大小；② <b>不会自动识别最重要变量</b>；③ 输入变量多时权重暴增、<b>计算开销极大</b>。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>IS5740 Management Support &amp; Business Intelligence Systems · 考场速查手册</span>
+    <span>第 4 页 / 共 5 页 · 决策树、集成学习 &amp; 神经网络</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 5: EXPLORATION + ASSOC + CLUSTER + TRAPS ==================== -->
+<div class="page">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">P5 · 数据探索 (W02) ＋ 关联 (W03) ＋ 聚类 (W04) ＋ 防坑速算</div>
+      <div class="topbar-sub">基础概念 + 无监督分析解读模板 + 考场 10 大秒杀陷阱（特别针对无计算器笔试）</div>
+    </div>
+    <div class="nav-pills">
+      <span class="nav-pill">P1 总索引</span>
+      <span class="nav-pill">P2 线回+清洗</span>
+      <span class="nav-pill">P3 逻回+评估</span>
+      <span class="nav-pill">P4 树+集成+NN</span>
+      <span class="nav-pill active">P5 探索+无监督</span>
+    </div>
+  </div>
+
+  <div class="sec-hdr">
+    <span>一、Data Exploration：统计量阈值、变量类型与图表选型速查 (W02 P50–85)</span>
+    <span class="tag">Quiz 高频考点</span>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-hdr">分析流程 &amp; 统计探索 (StatExplore) 判读</div>
+      <ul class="compact">
+        <li><b>三阶段耗时</b>：<b>Pre-processing (~70% 最耗时！)</b> &gt; Analytics &gt; Post-processing。</li>
+        <li><b>变量类型</b>：<code>Binary</code> (0/1 二元互斥)；<code>Nominal</code> (无序类别，如城市)；<code>Ordinal</code> (有序等级，如 1–5 评分)；<code>Interval</code> (连续数值，如房价)。</li>
+        <li><b>Mean vs Median</b>：<code>Mean</code> 易受异常值拉偏；<code>Median</code> 不受异常值影响。</li>
+        <li><b>Skewness (偏度)</b>：<code>[-0.5, 0.5]</code> 近似对称；<code>|Skew| &gt; 1</code> 高度偏态。<br><b>正/右偏 (Positively)</b>：右尾拖长，<b>Mode &lt; Median &lt; Mean</b>；<br><b>负/左偏 (Negatively)</b>：左尾拖长，<b>Mean &lt; Median &lt; Mode</b>。</li>
+        <li><b>Kurtosis (峰度)</b>：<code>&gt; +3.0</code> 尖峰 (pointed/peaked)；<code>&lt; 3.0</code> 平缓 (flat)。</li>
+        <li><b>Covariance vs Correlation</b>：协方差受单位影响难比强弱；相关系数标准化到 <code>[-1, +1]</code>，用于发现冗余变量。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-hdr">图形探索 (Graph Explore) — 什么题选什么图？</div>
+      <table style="margin-bottom:0; font-size:7.45pt;">
+        <thead><tr><th style="width:31%;">图表类型</th><th style="width:69%;">适用变量与业务场景（Quiz 原题对应）</th></tr></thead>
+        <tbody>
+          <tr><td><b>Histogram</b></td><td>单个<b>连续变量 (Interval)</b> 的频数分布与偏态（如房价分布、查右偏做 Log 变换）</td></tr>
+          <tr><td><b>Boxplot</b></td><td>展示分布中心 (Median)、四分位、范围及<b>识别 Outliers / Skewness</b></td></tr>
+          <tr><td><b>Pie Chart</b></td><td>单个<b>分类变量 (Nominal / Ordinal)</b> 各类别占整体的构成比例（如 1–5 等级 condition 构成！）</td></tr>
+          <tr><td><b>Bar Chart</b></td><td>按分组比较数值大小/均值（如各 condition 的平均房价、各 Cluster 均值）</td></tr>
+          <tr><td><b>Line Graph</b></td><td>展示趋势或时间序列变化（随时间/连续轴变动）</td></tr>
+          <tr><td><b>Scatterplot</b></td><td><b>2 个连续变量</b>之间的关系、相关性与异常点（如鸡蛋价格 vs 销量）</td></tr>
+          <tr><td><b>Scatter Matrix</b></td><td><b>多个连续变量</b>两两关系，快速识别高相关多重共线性变量</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-hdr">
+    <span>二、Association Rules (关联规则 · 无监督学习)：三指标公式、选最优规则与商业建议 (W03 P115–141)</span>
+    <span class="tag">手算 + 选规则必考</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%;">术语 / SAS 列名</th>
+        <th style="width:34%;">定义 &amp; 精确公式（规则 <code>If A =&gt; then C</code>）</th>
+        <th style="width:46%;">怎么判优劣 &amp; 考场英文解读模板</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>A =&gt; C</b></td>
+        <td><code>A</code> = <b>Antecedent (前件 / LHS)</b>；<code>C</code> = <b>Consequent (后件 / RHS)</b>。<br>任务：找商品共现模式（<b>不能</b>预测公司未来营收！）。</td>
+        <td><b>有效规则 (Valid Rule)</b>：必须同时满足决策者设定的 <b>Minimum Support</b> 和 <b>Minimum Confidence</b>。</td>
+      </tr>
+      <tr>
+        <td><span class="kw">SUPPORT</span> (%)</td>
+        <td><code>P(A ∩ C) = 同时含 A 与 C 的交易数 / 总交易数</code></td>
+        <td>衡量覆盖频次。<b>坑</b>：Support 太低（如 1.35%，电钻→苹果）即便 Conf=100% 也无商业推广价值！</td>
+      </tr>
+      <tr>
+        <td><span class="kw">CONF</span> (%)<br><span class="kw">EXP_CONF</span> (%)</td>
+        <td>• <code>Confidence = P(C|A) = 同时含 A、C / 含 A 交易数</code><br>• <code>Expected Confidence = Support(C) = P(C)</code></td>
+        <td><b>Conf 解读</b>：<span class="en">"Customers who buy [A] have a [50%] probability of also buying [C]."</span></td>
+      </tr>
+      <tr>
+        <td><span class="kw">LIFT</span></td>
+        <td><code>Lift = Confidence(A=&gt;C) / Support(C)</code><br>（即 <code>CONF / EXP_CONF</code>）</td>
+        <td>• <span class="b-sig">Lift &gt; 1</span> <b>正相关/互补品</b>：<span class="en">"Customers who buy [A] are [Lift] times as likely to buy [C] as customers in general."</span><br>• <b>Lift = 1</b>：相互独立 &nbsp;• <b>Lift &lt; 1</b>：负相关/替代品（剔除！）</td>
+      </tr>
+      <tr>
+        <td><b>选 Best Rule &amp;<br>商业建议模板</b></td>
+        <td><b>三步选优</b>：① 删 <code>Lift ≤ 1</code>；② 删 <code>Support</code> 过低（远低于均值）；③ 在高 Support + 高 Conf + 显著 Lift&gt;1 中选综合最优。</td>
+        <td><b>商业建议</b>：Store layout / product placement（货架摆放）、Cross-selling / Up-selling、Bundling with discount offers。<br><b>局限</b>：商品种类多时计算复杂度指数增长；<b>仅表示相关性，不代表因果关系 (No causality)</b>。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-hdr">
+    <span>三、Cluster Analysis (聚类分析 · 无监督学习)：算法、结果解读与优缺点 (W04 P145–184)</span>
+    <span class="tag">Segment Profile 必考</span>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-hdr">核心概念：距离、Hierarchical vs K-Means</div>
+      <ul class="compact">
+        <li><b>任务与划分</b>：依据多特征相似性将观测分群（如按年龄/收入/资产细分客户）；属<b>无监督学习，无需 Data Partition</b>！</li>
+        <li><b>相似性度量</b>：<b>Euclidean Distance（欧氏距离）</b>（不是 Skewness/Kurtosis）。</li>
+        <li><b>Hierarchical Clustering</b>：层次聚类，输出 <b>Dendrogram（树状图）</b>，适合小数据集。</li>
+        <li><b>K-Means (Partitioning)</b>：适合大数据集；<b>必须预先指定簇数 k</b>，通过迭代计算质心 (Centroid) 分配样本；最终解不一定全局最优；<b>对异常值极度敏感</b>（先用 Filter 节点去异常值！）。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-hdr">How to Interpret Clusters &amp; 聚类难点</div>
+      <ul class="compact">
+        <li><b>SAS Cluster 4 窗</b>：<code>Segment Plot</code>（各变量按簇分布）、<code>Mean Statistics</code>（各簇均值统计——贴画像标签）、<code>Segment Size</code>（饼图看各簇规模）、<code>Output</code>。</li>
+        <li><b>超过 3 个变量怎么解读？</b> → 用 Assess 栏的 <b>Segment Profile</b> 节点：将单簇分布与总体分布叠加对比，并按变量区分能力自动排序！</li>
+        <li><b>联动回归 (W10 Lifting)</b>：把 <code>_SEGMENT_</code> 接入线性回归检验不同簇的目标变量均值是否存在统计显著差异。</li>
+        <li><b>三大挑战</b>：不能自动有效处理异常值；最佳分群随业务目标变化；赋予聚类结果有意义的商业解释通常具有挑战性。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-hdr">
+    <span>四、无计算器考场速算技巧 &amp; 10 大“一票否决”防踩坑清单</span>
+    <span class="tag">交卷前必核</span>
+  </div>
+
+  <div class="grid-2-uneven" style="margin-bottom:0; grid-template-columns: 1.38fr 0.62fr;">
+    <div class="box" style="margin-bottom:0; padding:3.5px 6px; font-size:7.35pt; line-height:1.22;">
+      <div class="box-title" style="font-size:7.65pt;">10 大高频考场秒杀陷阱（看到即警觉）</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <ul class="compact">
+          <li><b>1.</b> <code>&lt;.0001</code> 是<b>极显著</b>（远 &lt; 0.05），非不显著！</li>
+          <li><b>2.</b> 逻回 <code>Estimate</code> <b>不能</b>当概率增减，算几率看 <code>|Exp(Est)-1|%</code>；<code>OR=1</code> 是<b>无影响</b>！</li>
+          <li><b>3.</b> <b>无监督</b>（关联/聚类）<b>不能</b>预测营收，<b>无需 Data Partition</b>。</li>
+          <li><b>4.</b> <b>决策树</b>无需把名义变量转 0/1 虚拟变量（回归才需）。</li>
+          <li><b>5.</b> 选模/剪枝/停迭代以 <b>Validation</b> 为准；<code>Train=0</code> 但 Valid 高 = <b>Overfit</b>！</li>
+        </ul>
+        <ul class="compact">
+          <li><b>6.</b> <b>Model Comparison</b> 严守 <code>Selection Criterion</code> 主列，别被副列带偏。</li>
+          <li><b>7.</b> <b>Forward/Backward</b> 不能查过拟合；<b>变换</b>不保证一定提效。</li>
+          <li><b>8.</b> <b>Imputation</b>=保留缺失行；稳方差/消非线性=<b>Transformation</b>。</li>
+          <li><b>9.</b> 真实业务峰值（复活节）=<b>保留+加 Binary</b>；录入错（200岁）才删。</li>
+          <li><b>10.</b> <b>Bagging=并行独立</b>，<b>Boosting=串行依赖</b>；均黑盒弱于单树。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="padding:3.5px 5.5px; font-size:7.3pt; line-height:1.22;">
+      <div class="card-hdr" style="font-size:7.6pt;">无计算器心算 4 招</div>
+      <ul class="compact">
+        <li><b>① Odds 百分比</b>：小数点右移 2 位！<br><code>1.025 → +2.5%</code>；<code>0.937 → -6.3%</code></li>
+        <li><b>② Odds 锚点</b>：<code>p=0.5→Odds=1, log=0</code>；<code>p=0.8→4</code>；<code>p=0.2→0.25</code></li>
+        <li><b>③ Lift 速算</b>：<code>Conf/EXP_CONF</code> 同乘 100 约分（<code>10%/5%=2</code>）</li>
+        <li><b>④ 混淆矩阵/R²</b>：除不尽先写<b>完整分数式</b>保步骤分！</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>IS5740 Management Support &amp; Business Intelligence Systems · 考场速查手册</span>
+    <span>第 5 页 / 共 5 页 · 数据探索、关联规则、聚类 &amp; 防坑总汇</span>
+  </div>
+</div>
+
+</body>
+</html>

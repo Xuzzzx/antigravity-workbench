@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鳄鱼骑自行车 · SVG 动画</title>
+  <style>
+    :root {
+      --bg-top: #e8f6ff;
+      --bg-bottom: #f3faef;
+      --card-bg: #ffffff;
+      --text-main: #1f3329;
+      --text-muted: #546d60;
+      --accent: #2f8f54;
+      --pill-bg: #eef7f1;
+      --pill-border: #d2ead9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    }
+
+    .stage-card {
+      width: 100%;
+      max-width: 1000px;
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 20px 20px 18px;
+      box-shadow:
+        0 20px 50px rgba(27, 67, 45, 0.12),
+        0 4px 14px rgba(27, 67, 45, 0.06);
+      border: 1px solid rgba(47, 143, 84, 0.12);
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 0 6px 14px;
+    }
+
+    .stage-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+    }
+
+    .stage-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .svg-frame {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #8fd3fb;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+    }
+
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .feature-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 4px 2px;
+      justify-content: center;
+    }
+
+    .feature-pill {
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage-card">
+    <header class="stage-header">
+      <h1 class="stage-title">鳄鱼骑自行车 · 纯 SVG 动画</h1>
+      <p class="stage-subtitle">纯原生 SVG SMIL 驱动 · 零外部脚本依赖</p>
+    </header>
+
+    <div class="svg-frame">
+      <!--
+        画布坐标系：960 × 560，面向右侧骑行
+        关键机械几何点：
+          - 后轮中心：(316, 400)，半径 68
+          - 前轮中心：(616, 400)，半径 68
+          - 中轴/牙盘中心 (BB)：(448, 394)，曲柄半径 32
+          - 车座髋部支点：(402, 262)
+          - 近侧/远侧车把握点：(524, 222) / (542, 214)
+          - 主循环周期：1.2s（车轮、牙盘、曲柄、双腿踩踏、身体前倾摆动、路面滚动完全同频）
+      -->
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 960 560"
+        width="960"
+        height="560"
+        role="img"
+        aria-label="鳄鱼骑自行车SVG动画：包含鳄鱼头部、身体、手臂与手、双腿踩踏，以及自行车双轮旋转、车架和前后LED灯板"
+      >
+        <defs>
+          <!-- 画布裁剪区 -->
+          <clipPath id="sceneClip">
+            <rect x="0" y="0" width="960" height="560" rx="18" />
+          </clipPath>
+
+          <!-- 天空与环境渐变 -->
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#69C2F7" />
+            <stop offset="56%" stop-color="#BCE7FF" />
+            <stop offset="100%" stop-color="#FFF4D6" />
+          </linearGradient>
+
+          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFBE0" stop-opacity="1" />
+            <stop offset="45%" stop-color="#FFE066" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#FFD147" stop-opacity="0" />
+          </radialGradient>
+
+          <linearGradient id="hillFarGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8FD4AA" />
+            <stop offset="100%" stop-color="#62B286" />
+          </linearGradient>
+
+          <linearGradient id="hillMidGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6DC774" />
+            <stop offset="100%" stop-color="#48A158" />
+          </linearGradient>
+
+          <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#656F7D" />
+            <stop offset="100%" stop-color="#47505E" />
+          </linearGradient>
+
+          <!-- 鳄鱼配色渐变 -->
+          <linearGradient id="crocGreen" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#58C97A" />
+            <stop offset="55%" stop-color="#399E59" />
+            <stop offset="100%" stop-color="#25753F" />
+          </linearGradient>
+
+          <linearGradient id="crocGreenDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#358C52" />
+            <stop offset="100%" stop-color="#1E5D33" />
+          </linearGradient>
+
+          <linearGradient id="crocBelly" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FDF4C8" />
+            <stop offset="100%" stop-color="#EBD686" />
+          </linearGradient>
+
+          <linearGradient id="scarfRed" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FF6B57" />
+            <stop offset="100%" stop-color="#D43326" />
+          </linearGradient>
+
+          <!-- 自行车车架与金属渐变 -->
+          <linearGradient id="frameRed" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF7463" />
+            <stop offset="45%" stop-color="#E34232" />
+            <stop offset="100%" stop-color="#A82115" />
+          </linearGradient>
+
+          <linearGradient id="metalGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F5F8FB" />
+            <stop offset="50%" stop-color="#BAC5D0" />
+            <stop offset="100%" stop-color="#7D8B9B" />
+          </linearGradient>
+
+          <linearGradient id="saddleGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7D4A2D" />
+            <stop offset="100%" stop-color="#4A2816" />
+          </linearGradient>
+
+          <!-- 灯板发光渐变与光束 -->
+          <linearGradient id="frontLampLens" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="45%" stop-color="#FFF3A8" />
+            <stop offset="100%" stop-color="#FFC738" />
+          </linearGradient>
+
+          <linearGradient id="lightBeamGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+            <stop offset="0%" stop-color="#FFF5B3" stop-opacity="0.62" />
+            <stop offset="42%" stop-color="#FFF5B3" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#FFF5B3" stop-opacity="0" />
+          </linearGradient>
+
+          <linearGradient id="rearLampLens" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FF9C9C" />
+            <stop offset="50%" stop-color="#FF2B3A" />
+            <stop offset="100%" stop-color="#B00D1B" />
+          </linearGradient>
+
+          <radialGradient id="rearGlowHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FF3B48" stop-opacity="0.58" />
+            <stop offset="100%" stop-color="#FF3B48" stop-opacity="0" />
+          </radialGradient>
+
+          <!-- 柔和发光滤镜（供前后灯板使用） -->
+          <filter id="lampGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="3.2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <!-- 复用车轮模板（中心在原点 0,0，外径半径 68） -->
+          <g id="wheel-template">
+            <!-- 12 根不锈钢辐条 -->
+            <g stroke="#CFD8E3" stroke-width="2.1" stroke-linecap="round">
+              <line x1="-54" y1="0" x2="54" y2="0" />
+              <line x1="0" y1="-54" x2="0" y2="54" />
+              <line x1="-46.8" y1="-27" x2="46.8" y2="27" />
+              <line x1="-27" y1="-46.8" x2="27" y2="46.8" />
+              <line x1="27" y1="-46.8" x2="-27" y2="46.8" />
+              <line x1="46.8" y1="-27" x2="-46.8" y2="27" />
+            </g>
+            <!-- 辐条反光片（旋转视觉更醒目） -->
+            <rect x="31" y="-4" width="14" height="8" rx="3.5" fill="#FFAE2B" stroke="#B86B00" stroke-width="1" />
+            <rect x="-45" y="-4" width="14" height="8" rx="3.5" fill="#FFAE2B" stroke="#B86B00" stroke-width="1" />
+            <!-- 气门嘴 -->
+            <rect x="-2" y="42" width="4" height="12" rx="1.5" fill="#D4A63B" />
+            <!-- 橡胶外胎 -->
+            <circle cx="0" cy="0" r="62" fill="none" stroke="#2B323C" stroke-width="12" />
+            <!-- 胎面纹路 -->
+            <circle cx="0" cy="0" r="66.5" fill="none" stroke="#1E232B" stroke-width="2.4" stroke-dasharray="6 7" />
+            <!-- 复古白边圈 -->
+            <circle cx="0" cy="0" r="56.5" fill="none" stroke="#F4EFE1" stroke-width="2.6" />
+            <!-- 铝合金轮圈 -->
+            <circle cx="0" cy="0" r="53" fill="none" stroke="url(#metalGrad)" stroke-width="4.5" />
+            <circle cx="0" cy="0" r="50.5" fill="none" stroke="#6F7D8E" stroke-width="1.2" />
+            <!-- 花鼓与轴心 -->
+            <circle cx="0" cy="0" r="11" fill="url(#metalGrad)" stroke="#5A6675" stroke-width="2" />
+            <circle cx="0" cy="0" r="4.8" fill="#3B4450" />
+            <circle cx="0" cy="0" r="2" fill="#E3EAF2" />
+          </g>
+        </defs>
+
+        <g clip-path="url(#sceneClip)">
+          <!-- ============================================================ -->
+          <!-- 第 1 层：阳光公园背景（天空、太阳、流云、远山、树丛、无缝滚动车道） -->
+          <!-- ============================================================ -->
+          <g id="scene-background">
+            <!-- 天空 -->
+            <rect x="0" y="0" width="960" height="466" fill="url(#skyGrad)" />
+
+            <!-- 旋转太阳 -->
+            <g id="sun">
+              <circle cx="826" cy="94" r="68" fill="url(#sunGlow)" />
+              <g stroke="#FFE066" stroke-width="3.5" stroke-linecap="round" opacity="0.72">
+                <line x1="826" y1="36" x2="826" y2="48" />
+                <line x1="826" y1="140" x2="826" y2="152" />
+                <line x1="768" y1="94" x2="780" y2="94" />
+                <line x1="872" y1="94" x2="884" y2="94" />
+                <line x1="785" y1="53" x2="794" y2="62" />
+                <line x1="858" y1="126" x2="867" y2="135" />
+                <line x1="867" y1="53" x2="858" y2="62" />
+                <line x1="794" y1="126" x2="785" y2="135" />
+                <animateTransform
+                  attributeName="transform"
+                  type="rotate"
+                  from="0 826 94"
+                  to="360 826 94"
+                  dur="30s"
+                  repeatCount="indefinite"
+                />
+              </g>
+              <circle cx="826" cy="94" r="32" fill="#FFE675" />
+              <circle cx="820" cy="88" r="24" fill="#FFF4B5" opacity="0.55" />
+            </g>
+
+            <!-- 缓慢漂移白云（960px 无缝循环） -->
+            <g id="clouds" opacity="0.92">
+              <g>
+                <!-- 第一组云 -->
+                <g fill="#FFFFFF">
+                  <path d="M90,118 C90,104 104,95 118,98 C126,84 148,80 162,92 C176,89 190,100 188,116 C198,118 202,130 192,135 L94,135 C82,134 80,121 90,118 Z" />
+                  <path d="M358,86 C358,74 370,66 382,70 C390,56 412,54 424,66 C438,63 450,74 448,87 C456,90 458,100 448,104 L362,104 C351,103 349,91 358,86 Z" />
+                  <path d="M622,138 C622,126 634,119 645,122 C652,110 672,108 683,119 C695,117 706,126 704,138 C712,140 713,149 704,153 L626,153 C616,152 614,141 622,138 Z" />
+                </g>
+                <!-- 第二组云（右移 960px 实现无缝衔接） -->
+                <g transform="translate(960, 0)" fill="#FFFFFF">
+                  <path d="M90,118 C90,104 104,95 118,98 C126,84 148,80 162,92 C176,89 190,100 188,116 C198,118 202,130 192,135 L94,135 C82,134 80,121 90,118 Z" />
+                  <path d="M358,86 C358,74 370,66 382,70 C390,56 412,54 424,66 C438,63 450,74 448,87 C456,90 458,100 448,104 L362,104 C351,103 349,91 358,86 Z" />
+                  <path d="M622,138 C622,126 634,119 645,122 C652,110 672,108 683,119 C695,117 706,126 704,138 C712,140 713,149 704,153 L626,153 C616,152 614,141 622,138 Z" />
+                </g>
+                <animateTransform
+                  attributeName="transform"
+                  type="translate"
+                  from="0 0"
+                  to="-960 0"
+                  dur="28s"
+                  repeatCount="indefinite"
+                />
+              </g>
+            </g>
+
+            <!-- 远景山丘（960px 无缝视差滚动） -->
+            <g id="far-hills">
+              <g>
+                <path d="M0,382 Q120,318 240,362 T480,356 T720,334 T960,382 L960,466 L0,466 Z" fill="url(#hillFarGrad)" />
+                <path d="M960,382 Q1080,318 1200,362 T1440,356 T1680,334 T1920,382 L1920,466 L960,466 Z" fill="url(#hillFarGrad)" />
+                <animateTransform
+                  attributeName="transform"
+                  type="translate"
+                  from="0 0"
+                  to="-960 0"
+                  dur="16s"
+                  repeatCount="indefinite"
+                />
+              </g>
+            </g>
+
+            <!-- 中景草坡与公园树木（960px 无缝视差滚动） -->
+            <g id="mid-park">
+              <g>
+                <g id="park-tile-1">
+                  <path d="M0,418 Q160,386 320,412 T640,404 T960,418 L960,466 L0,466 Z" fill="url(#hillMidGrad)" />
+                  <!-- 树 1 -->
+                  <rect x="116" y="376" width="10" height="44" rx="3" fill="#7D5538" />
+                  <circle cx="121" cy="360" r="28" fill="#3D9956" />
+                  <circle cx="106" cy="368" r="18" fill="#4DB367" />
+                  <circle cx="136" cy="369" r="17" fill="#33864A" />
+                  <!-- 灌木 1 -->
+                  <ellipse cx="256" cy="434" rx="34" ry="18" fill="#46A85C" />
+                  <ellipse cx="274" cy="437" rx="22" ry="13" fill="#5AC06E" />
+                  <!-- 树 2（松树） -->
+                  <rect x="448" y="388" width="9" height="36" rx="3" fill="#7A5234" />
+                  <polygon points="452,326 424,372 480,372" fill="#32874C" />
+                  <polygon points="452,350 420,398 484,398" fill="#3C9C58" />
+                  <!-- 灌木 2 + 小花 -->
+                  <ellipse cx="732" cy="432" rx="38" ry="19" fill="#43A358" />
+                  <circle cx="718" cy="428" r="3.5" fill="#FFE169" />
+                  <circle cx="738" cy="424" r="3" fill="#FF8787" />
+                  <circle cx="752" cy="431" r="3.5" fill="#FFE169" />
+                  <!-- 树 3 -->
+                  <rect x="814" y="370" width="11" height="50" rx="3" fill="#7D5538" />
+                  <circle cx="819" cy="352" r="31" fill="#3A9652" />
+                  <circle cx="801" cy="362" r="20" fill="#4FB869" />
+                  <circle cx="836" cy="363" r="19" fill="#2F8045" />
+                </g>
+                <use href="#park-tile-1" x="960" y="0" />
+                <animateTransform
+                  attributeName="transform"
+                  type="translate"
+                  from="0 0"
+                  to="-960 0"
+                  dur="7.2s"
+                  repeatCount="indefinite"
+                />
+              </g>
+            </g>
+
+            <!-- 路缘与自行车道 -->
+            <rect x="0" y="446" width="960" height="12" fill="#58B362" />
+            <rect x="0" y="458" width="960" height="8" fill="#CFD7DE" />
+            <line x1="0" y1="466" x2="960" y2="466" stroke="#9AA5B1" stroke-width="2" />
+            <rect x="0" y="466" width="960" height="58" fill="url(#roadGrad)" />
+
+            <!-- 滚动车道虚线与小石子（周期 428px / 1.2s ≈ 轮胎周长 2π×68 = 427.3px，无打滑滚动） -->
+            <g id="road-markings">
+              <g>
+                <g id="road-tile">
+                  <rect x="18" y="491" width="66" height="6" rx="3" fill="#EEF2F6" opacity="0.88" />
+                  <rect x="160" y="491" width="66" height="6" rx="3" fill="#EEF2F6" opacity="0.88" />
+                  <rect x="302" y="491" width="66" height="6" rx="3" fill="#EEF2F6" opacity="0.88" />
+                  <ellipse cx="96" cy="478" rx="6" ry="2.2" fill="#3B4350" opacity="0.55" />
+                  <ellipse cx="248" cy="511" rx="8" ry="2.5" fill="#3B4350" opacity="0.55" />
+                  <ellipse cx="386" cy="480" rx="5" ry="2" fill="#3B4350" opacity="0.5" />
+                </g>
+                <use href="#road-tile" x="428" y="0" />
+                <use href="#road-tile" x="856" y="0" />
+                <use href="#road-tile" x="1284" y="0" />
+                <animateTransform
+                  attributeName="transform"
+                  type="translate"
+                  from="0 0"
+                  to="-428 0"
+                  dur="1.2s"
+                  repeatCount="indefinite"
+                />
+              </g>
+            </g>
+
+            <!-- 前景草边 -->
+            <rect x="0" y="524" width="960" height="36" fill="#469F55" />
+            <rect x="0" y="524" width="960" height="5" fill="#5CC069" />
+
+            <!-- 自行车地面投影（随踩踏节奏轻微呼吸） -->
+            <ellipse cx="466" cy="472" rx="196" ry="12" fill="#2A323D" opacity="0.34">
+              <animate attributeName="rx" values="194; 201; 194" dur="0.6s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.31; 0.38; 0.31" dur="0.6s" repeatCount="indefinite" />
+            </ellipse>
+
+            <!-- 轻快迎风速度线 -->
+            <g stroke="#FFFFFF" stroke-linecap="round" fill="none" opacity="0.55">
+              <line x1="880" y1="184" x2="942" y2="184" stroke-width="2.6">
+                <animateTransform attributeName="transform" type="translate" from="80 0" to="-1020 0" dur="1.7s" repeatCount="indefinite" />
+              </line>
+              <line x1="740" y1="296" x2="790" y2="296" stroke-width="2">
+                <animateTransform attributeName="transform" type="translate" from="260 0" to="-840 0" dur="1.4s" repeatCount="indefinite" />
+              </line>
+              <line x1="820" y1="126" x2="862" y2="126" stroke-width="2">
+                <animateTransform attributeName="transform" type="translate" from="140 0" to="-940 0" dur="2.1s" repeatCount="indefinite" />
+              </line>
+            </g>
+          </g>
+
+          <!-- ============================================================ -->
+          <!-- 第 2 层：远侧肢体与远侧脚踏（位于车架后方，营造 2.5D 景深）       -->
+          <!-- ============================================================ -->
+
+          <!-- 鳄鱼远侧手臂与手（同步跟随身体前倾摆动，手掌紧握远侧车把） -->
+          <g id="croc-far-arm-pivot">
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              values="2.25 402 262; 3.88 402 262; 5.06 402 262; 5.50 402 262; 5.06 402 262; 3.88 402 262; 2.25 402 262; 0.62 402 262; -0.56 402 262; -1.00 402 262; -0.56 402 262; 0.62 402 262; 2.25 402 262; 3.88 402 262; 5.06 402 262; 5.50 402 262; 5.06 402 262; 3.87 402 262; 2.25 402 262; 0.63 402 262; -0.56 402 262; -1.00 402 262; -0.56 402 262; 0.63 402 262; 2.25 402 262"
+              dur="1.2s"
+              repeatCount="indefinite"
+            />
+            <g id="croc-far-arm" transform="translate(456, 180)">
+              <g id="croc-far-upper-arm">
+                <animateTransform
+                  attributeName="transform"
+                  type="rotate"
+                  values="45.07; 45.95; 46.35; 46.45; 46.35; 45.95; 45.07; 43.70; 42.29; 41.65; 42.29; 43.70; 45.07; 45.95; 46.35; 46.45; 46.35; 45.95; 45.07; 43.70; 42.29; 41.65; 42.29; 43.70; 45.07"
+                  dur="1.2s"
+                  repeatCount="indefinite"
+                />
+                <!-- 远侧上臂 -->
+                <path d="M-4,-9.5 C16,-11 38,-9 52,-7.2 C58,-6.5 60,6.5 52,7.2 C38,9 16,11 -4,9.5 C-11,8.5 -11,-8.5 -4,-9.5 Z" fill="url(#crocGreenDark)" />
+                <path d="M-4,-9.5 C16,-11 38,-9 52,-7.2 M52,7.2 C38,9 16,11 -4,9.5" fill="none" stroke="#184C29" stroke-width="2" stroke-linecap="round" />
+                <g transform="translate(52, 0)">
+                  <g id="croc-far-forearm">
+                    <animateTransform
+                      attributeName="transform"
+                      type="rotate"
+                      values="-54.99; -61.33; -65.57; -67.06; -65.57; -61.33; -54.99; -47.83; -41.82; -39.40; -41.82; -47.83; -54.99; -61.33; -65.57; -67.06; -65.57; -61.33; -54.99; -47.83; -41.82; -39.40; -41.82; -47.83; -54.99"
+                      dur="1.2s"
+                      repeatCount="indefinite"
+                    />
+                    <!-- 远侧前臂（肘部无缝衔接） -->
+                    <circle cx="0" cy="0" r="7.4" fill="url(#crocGreenDark)" />
+                    <path d="M-2,-7.5 C15,-8 34,-7 48,-5.5 C53,-5 53,5 48,5.5 C34,7 15,8 -2,7.5 Z" fill="url(#crocGreenDark)" />
+                    <path d="M-2,-7.5 C15,-8 34,-7 48,-5.5 M48,5.5 C34,7 15,8 -2,7.5" fill="none" stroke="#184C29" stroke-width="2" stroke-linecap="round" />
+                    <!-- 远侧手掌 -->
+                    <g transform="translate(48, 0)">
+                      <g id="croc-far-hand">
+                        <animateTransform
+                          attributeName="transform"
+                          type="rotate"
+                          values="-0.33; 3.50; 6.15; 7.10; 6.15; 3.50; -0.33; -4.50; -7.90; -9.26; -7.90; -4.50; -0.33; 3.50; 6.15; 7.10; 6.15; 3.50; -0.33; -4.50; -7.90; -9.26; -7.90; -4.50; -0.33"
+                          dur="1.2s"
+                          repeatCount="indefinite"
+                        />
+                        <ellipse cx="3" cy="0" rx="10" ry="8" fill="#2A7A46" stroke="#184C29" stroke-width="1.8" />
+                        <circle cx="8" cy="-4.5" r="3.4" fill="#328A50" stroke="#184C29" stroke-width="1.4" />
+                        <circle cx="10" cy="0" r="3.4" fill="#328A50" stroke="#184C29" stroke-width="1.4" />
+                        <circle cx="8" cy="4.5" r="3.2" fill="#328A50" stroke="#184C29" stroke-width="1.4" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- 自行车远侧曲柄与远侧脚踏（与近侧相差 180°） -->
+          <g id="bike-far-crank">
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0 448 394"
+              to="360 448 394"
+              dur="1.2s"
+              repeatCount="indefinite"
+            />
+            <line x1="448" y1="394" x2="416" y2="394" stroke="#6E7A89" stroke-width="7.5" stroke-linecap="round" />
+            <!-- 远侧脚踏平台（反向同步旋转以始终保持水平） -->
+            <g id="bike-far-pedal">
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="0 416 394"
+                to="-360 416 394"
+                dur="1.2s"
+                repeatCount="indefinite"
+              />
+              <rect x="401" y="390" width="30" height="8.5" rx="3" fill="#2C343F" stroke="#1A2027" stroke-width="1.5" />
+              <rect x="407" y="393" width="18" height="2.6" rx="1.2" fill="#F5A623" />
+            </g>
+          </g>
+
+          <!-- 鳄鱼远侧腿部（与近侧腿 180° 交替上下踩踏，脚底精准贴合远侧脚踏） -->
+          <g id="croc-far-leg" transform="translate(412, 260)">
+            <g id="croc-far-thigh">
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="47.47; 43.08; 38.02; 32.40; 26.56; 21.09; 16.74; 14.13; 13.59; 15.05; 18.24; 22.80; 28.34; 34.46; 40.78; 46.84; 52.09; 55.98; 58.17; 58.78; 58.12; 56.53; 54.19; 51.16; 47.47"
+                dur="1.2s"
+                repeatCount="indefinite"
+              />
+              <!-- 远侧大腿 -->
+              <path d="M-10,-16 C18,-21 56,-18 86,-12 C95,-10 95,10 86,12 C56,17 18,19 -10,16 C-21,14 -21,-14 -10,-16 Z" fill="url(#crocGreenDark)" />
+              <path d="M-10,-16 C18,-21 56,-18 86,-12 C94,-10 96,-2 94,4 M86,12 C56,17 18,19 -10,16" fill="none" stroke="#174A28" stroke-width="2.2" stroke-linecap="round" />
+              <g transform="translate(86, 0)">
+                <g id="croc-far-shin">
+                  <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    values="86.33; 94.21; 101.05; 106.44; 109.93; 111.20; 110.09; 106.75; 101.49; 94.73; 86.91; 78.44; 69.67; 61.00; 52.91; 46.03; 41.21; 39.38; 40.98; 45.61; 52.37; 60.40; 69.05; 77.82; 86.33"
+                    dur="1.2s"
+                    repeatCount="indefinite"
+                  />
+                  <!-- 远侧小腿（膝部无缝衔接） -->
+                  <circle cx="0" cy="0" r="11.2" fill="url(#crocGreenDark)" />
+                  <path d="M-2,-11.5 C22,-13 54,-10.5 84,-7.5 C90,-6.8 90,6.8 84,7.5 C54,10.5 22,12 -2,11 Z" fill="url(#crocGreenDark)" />
+                  <path d="M-2,-11.5 C22,-13 54,-10.5 84,-7.5 M84,7.5 C54,10.5 22,12 -2,11" fill="none" stroke="#174A28" stroke-width="2.2" stroke-linecap="round" />
+                  <!-- 远侧脚掌 -->
+                  <g transform="translate(84, 0)">
+                    <g id="croc-far-foot">
+                      <animateTransform
+                        attributeName="transform"
+                        type="rotate"
+                        values="-131.80; -137.36; -141.07; -142.49; -141.42; -138.02; -132.83; -126.61; -120.00; -113.43; -107.16; -101.31; -96.00; -91.39; -87.69; -85.21; -84.37; -85.63; -89.15; -94.65; -101.57; -109.28; -117.23; -124.91; -131.80"
+                        dur="1.2s"
+                        repeatCount="indefinite"
+                      />
+                      <path d="M-10,-4 C-4,-8 8,-7 22,-2 C28,0 29,6 24,8.5 L-11,8.5 C-16,8.5 -16,0 -10,-4 Z" fill="#2A7A46" stroke="#174A28" stroke-width="2" />
+                      <!-- 脚踝无缝融合 -->
+                      <circle cx="0" cy="-1.5" r="6.4" fill="#2A7A46" />
+                      <!-- 爪尖 -->
+                      <path d="M23,2 L29,4 L24,6.5 Z" fill="#F6F2DF" stroke="#174A28" stroke-width="1" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- ============================================================ -->
+          <!-- 第 3 层：自行车主体（两个旋转车轮、挡泥板、前后灯板、车架、传动系统） -->
+          <!-- ============================================================ -->
+          <g id="bicycle-main">
+            <!-- 自行车后车轮（使用 animateTransform 实现连续顺时针旋转） -->
+            <g id="bike-rear-wheel">
+              <use href="#wheel-template" x="316" y="400" />
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="0 316 400"
+                to="360 316 400"
+                dur="1.2s"
+                repeatCount="indefinite"
+              />
+            </g>
+
+            <!-- 自行车前车轮（使用 animateTransform 实现连续顺时针旋转） -->
+            <g id="bike-front-wheel">
+              <use href="#wheel-template" x="616" y="400" />
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="0 616 400"
+                to="360 616 400"
+                dur="1.2s"
+                repeatCount="indefinite"
+              />
+            </g>
+
+            <!-- 前后挡泥板 -->
+            <g id="bike-fenders" fill="none" stroke-linecap="round">
+              <!-- 后挡泥板 -->
+              <path d="M249,366 A76,76 0 0,1 380,358" stroke="#2D3947" stroke-width="6.5" />
+              <path d="M251,365 A74,74 0 0,1 378,357" stroke="#5A6B7D" stroke-width="1.6" />
+              <line x1="316" y1="400" x2="258" y2="361" stroke="#9AA7B5" stroke-width="2" />
+              <!-- 前挡泥板 -->
+              <path d="M549,364 A76,76 0 0,1 676,352" stroke="#2D3947" stroke-width="6.5" />
+              <path d="M551,363 A74,74 0 0,1 674,351" stroke="#5A6B7D" stroke-width="1.6" />
+              <line x1="616" y1="400" x2="668" y2="352" stroke="#9AA7B5" stroke-width="2" />
+            </g>
+
+            <!-- 自行车灯板（包含尾 LED 灯板与前 LED 照明灯板及光束） -->
+            <g id="bike-light-panel">
+              <!-- 尾灯板支架（后货架支杆） -->
+              <g stroke="#4E5B6B" stroke-width="3.6" stroke-linecap="round" fill="none">
+                <line x1="316" y1="400" x2="306" y2="318" />
+                <line x1="304" y1="316" x2="394" y2="302" />
+              </g>
+
+              <!-- 尾灯板（红色警示 LED 灯板） -->
+              <g id="bike-rear-light-panel">
+                <circle cx="284" cy="316" r="24" fill="url(#rearGlowHalo)">
+                  <animate attributeName="opacity" values="0.45; 1; 0.45" dur="0.9s" repeatCount="indefinite" />
+                </circle>
+                <g transform="rotate(-8 295 316)">
+                  <!-- 尾灯板壳体 -->
+                  <rect x="285" y="301" width="21" height="30" rx="5" fill="#2B333D" stroke="#181D24" stroke-width="2" />
+                  <!-- 发光红色灯板面板 -->
+                  <rect x="288" y="305" width="11" height="22" rx="3" fill="url(#rearLampLens)" filter="url(#lampGlow)">
+                    <animate attributeName="opacity" values="0.72; 1; 0.72" dur="0.9s" repeatCount="indefinite" />
+                  </rect>
+                  <!-- 尾灯板 3 颗 LED 灯珠 -->
+                  <circle cx="293.5" cy="310" r="2" fill="#FFE0E0" />
+                  <circle cx="293.5" cy="316" r="2.2" fill="#FFFFFF" />
+                  <circle cx="293.5" cy="322" r="2" fill="#FFE0E0" />
+                </g>
+              </g>
+
+              <!-- 前灯板照明光束 -->
+              <polygon
+                points="612,248 848,216 832,356 610,280"
+                fill="url(#lightBeamGrad)"
+              >
+                <animate attributeName="opacity" values="0.68; 0.95; 0.68" dur="1.2s" repeatCount="indefinite" />
+              </polygon>
+
+              <!-- 前灯板（车头高亮 LED 照明灯板） -->
+              <g id="bike-front-light-panel">
+                <!-- 安装支架连接车架头管 -->
+                <path d="M560,271 L586,265 L589,269 L562,276 Z" fill="url(#metalGrad)" stroke="#4A5563" stroke-width="1.5" />
+                <circle cx="584" cy="267" r="3.4" fill="#5A6675" />
+
+                <!-- 前灯板主体（微前倾对准前方车道） -->
+                <g transform="rotate(6 599 264)">
+                  <!-- 灯板背壳与金属边框 -->
+                  <rect x="583" y="245" width="30" height="38" rx="6.5" fill="#2A3440" stroke="#181F27" stroke-width="2.2" />
+                  <!-- 侧面散热纹理 -->
+                  <line x1="587" y1="254" x2="594" y2="254" stroke="#536273" stroke-width="1.6" stroke-linecap="round" />
+                  <line x1="587" y1="260" x2="594" y2="260" stroke="#536273" stroke-width="1.6" stroke-linecap="round" />
+                  <line x1="587" y1="266" x2="594" y2="266" stroke="#536273" stroke-width="1.6" stroke-linecap="round" />
+                  <line x1="587" y1="272" x2="594" y2="272" stroke="#536273" stroke-width="1.6" stroke-linecap="round" />
+                  <!-- 顶部电源指示灯 -->
+                  <circle cx="592" cy="248.5" r="2" fill="#4CF2B2" />
+                  <!-- 银色灯板前框 -->
+                  <rect x="598" y="247.5" width="15" height="33" rx="4" fill="#D5DEE8" stroke="#687686" stroke-width="1.4" />
+                  <!-- LED 发光灯板面 -->
+                  <rect x="600.5" y="250" width="11.5" height="28" rx="3" fill="url(#frontLampLens)" filter="url(#lampGlow)">
+                    <animate attributeName="opacity" values="0.86; 1; 0.86" dur="1.2s" repeatCount="indefinite" />
+                  </rect>
+                  <!-- 2×3 高亮 LED 灯珠阵列 -->
+                  <g fill="#FFFFFF" opacity="0.95">
+                    <circle cx="604" cy="255" r="1.9" />
+                    <circle cx="609" cy="255" r="1.9" />
+                    <circle cx="604" cy="264" r="2.1" />
+                    <circle cx="609" cy="264" r="2.1" />
+                    <circle cx="604" cy="273" r="1.9" />
+                    <circle cx="609" cy="273" r="1.9" />
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- 自行车传动链条与飞轮 -->
+            <g id="bike-drivetrain">
+              <!-- 后飞轮 -->
+              <g>
+                <circle cx="316" cy="400" r="14" fill="#5D6977" stroke="#363F4A" stroke-width="2" stroke-dasharray="4 2.5" />
+                <animateTransform
+                  attributeName="transform"
+                  type="rotate"
+                  from="0 316 400"
+                  to="360 316 400"
+                  dur="1.2s"
+                  repeatCount="indefinite"
+                />
+              </g>
+              <!-- 上下链条（同步循环移动） -->
+              <line x1="316" y1="387" x2="448" y2="371" stroke="#37404B" stroke-width="3.6" stroke-linecap="round" />
+              <line x1="316" y1="387" x2="448" y2="371" stroke="#A6B3C2" stroke-width="2" stroke-dasharray="4 4">
+                <animate attributeName="stroke-dashoffset" from="0" to="-16" dur="0.24s" repeatCount="indefinite" />
+              </line>
+              <line x1="316" y1="413" x2="448" y2="417" stroke="#37404B" stroke-width="3.6" stroke-linecap="round" />
+              <line x1="316" y1="413" x2="448" y2="417" stroke="#A6B3C2" stroke-width="2" stroke-dasharray="4 4">
+                <animate attributeName="stroke-dashoffset" from="0" to="16" dur="0.24s" repeatCount="indefinite" />
+              </line>
+            </g>
+
+            <!-- 自行车车架（经典菱形管件、前叉、车把、车座） -->
+            <g id="bike-frame">
+              <!-- 后下叉与后上叉 -->
+              <line x1="316" y1="400" x2="448" y2="394" stroke="#B6261A" stroke-width="7" stroke-linecap="round" />
+              <line x1="316" y1="400" x2="408" y2="290" stroke="#C92E20" stroke-width="6.5" stroke-linecap="round" />
+
+              <!-- 主三角车架（立管、下管、上管） -->
+              <line x1="448" y1="394" x2="408" y2="286" stroke="url(#frameRed)" stroke-width="11" stroke-linecap="round" />
+              <line x1="448" y1="394" x2="572" y2="300" stroke="url(#frameRed)" stroke-width="12" stroke-linecap="round" />
+              <line x1="408" y1="288" x2="556" y2="264" stroke="url(#frameRed)" stroke-width="10.5" stroke-linecap="round" />
+
+              <!-- 车架高光装饰线 -->
+              <line x1="454" y1="387" x2="564" y2="303" stroke="#FF9B8F" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+              <line x1="418" y1="284" x2="546" y2="263" stroke="#FF9B8F" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+
+              <!-- 前叉与头管 -->
+              <path d="M572,300 Q594,352 616,400" fill="none" stroke="url(#frameRed)" stroke-width="9.5" stroke-linecap="round" />
+              <line x1="552" y1="254" x2="572" y2="300" stroke="#C52B1E" stroke-width="13.5" stroke-linecap="round" />
+              <!-- 碗组银环 -->
+              <line x1="546" y1="256" x2="558" y2="251" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" />
+              <line x1="566" y1="302" x2="578" y2="297" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" />
+
+              <!-- 前后轴心螺母 -->
+              <circle cx="316" cy="400" r="6" fill="url(#metalGrad)" stroke="#475361" stroke-width="1.8" />
+              <circle cx="616" cy="400" r="6" fill="url(#metalGrad)" stroke="#475361" stroke-width="1.8" />
+
+              <!-- 坐管与车座 -->
+              <line x1="408" y1="286" x2="401" y2="268" stroke="url(#metalGrad)" stroke-width="7.5" stroke-linecap="round" />
+              <rect x="401" y="281" width="14" height="6" rx="2" transform="rotate(-18 408 284)" fill="#3B4552" />
+              <!-- 复古棕色车座 -->
+              <path d="M356,267 C360,257 383,258 402,261 C418,263 431,262 433,268 C435,275 419,279 396,279 C374,279 352,276 356,267 Z" fill="url(#saddleGrad)" stroke="#331A0D" stroke-width="2" />
+              <circle cx="370" cy="270" r="1.9" fill="#D5B07C" />
+              <circle cx="380" cy="271" r="1.9" fill="#D5B07C" />
+
+              <!-- 车把立管、远侧车把、车铃与近侧车把 -->
+              <path d="M552,254 L540,224" stroke="url(#metalGrad)" stroke-width="7" stroke-linecap="round" fill="none" />
+              <!-- 远侧把横与胶套 -->
+              <path d="M540,224 Q554,213 542,214" stroke="#9AA7B5" stroke-width="5.5" stroke-linecap="round" fill="none" />
+              <line x1="550" y1="213" x2="534" y2="215" stroke="#2D3540" stroke-width="8.5" stroke-linecap="round" />
+              <!-- 迷你铜车铃 -->
+              <path d="M546,220 A7,7 0 0,1 558,217 Z" fill="#F2C94C" stroke="#9C7516" stroke-width="1.4" />
+              <!-- 近侧把横与胶套 -->
+              <path d="M540,224 Q535,222 522,222" stroke="url(#metalGrad)" stroke-width="6.5" stroke-linecap="round" fill="none" />
+              <line x1="532" y1="222" x2="514" y2="222" stroke="#2B333E" stroke-width="9.5" stroke-linecap="round" />
+
+              <!-- 旋转牙盘（中轴） -->
+              <g id="bike-chainring">
+                <circle cx="448" cy="394" r="24" fill="url(#metalGrad)" stroke="#5A6776" stroke-width="2.5" />
+                <circle cx="448" cy="394" r="25.5" fill="none" stroke="#4D5968" stroke-width="2.5" stroke-dasharray="4 3.5" />
+                <circle cx="448" cy="394" r="16" fill="#424D5A" />
+                <!-- 牙盘 5 爪镂空 -->
+                <g stroke="#CFD8E3" stroke-width="3.6" stroke-linecap="round">
+                  <line x1="448" y1="394" x2="448" y2="375" />
+                  <line x1="448" y1="394" x2="466" y2="388" />
+                  <line x1="448" y1="394" x2="459" y2="409" />
+                  <line x1="448" y1="394" x2="437" y2="409" />
+                  <line x1="448" y1="394" x2="430" y2="388" />
+                </g>
+                <circle cx="448" cy="394" r="7.5" fill="#E3EAF2" stroke="#5A6776" stroke-width="1.8" />
+                <animateTransform
+                  attributeName="transform"
+                  type="rotate"
+                  from="0 448 394"
+                  to="360 448 394"
+                  dur="1.2s"
+                  repeatCount="indefinite"
+                />
+              </g>
+            </g>
+          </g>
+
+          <!-- ============================================================ -->
+          <!-- 第 4 层：鳄鱼尾巴、身体与头部（随踩踏节奏略微前倾摆动）          -->
+          <!-- ============================================================ -->
+          <g id="croc-upper-body-rock">
+            <!-- 身体略微前倾摆动：每次下踩周期微向前倾（-1° 到 +5.5°），周期 1.2s 包含 2 次发力前摆 -->
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              values="2.25 402 262; 3.88 402 262; 5.06 402 262; 5.50 402 262; 5.06 402 262; 3.88 402 262; 2.25 402 262; 0.62 402 262; -0.56 402 262; -1.00 402 262; -0.56 402 262; 0.62 402 262; 2.25 402 262; 3.88 402 262; 5.06 402 262; 5.50 402 262; 5.06 402 262; 3.87 402 262; 2.25 402 262; 0.63 402 262; -0.56 402 262; -1.00 402 262; -0.56 402 262; 0.63 402 262; 2.25 402 262"
+              dur="1.2s"
+              repeatCount="indefinite"
+            />
+
+            <!-- 鳄鱼尾巴（随骑行轻轻摇摆，清晰悬于后轮上方） -->
+            <g id="croc-tail">
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="-2.5 378 252; 3.5 378 252; -2.5 378 252"
+                dur="1.2s"
+                repeatCount="indefinite"
+              />
+              <!-- 尾巴背脊棘突 -->
+              <path
+                d="M362,237 L354,225 L344,236 L334,226 L324,238 L313,229 L303,240 L292,232 L283,242 L272,236 L263,244 L252,240 L244,246 Z"
+                fill="#226839"
+                stroke="#184C29"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <!-- 尾巴主体 -->
+              <path
+                d="M388,242 C348,236 308,244 270,248 C248,250 230,244 218,238 C226,254 246,264 276,267 C314,271 352,272 392,268 Z"
+                fill="url(#crocGreen)"
+                stroke="#1A542E"
+                stroke-width="2.4"
+                stroke-linejoin="round"
+              />
+              <!-- 尾巴浅黄色腹面 -->
+              <path
+                d="M236,252 C262,262 308,266 378,265 C358,270 314,271 274,267 C252,264 240,258 236,252 Z"
+                fill="url(#crocBelly)"
+              />
+            </g>
+
+            <!-- 鳄鱼身体（躯干、背甲棘突、奶黄色肚皮与防风小领巾） -->
+            <g id="croc-body">
+              <!-- 背部锯齿状鳞甲脊 -->
+              <path
+                d="M432,167 L419,161 L421,175 L407,173 L410,188 L396,189 L400,204 L386,208 L392,223 L378,230 L386,244 Z"
+                fill="#226839"
+                stroke="#184C29"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+
+              <!-- 躯干绿色主体 -->
+              <path
+                d="M436,164 C456,158 474,174 476,196 C479,224 468,258 442,272 C416,286 382,278 378,256 C374,234 394,196 416,174 C422,168 429,165 436,164 Z"
+                fill="url(#crocGreen)"
+                stroke="#1A542E"
+                stroke-width="2.5"
+              />
+
+              <!-- 奶黄色鳄鱼肚皮与横向腹纹 -->
+              <path
+                d="M466,184 C478,200 476,232 460,256 C446,274 426,278 416,274 C428,256 440,224 449,192 C454,185 460,182 466,184 Z"
+                fill="url(#crocBelly)"
+                stroke="#C6AE5E"
+                stroke-width="1.5"
+              />
+              <g stroke="#D4BC6A" stroke-width="1.6" stroke-linecap="round" fill="none">
+                <path d="M448,202 Q462,204 473,200" />
+                <path d="M443,218 Q458,221 472,216" />
+                <path d="M437,235 Q452,238 468,233" />
+                <path d="M429,252 Q444,256 459,251" />
+              </g>
+
+              <!-- 体侧可爱鳞片圆斑 -->
+              <ellipse cx="412" cy="212" rx="6.5" ry="4.5" transform="rotate(-24 412 212)" fill="#297B44" opacity="0.55" />
+              <ellipse cx="401" cy="230" rx="5.5" ry="3.8" transform="rotate(-18 401 230)" fill="#297B44" opacity="0.5" />
+              <ellipse cx="422" cy="234" rx="4.5" ry="3.2" transform="rotate(-20 422 234)" fill="#297B44" opacity="0.45" />
+
+              <!-- 迎风飘扬的小红领巾（增添骑行风感） -->
+              <g id="croc-scarf">
+                <g>
+                  <path d="M436,169 C418,162 400,165 385,157 C394,170 407,177 432,176 Z" fill="url(#scarfRed)" stroke="#9C2017" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M434,173 C416,174 401,182 390,178 C402,188 416,187 435,179 Z" fill="#F05442" stroke="#9C2017" stroke-width="1.5" stroke-linejoin="round" />
+                  <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    values="-4 436 172; 5 436 172; -4 436 172"
+                    dur="0.45s"
+                    repeatCount="indefinite"
+                  />
+                </g>
+                <path d="M432,167 Q454,174 470,168 Q472,177 466,181 Q448,185 430,175 Z" fill="url(#scarfRed)" stroke="#9C2017" stroke-width="1.8" />
+              </g>
+            </g>
+
+            <!-- 鳄鱼头部（标志性长吻、隆起眼眶、阳光露齿笑与自然眨眼） -->
+            <g id="croc-head">
+              <!-- 头部轻微随节拍点动 -->
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="-1.6 456 164; 2.2 456 164; -1.6 456 164"
+                dur="1.2s"
+                repeatCount="indefinite"
+              />
+
+              <!-- 远侧隆起眼眶与远侧眼睛 -->
+              <ellipse cx="503" cy="126" rx="12" ry="11.5" fill="#2D854B" stroke="#1A542E" stroke-width="2.2" />
+              <ellipse cx="505" cy="125" rx="7.2" ry="7.8" fill="#FFFFFF" stroke="#1A542E" stroke-width="1.4" />
+              <circle cx="508" cy="125" r="3.6" fill="#18261E" />
+              <circle cx="509.3" cy="123.3" r="1.4" fill="#FFFFFF" />
+
+              <!-- 头部与长吻绿色上颌轮廓 -->
+              <path
+                d="M438,166 C436,144 446,125 466,120 C474,110 492,109 499,122 C518,125 538,131 554,132 C565,130 577,136 578,147 C579,155 572,160 562,160 C536,162 508,163 482,166 C468,168 450,172 438,166 Z"
+                fill="url(#crocGreen)"
+                stroke="#1A542E"
+                stroke-width="2.5"
+                stroke-linejoin="round"
+              />
+
+              <!-- 奶黄色下颌与下巴 -->
+              <path
+                d="M454,166 C474,164 522,161 564,158 C572,158 573,165 565,168 C538,175 498,179 468,176 C458,175 452,171 454,166 Z"
+                fill="url(#crocBelly)"
+                stroke="#1A542E"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+
+              <!-- 阳光露齿大笑（圆润可爱的鳄鱼牙齿） -->
+              <g>
+                <!-- 嘴部微笑弧线 -->
+                <path d="M477,164 C508,164 542,162 572,155" fill="none" stroke="#1A542E" stroke-width="2.4" stroke-linecap="round" />
+                <!-- 嘴角笑纹 -->
+                <path d="M474,160 Q478,164 475,168" fill="none" stroke="#1A542E" stroke-width="2" stroke-linecap="round" />
+                <!-- 可爱白色圆牙齿 -->
+                <path d="M498,163.5 L502.5,171 L507,163.2 Z" fill="#FFFFFF" stroke="#1A542E" stroke-width="1.4" stroke-linejoin="round" />
+                <path d="M520,162.5 L524.5,170.5 L529,162 Z" fill="#FFFFFF" stroke="#1A542E" stroke-width="1.4" stroke-linejoin="round" />
+                <path d="M542,160.5 L546.5,168.5 L551,159.5 Z" fill="#FFFFFF" stroke="#1A542E" stroke-width="1.4" stroke-linejoin="round" />
+                <path d="M510,163.5 L513.5,156.5 L517.5,163 Z" fill="#FFFFFF" stroke="#1A542E" stroke-width="1.3" stroke-linejoin="round" />
+                <path d="M555,159 L558.5,152.5 L562,158 Z" fill="#FFFFFF" stroke="#1A542E" stroke-width="1.3" stroke-linejoin="round" />
+              </g>
+
+              <!-- 鼻孔（微翘吻部顶端） -->
+              <ellipse cx="563" cy="141" rx="2.6" ry="3.4" transform="rotate(-15 563 141)" fill="#184C29" />
+              <ellipse cx="570" cy="142" rx="1.8" ry="2.6" transform="rotate(-10 570 142)" fill="#184C29" />
+
+              <!-- 吻部与脸颊小细节 -->
+              <ellipse cx="536" cy="146" rx="4.5" ry="2.6" fill="#2A7D46" opacity="0.45" />
+              <ellipse cx="516" cy="149" rx="3.5" ry="2.2" fill="#2A7D46" opacity="0.4" />
+              <ellipse cx="478" cy="151" rx="7.5" ry="4.5" fill="#FF9E9E" opacity="0.38" />
+
+              <!-- 近侧大眼睛（带自然眨眼动画） -->
+              <g id="croc-near-eye">
+                <ellipse cx="484" cy="126" rx="9.5" ry="10.2" fill="#FFFFFF" stroke="#1A542E" stroke-width="1.8" />
+                <circle cx="487.5" cy="126" r="4.6" fill="#18261E" />
+                <circle cx="489.2" cy="123.8" r="1.8" fill="#FFFFFF" />
+                <!-- 眨眼眼睑 -->
+                <ellipse cx="484" cy="126" rx="9.8" ry="0" fill="#46B369" stroke="#1A542E" stroke-width="0">
+                  <animate
+                    attributeName="ry"
+                    values="0; 0; 0; 10.4; 0; 0"
+                    keyTimes="0; 0.88; 0.91; 0.94; 0.97; 1"
+                    dur="4.2s"
+                    repeatCount="indefinite"
+                  />
+                  <animate
+                    attributeName="stroke-width"
+                    values="0; 0; 1.6; 1.6; 0; 0"
+                    keyTimes="0; 0.88; 0.91; 0.94; 0.97; 1"
+                    dur="4.2s"
+                    repeatCount="indefinite"
+                  />
+                </ellipse>
+              </g>
+              <!-- 愉悦弯眉 -->
+              <path d="M474,113 Q484,107 494,113" fill="none" stroke="#1A542E" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <!-- ============================================================ -->
+          <!-- 第 5 层：近侧曲柄脚踏、近侧腿部踩踏、近侧手臂握把（前景层）       -->
+          <!-- ============================================================ -->
+
+          <!-- 自行车近侧曲柄与近侧脚踏 -->
+          <g id="bike-near-crank">
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0 448 394"
+              to="360 448 394"
+              dur="1.2s"
+              repeatCount="indefinite"
+            />
+            <!-- 银色曲柄臂 -->
+            <line x1="448" y1="394" x2="480" y2="394" stroke="url(#metalGrad)" stroke-width="8.5" stroke-linecap="round" />
+            <line x1="448" y1="394" x2="480" y2="394" stroke="#5A6776" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="448" cy="394" r="5" fill="#485463" />
+            <!-- 近侧脚踏平台（反向同步旋转以保持水平，带反光条） -->
+            <g id="bike-near-pedal">
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="0 480 394"
+                to="-360 480 394"
+                dur="1.2s"
+                repeatCount="indefinite"
+              />
+              <rect x="464" y="390" width="32" height="9.5" rx="3.2" fill="#2A323D" stroke="#151A21" stroke-width="1.6" />
+              <rect x="470" y="393.3" width="20" height="3" rx="1.2" fill="#FFB22C" />
+              <circle cx="480" cy="394.5" r="2.6" fill="#C4CED9" />
+            </g>
+          </g>
+
+          <!-- 鳄鱼近侧腿部（与远侧腿 180° 同步上下交替踩踏，脚底精准贴合近侧脚踏） -->
+          <g id="croc-near-leg" transform="translate(402, 262)">
+            <g id="croc-near-thigh">
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="26.27; 32.56; 38.94; 44.90; 49.87; 53.26; 54.87; 54.93; 53.84; 51.90; 49.26; 45.97; 42.02; 37.40; 32.14; 26.42; 20.66; 15.50; 11.66; 9.70; 9.81; 11.86; 15.54; 20.46; 26.27"
+                dur="1.2s"
+                repeatCount="indefinite"
+              />
+              <!-- 近侧大腿（髋部与膝部圆润无缝融合） -->
+              <path d="M-11,-17 C18,-22 56,-19 86,-12.5 C96,-10.5 96,10.5 86,12.5 C56,18 18,20 -11,17 C-22,15 -22,-15 -11,-17 Z" fill="url(#crocGreen)" />
+              <!-- 大腿轮廓线（保留外廓线条，弱化髋部内切线） -->
+              <path d="M-8,-17.5 C19,-22 56,-19 86,-12.5 C95,-10.5 97,-1 94,5 M86,12.5 C56,18 18,20 -11,17 C-19,15.5 -21,4 -17,-6" fill="none" stroke="#1A542E" stroke-width="2.4" stroke-linecap="round" />
+              <!-- 大腿鳞片高光 -->
+              <ellipse cx="30" cy="-4" rx="12" ry="4.5" fill="#6CD88B" opacity="0.38" />
+              <circle cx="52" cy="4" r="3.4" fill="#24723D" opacity="0.45" />
+
+              <g transform="translate(86, 0)">
+                <g id="croc-near-shin">
+                  <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    values="65.86; 57.15; 49.14; 42.56; 38.38; 37.53; 40.24; 45.84; 53.28; 61.74; 70.61; 79.45; 87.89; 95.55; 102.03; 106.91; 109.77; 110.32; 108.51; 104.54; 98.75; 91.59; 83.47; 74.77; 65.86"
+                    dur="1.2s"
+                    repeatCount="indefinite"
+                  />
+                  <!-- 近侧小腿（膝部无缝过渡，无生硬木偶接缝） -->
+                  <circle cx="0" cy="0" r="11.8" fill="url(#crocGreen)" />
+                  <path d="M-2,-12 C22,-13.5 54,-11 84,-7.8 C91,-7 91,7 84,7.8 C54,11 22,12.5 -2,11.5 Z" fill="url(#crocGreen)" />
+                  <path d="M-1,-12 C22,-13.5 54,-11 84,-7.8 M84,7.8 C54,11 22,12.5 -1,11.5" fill="none" stroke="#1A542E" stroke-width="2.4" stroke-linecap="round" />
+                  <ellipse cx="36" cy="-3" rx="11" ry="3.4" fill="#6CD88B" opacity="0.32" />
+
+                  <!-- 近侧脚掌与脚趾 -->
+                  <g transform="translate(84, 0)">
+                    <g id="croc-near-foot">
+                      <animateTransform
+                        attributeName="transform"
+                        type="rotate"
+                        values="-90.13; -85.64; -82.08; -79.81; -79.32; -81.06; -85.11; -91.04; -98.20; -105.99; -113.87; -121.35; -127.91; -133.02; -136.17; -136.99; -135.35; -131.54; -126.18; -119.97; -113.49; -107.11; -101.00; -95.30; -90.13"
+                        dur="1.2s"
+                        repeatCount="indefinite"
+                      />
+                      <!-- 脚背与贴合脚踏的平底 -->
+                      <path d="M-11,-4.5 C-4,-9 9,-8 23,-2.5 C30,0 31,6.5 25,9 L-12,9 C-17.5,9 -17.5,0 -11,-4.5 Z" fill="url(#crocGreen)" stroke="#1A542E" stroke-width="2.2" stroke-linejoin="round" />
+                      <!-- 脚踝无缝融合色块 -->
+                      <circle cx="0" cy="-1.5" r="7.2" fill="#3B9F5B" />
+                      <!-- 脚趾与圆润小爪 -->
+                      <path d="M24,0.5 L31,2.8 L25.5,5 Z" fill="#F8F3DF" stroke="#1A542E" stroke-width="1.1" stroke-linejoin="round" />
+                      <path d="M25,4.2 L32,6.8 L25,8.5 Z" fill="#F8F3DF" stroke="#1A542E" stroke-width="1.1" stroke-linejoin="round" />
+                      <path d="M12,1.5 Q18,2.5 22,5.5" fill="none" stroke="#1A542E" stroke-width="1.4" stroke-linecap="round" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- 鳄鱼近侧手臂与手（同步跟随身体前倾摆动，手指紧握近侧车把） -->
+          <g id="croc-near-arm-pivot">
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              values="2.25 402 262; 3.88 402 262; 5.06 402 262; 5.50 402 262; 5.06 402 262; 3.88 402 262; 2.25 402 262; 0.62 402 262; -0.56 402 262; -1.00 402 262; -0.56 402 262; 0.62 402 262; 2.25 402 262; 3.88 402 262; 5.06 402 262; 5.50 402 262; 5.06 402 262; 3.87 402 262; 2.25 402 262; 0.63 402 262; -0.56 402 262; -1.00 402 262; -0.56 402 262; 0.63 402 262; 2.25 402 262"
+              dur="1.2s"
+              repeatCount="indefinite"
+            />
+            <g id="croc-near-arm" transform="translate(442, 186)">
+              <g id="croc-near-upper-arm">
+                <animateTransform
+                  attributeName="transform"
+                  type="rotate"
+                  values="50.39; 51.04; 51.36; 51.44; 51.36; 51.04; 50.39; 49.46; 48.55; 48.16; 48.55; 49.46; 50.39; 51.04; 51.36; 51.44; 51.36; 51.04; 50.39; 49.46; 48.55; 48.16; 48.55; 49.46; 50.39"
+                  dur="1.2s"
+                  repeatCount="indefinite"
+                />
+                <!-- 近侧上臂（肩部与肘部无缝自然过渡） -->
+                <path d="M-5,-10.5 C16,-12 38,-10 52,-8 C59,-7 59,7 52,8 C38,10 16,12 -5,10.5 C-12,9.5 -12,-9.5 -5,-10.5 Z" fill="url(#crocGreen)" />
+                <path d="M-2,-10.5 C17,-12 38,-10 52,-8 M56,2 C55,6 54,7.5 52,8 C38,10 16,12 -5,10.5 C-10,9.5 -12,2 -10,-4" fill="none" stroke="#1A542E" stroke-width="2.3" stroke-linecap="round" />
+                <ellipse cx="22" cy="-2.5" rx="9" ry="3.2" fill="#6CD88B" opacity="0.35" />
+                <g transform="translate(52, 0)">
+                  <g id="croc-near-forearm">
+                    <animateTransform
+                      attributeName="transform"
+                      type="rotate"
+                      values="-60.98; -66.24; -69.85; -71.13; -69.85; -66.24; -60.98; -55.25; -50.67; -48.89; -50.67; -55.25; -60.98; -66.24; -69.85; -71.13; -69.85; -66.24; -60.98; -55.25; -50.67; -48.89; -50.67; -55.25; -60.98"
+                      dur="1.2s"
+                      repeatCount="indefinite"
+                    />
+                    <!-- 近侧前臂（肘部无缝融合） -->
+                    <circle cx="0" cy="0" r="8" fill="url(#crocGreen)" />
+                    <path d="M-2,-8.2 C15,-9 34,-7.5 48,-6 C54,-5.4 54,5.4 48,6 C34,7.5 15,9 -2,8.2 Z" fill="url(#crocGreen)" />
+                    <path d="M-1,-8.2 C15,-9 34,-7.5 48,-6 M48,6 C34,7.5 15,9 -1,8.2" fill="none" stroke="#1A542E" stroke-width="2.2" stroke-linecap="round" />
+                    <!-- 近侧手掌与握把手指 -->
+                    <g transform="translate(48, 0)">
+                      <g id="croc-near-hand">
+                        <animateTransform
+                          attributeName="transform"
+                          type="rotate"
+                          values="3.34; 6.33; 8.43; 9.19; 8.43; 6.33; 3.34; 0.17; -2.32; -3.27; -2.32; 0.17; 3.34; 6.33; 8.43; 9.19; 8.43; 6.33; 3.34; 0.17; -2.32; -3.27; -2.32; 0.17; 3.34"
+                          dur="1.2s"
+                          repeatCount="indefinite"
+                        />
+                        <!-- 手掌 -->
+                        <ellipse cx="2" cy="0.5" rx="10.5" ry="8.5" fill="url(#crocGreen)" stroke="#1A542E" stroke-width="2" />
+                        <!-- 手腕无缝融合色块 -->
+                        <circle cx="-3" cy="0.2" r="5.6" fill="#3B9F5B" />
+                        <!-- 紧握车把的 3 根手指与拇指 -->
+                        <ellipse cx="6.5" cy="-5.2" rx="4.4" ry="3.2" fill="#4EC172" stroke="#1A542E" stroke-width="1.6" />
+                        <ellipse cx="9.2" cy="-0.4" rx="4.6" ry="3.2" fill="#4EC172" stroke="#1A542E" stroke-width="1.6" />
+                        <ellipse cx="7.4" cy="4.6" rx="4.3" ry="3.1" fill="#4EC172" stroke="#1A542E" stroke-width="1.6" />
+                        <ellipse cx="-1" cy="6.6" rx="4.2" ry="2.8" transform="rotate(-18 -1 6.6)" fill="#45B467" stroke="#1A542E" stroke-width="1.5" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <footer class="feature-bar">
+      <span class="feature-pill">animateTransform 连续车轮旋转</span>
+      <span class="feature-pill">双腿 180° 同步上下踩踏</span>
+      <span class="feature-pill">骑行身体前倾摆动</span>
+      <span class="feature-pill">前/尾 LED 灯板与光束</span>
+      <span class="feature-pill">纯 HTML + SVG · 无外部脚本</span>
+    </footer>
+  </main>
+</body>
+</html>

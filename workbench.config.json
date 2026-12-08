@@ -1,0 +1,622 @@
+{
+  "site": {
+    "title": "Antigravity Workbench",
+    "subtitle": "个人 AI 产出工作台 · 应用、研究报告、备考资料与方法论沉淀",
+    "owner": "Xuzzzx",
+    "noindex": true,
+    "iconSource": "brain:19115397-bbfa-49b9-9334-69ecf04b27e9/antigravity_prism_icon.png"
+  },
+  "sources": {
+    "scratchRoot": "/Users/xuzx/.gemini/antigravity/scratch",
+    "brainRoot": "/Users/xuzx/.gemini/antigravity/brain",
+    "skillsRoot": "/Users/xuzx/.gemini/config/skills"
+  },
+  "excludedScratchDirs": [
+    "antigravity-workbench",
+    "agy-lab",
+    "chuanban-antigravity-theme-patch",
+    "lemo-opuscar",
+    "obsidian-prism",
+    "is6335-hk-air-quality"
+  ],
+  "privacy": {
+    "redactStudentIdInHtml": true,
+    "includeUnredactedIs6335BinaryExports": false
+  },
+  "categories": [
+    {
+      "id": "apps",
+      "name": "交互应用 & 量化工具",
+      "shortName": "交互应用",
+      "description": "可直接在站内沉浸运行的金融分析、量化模拟与交互刷题 Web 应用",
+      "accent": "#4f46e5"
+    },
+    {
+      "id": "reports",
+      "name": "商业案例与数据报告",
+      "shortName": "研究报告",
+      "description": "双语 FinTech 案例分析、香港空气质量统计研究与商业演讲逐字稿",
+      "accent": "#0ea5e9"
+    },
+    {
+      "id": "study",
+      "name": "课程备考与复习资料",
+      "shortName": "课程备考",
+      "description": "期末速查表、模拟试卷、逐页考点标记对照与统计教学图集",
+      "accent": "#10b981"
+    },
+    {
+      "id": "visuals",
+      "name": "创意可视化与动画",
+      "shortName": "创意动画",
+      "description": "纯代码交互式 SVG/Canvas 视觉演示与定制应用图标",
+      "accent": "#f59e0b"
+    },
+    {
+      "id": "skills",
+      "name": "方法论与自定义 Skills",
+      "shortName": "方法论 Skills",
+      "description": "在 Antigravity 中沉淀的可复用专业 Skill 与跨对话经验复盘方案",
+      "accent": "#8b5cf6"
+    },
+    {
+      "id": "tools",
+      "name": "工具与客户端定制",
+      "shortName": "工具定制",
+      "description": "Antigravity 界面汉化方案与可检索中英专业术语词表",
+      "accent": "#ec4899"
+    }
+  ],
+  "items": [
+    {
+      "id": "finreport-analyzer",
+      "title": "FinSight Workbench",
+      "subtitle": "财报文本情绪与财务健康诊断台",
+      "category": "apps",
+      "kind": "app",
+      "featured": true,
+      "course": "FinTech / NLP",
+      "tags": ["FinTech", "NLP", "财务分析", "DuPont", "交互应用"],
+      "summary": "结合商业人工智能（中英双语金融词典情绪引擎）与公司财务基本面（五维健康度、杜邦 ROE 分析、言行背离检测）的交互式财报诊断工作台。",
+      "highlights": [
+        "中英双语金融词典情绪引擎，原文高亮积极/对冲/风险红旗信号",
+        "五维财务健康度评估与杜邦 ROE 拆解",
+        "言行背离检测（Tone–Fundamental Divergence）识别乐观画饼或过度保守"
+      ],
+      "sourceRoot": "scratch",
+      "sourceDir": "finreport-analyzer",
+      "copyPaths": ["index.html", "styles.css", "src", "README.md"],
+      "primary": {
+        "type": "iframe",
+        "label": "启动 FinSight 工作台",
+        "path": "index.html"
+      },
+      "docs": [
+        { "label": "项目说明 (README)", "path": "README.md" }
+      ]
+    },
+    {
+      "id": "portfolio-montecarlo-lab",
+      "title": "QuantPulse Lab",
+      "subtitle": "投资组合风险分析与蒙特卡洛模拟器",
+      "category": "apps",
+      "kind": "app",
+      "featured": true,
+      "course": "Quant / Finance",
+      "tags": ["Quant", "蒙特卡洛", "有效前沿", "风险管理", "交互应用"],
+      "summary": "面向商业人工智能与金融工程的交互式资产配置实验室，支持多资产组合指标、GBM 蒙特卡洛路径模拟、马科维茨有效前沿优化与自定义 CSV 行情导入。",
+      "highlights": [
+        "实时计算夏普比率、边际/百分比风险贡献（MCR/%RC）与 VaR/CVaR",
+        "GBM 蒙特卡洛模拟支持月度定投、回撤分布与多情景压力测试",
+        "马科维茨有效前沿可视化，一键优化至最大夏普或最小波动组合"
+      ],
+      "sourceRoot": "scratch",
+      "sourceDir": "portfolio-montecarlo-lab",
+      "copyPaths": ["index.html", "styles.css", "src", "README.md"],
+      "primary": {
+        "type": "iframe",
+        "label": "启动 QuantPulse 实验室",
+        "path": "index.html"
+      },
+      "docs": [
+        { "label": "项目说明 (README)", "path": "README.md" }
+      ]
+    },
+    {
+      "id": "is5740-final-quiz",
+      "title": "IS5740 期末交互式刷题系统",
+      "subtitle": "离线单文件多章节随机抽题、选项乱序与错题本系统",
+      "category": "apps",
+      "kind": "app",
+      "featured": true,
+      "course": "IS5740",
+      "tags": ["IS5740", "期末刷题", "交互应用", "统计与数据挖掘"],
+      "summary": "整合 IS5740 全章节期末题库的离线交互式刷题 Web 应用，支持分章节随机抽题、选项自动乱序、逐项错因解析、内嵌 SVG 图表与本地错题本；提供完整互动版与纯净刷题版。",
+      "highlights": [
+        "完整版（含趣味答对/答错表情反馈与通关彩蛋）与纯净版双入口切换",
+        "逐选项错因解析 + 章节薄弱项统计 + 本地错题本持久化",
+        "同时提供已部署的 Cloudflare Workers 线上独立镜像"
+      ],
+      "sourceRoot": "scratch",
+      "sourceDir": "is5740-final-quiz",
+      "copyFiles": [
+        { "from": "IS5740_Final_Interactive_Practice.html", "to": "full.html" },
+        { "from": "dist-pure/index.html", "to": "pure.html" }
+      ],
+      "primary": {
+        "type": "iframe",
+        "label": "进入完整互动版",
+        "path": "full.html"
+      },
+      "variants": [
+        { "label": "完整互动版", "path": "full.html", "type": "iframe" },
+        { "label": "纯净极速版", "path": "pure.html", "type": "iframe" }
+      ],
+      "externalLinks": [
+        { "label": "Cloudflare 独立部署镜像", "url": "https://is5740-final-quiz.xuzx1010.workers.dev" }
+      ]
+    },
+    {
+      "id": "ef5560-lemonade-case",
+      "title": "EF5560 Lemonade FinTech 商业模式案例报告",
+      "subtitle": "SEC 10-K/10-Q 核验的中英双语深度案例分析与图表",
+      "category": "reports",
+      "kind": "report",
+      "featured": true,
+      "course": "EF5560",
+      "tags": ["EF5560", "FinTech", "SEC 核验", "双语报告", "保险科技"],
+      "summary": "围绕 Lemonade (NYSE: LMND) 商业模式、资金流与单位经济模型撰写的 SEC 核验案例研究，包含中/英双语排版网页、PDF/DOCX 成品、6 张中英金融图表及演讲逐字稿。",
+      "highlights": [
+        "中英双语 HTML 报告一键切换阅读，图表与数据口径完全同步",
+        "包含资金流向图、规模-收入-盈利对比与季度轨迹 6 张出版级图表",
+        "附完整 PDF、Word (.docx)、视频/演讲逐字稿与审计核对清单下载"
+      ],
+      "sourceRoot": "scratch",
+      "sourceDir": "ef5560-lemonade-case",
+      "copyPaths": [
+        "Lemonade_Case_Report.html",
+        "Lemonade_Case_Report_CN.html",
+        "Lemonade_Case_Report_V1.pdf",
+        "Lemonade_Case_Report_V1-CN.pdf",
+        "Lemonade_Case_Report_V1.docx",
+        "Lemonade_Case_Outline_and_Video_Script.docx",
+        "Lemonade_Chapter3_Presentation_Script.docx",
+        "Lemonade_Audit_and_Revision_Checklist.docx",
+        "figures",
+        "figures_zh"
+      ],
+      "primary": {
+        "type": "iframe",
+        "label": "阅读英文版报告",
+        "path": "Lemonade_Case_Report.html"
+      },
+      "variants": [
+        { "label": "英文版 HTML 报告", "path": "Lemonade_Case_Report.html", "type": "iframe" },
+        { "label": "中文版 HTML 报告", "path": "Lemonade_Case_Report_CN.html", "type": "iframe" },
+        { "label": "英文版 PDF 预览", "path": "Lemonade_Case_Report_V1.pdf", "type": "pdf" },
+        { "label": "中文版 PDF 预览", "path": "Lemonade_Case_Report_V1-CN.pdf", "type": "pdf" }
+      ],
+      "gallery": [
+        { "title": "Exhibit 2: Money Flow (EN)", "path": "figures/exhibit2_money_flow.png" },
+        { "title": "Exhibit 3: Volume, Revenue & Profitability (EN)", "path": "figures/exhibit3_volume_rev_profit.png" },
+        { "title": "Exhibit 5: Quarterly Trajectory (EN)", "path": "figures/exhibit5_quarterly_trajectory.png" },
+        { "title": "图 2：资金流向与分保结构（中文）", "path": "figures_zh/exhibit2_money_flow_cn.png" },
+        { "title": "图 3：业务规模与盈利能力（中文）", "path": "figures_zh/exhibit3_volume_rev_profit_cn.png" },
+        { "title": "图 5：季度财务改善轨迹（中文）", "path": "figures_zh/exhibit5_quarterly_trajectory_cn.png" }
+      ],
+      "downloads": [
+        { "label": "英文终版 PDF (V1)", "path": "Lemonade_Case_Report_V1.pdf", "format": "PDF" },
+        { "label": "中文终版 PDF (V1-CN)", "path": "Lemonade_Case_Report_V1-CN.pdf", "format": "PDF" },
+        { "label": "可编辑 Word 报告 (V1)", "path": "Lemonade_Case_Report_V1.docx", "format": "DOCX" },
+        { "label": "案例大纲与视频脚本", "path": "Lemonade_Case_Outline_and_Video_Script.docx", "format": "DOCX" },
+        { "label": "第 3 章演讲逐字稿", "path": "Lemonade_Chapter3_Presentation_Script.docx", "format": "DOCX" },
+        { "label": "审计与修订核对清单", "path": "Lemonade_Audit_and_Revision_Checklist.docx", "format": "DOCX" }
+      ]
+    },
+    {
+      "id": "is6335-hk-air-quality",
+      "title": "IS6335 香港空气质量 (AQHI) 数据分析报告",
+      "subtitle": "2015–2025 多站点污染物趋势、空间分布与健康风险实证研究",
+      "category": "reports",
+      "kind": "report",
+      "featured": true,
+      "course": "IS6335",
+      "tags": ["IS6335", "数据分析", "可视化", "AQHI", "香港环境"],
+      "summary": "基于香港环保署多年 AQHI 与污染物监测数据的个人数据分析终版报告，包含 7 张高分辨率统计可视化图表与提交前独立终审意见（公开版 HTML 已自动脱敏学号）。",
+      "highlights": [
+        "完整合并终版 HTML 报告支持站内沉浸式阅读（公开副本已自动脱敏学号）",
+        "7 张出版级统计图表：多年趋势、季节热力图、地理空间图、箱线图、散点矩阵与风险天数",
+        "附带 brain 归档的提交前独立审阅意见文档（IS6335_final_review.md）"
+      ],
+      "sourceRoot": "scratch",
+      "sourceDir": "is6335-hk-air-quality-merged",
+      "copyFiles": [
+        { "from": "out/IS6335_Individual_Project_Report_Merged.html", "to": "report.html", "redactStudentId": true }
+      ],
+      "optionalBinaryFiles": [
+        { "from": "out/IS6335_Individual_Project_Report_Merged.pdf", "to": "IS6335_Report_Merged.pdf", "label": "终版报告 PDF", "format": "PDF" },
+        { "from": "out/IS6335_Individual_Project_Report_Merged.docx", "to": "IS6335_Report_Merged.docx", "label": "终版报告 Word", "format": "DOCX" }
+      ],
+      "copyPaths": ["out/figures"],
+      "extraBrainFiles": [
+        { "from": "05141c03-7915-4df7-ac76-ad24b28ddef9/IS6335_final_review.md", "to": "IS6335_final_review.md" }
+      ],
+      "primary": {
+        "type": "iframe",
+        "label": "阅读完整合并报告（脱敏版）",
+        "path": "report.html"
+      },
+      "variants": [
+        { "label": "完整合并 HTML 报告", "path": "report.html", "type": "iframe" },
+        { "label": "提交前终审意见 (MD)", "path": "IS6335_final_review.md", "type": "markdown" }
+      ],
+      "gallery": [
+        { "title": "Fig 1: 多污染物长期变化趋势", "path": "out/figures/fig1_pollutant_trends.png" },
+        { "title": "Fig 2: 季节性与月度热力图", "path": "out/figures/fig2_seasonality_heatmaps.png" },
+        { "title": "Fig 3: 香港监测站点空间分布地图", "path": "out/figures/fig3_station_maps.png" },
+        { "title": "Fig 4: 路边站 vs 一般站对比箱线图", "path": "out/figures/fig4_station_type_boxplots.png" },
+        { "title": "Fig 5: 污染物相关性散点矩阵", "path": "out/figures/fig5_scatterplot_matrix.png" },
+        { "title": "Fig 6: AQHI 高健康风险天数统计", "path": "out/figures/fig6_aqhi_risk_days.png" },
+        { "title": "Fig A1: 臭氧高峰季专项分析", "path": "out/figures/figA1_peak_season_o3.png" }
+      ],
+      "privacyNote": "为保护个人隐私，公开版 HTML 已自动隐藏学号，未脱敏的 PDF/DOCX 原件默认仅留存本地（可在 workbench.config.json 中开启）。"
+    },
+    {
+      "id": "amazon-india-ppt-script",
+      "title": "Group 22 Amazon India 演讲逐字稿",
+      "subtitle": "商业战略展示 Word 演讲稿与自动生成脚本产物",
+      "category": "reports",
+      "kind": "document",
+      "featured": false,
+      "course": "Strategy Case",
+      "tags": ["Amazon India", "商业案例", "演讲稿", "DOCX"],
+      "summary": "围绕 Amazon India 市场战略小组汇报编写的结构化演讲逐字稿（Word 成品文档），支持一键下载查看与二次编辑。",
+      "highlights": [
+        "结构化分节演讲逐字稿，清晰匹配幻灯片节奏",
+        "通过纯 Python OOXML 脚本构建的规范排版 Word 文档"
+      ],
+      "sourceRoot": "scratch",
+      "sourceDir": "amazon-india-ppt-script",
+      "copyPaths": ["Group22_Amazon_India_Presentation_Script.docx"],
+      "primary": {
+        "type": "download",
+        "label": "下载演讲逐字稿 (DOCX)",
+        "path": "Group22_Amazon_India_Presentation_Script.docx"
+      },
+      "downloads": [
+        { "label": "Group22 Amazon India 演讲逐字稿", "path": "Group22_Amazon_India_Presentation_Script.docx", "format": "DOCX" }
+      ]
+    },
+    {
+      "id": "is5740-exam-guide",
+      "title": "IS5740 期末速查表与双套模拟卷",
+      "subtitle": "5 页高密度考试 Cheatsheet + 常规版/TicketGoHK 专题模拟卷与答案",
+      "category": "study",
+      "kind": "study",
+      "featured": true,
+      "course": "IS5740",
+      "tags": ["IS5740", "速查表", "模拟卷", "期末复习", "PDF"],
+      "summary": "专为 IS5740 期末考试整理的 5 页高密度核心公式与概念速查表（HTML/PDF），以及两套全真模拟期末试卷与详细参考答案。",
+      "highlights": [
+        "5 页排版精准对齐的考前速查表（支持站内 HTML 浏览与 5 页 PDF 打印）",
+        "常规综合模拟卷 + TicketGoHK 业务场景模拟卷（均含完整 Answer Key）"
+      ],
+      "sourceRoot": "scratch",
+      "sourceDir": "is5740-exam-guide",
+      "copyPaths": [
+        "IS5740_Exam_Cheatsheet.html",
+        "IS5740_Exam_Cheatsheet_5Pages.pdf",
+        "IS5740_2026A_Mock_Final_Exam.pdf",
+        "IS5740_2026A_Mock_Final_Answer_Key.pdf",
+        "IS5740_2026A_Mock_Final_Exam_TicketGoHK.pdf",
+        "IS5740_2026A_Mock_Final_Answer_Key_TicketGoHK.pdf"
+      ],
+      "primary": {
+        "type": "iframe",
+        "label": "在线查看 5 页速查表",
+        "path": "IS5740_Exam_Cheatsheet.html"
+      },
+      "variants": [
+        { "label": "5 页速查表 (HTML)", "path": "IS5740_Exam_Cheatsheet.html", "type": "iframe" },
+        { "label": "5 页速查表 (PDF)", "path": "IS5740_Exam_Cheatsheet_5Pages.pdf", "type": "pdf" },
+        { "label": "模拟期末卷 (PDF)", "path": "IS5740_2026A_Mock_Final_Exam.pdf", "type": "pdf" },
+        { "label": "模拟卷答案 (PDF)", "path": "IS5740_2026A_Mock_Final_Answer_Key.pdf", "type": "pdf" },
+        { "label": "TicketGoHK 模拟卷", "path": "IS5740_2026A_Mock_Final_Exam_TicketGoHK.pdf", "type": "pdf" },
+        { "label": "TicketGoHK 参考答案", "path": "IS5740_2026A_Mock_Final_Answer_Key_TicketGoHK.pdf", "type": "pdf" }
+      ],
+      "downloads": [
+        { "label": "IS5740 5 页考试速查表", "path": "IS5740_Exam_Cheatsheet_5Pages.pdf", "format": "PDF" },
+        { "label": "2026A 模拟期末卷", "path": "IS5740_2026A_Mock_Final_Exam.pdf", "format": "PDF" },
+        { "label": "2026A 模拟卷答案解析", "path": "IS5740_2026A_Mock_Final_Answer_Key.pdf", "format": "PDF" },
+        { "label": "TicketGoHK 专题模拟卷", "path": "IS5740_2026A_Mock_Final_Exam_TicketGoHK.pdf", "format": "PDF" },
+        { "label": "TicketGoHK 专题参考答案", "path": "IS5740_2026A_Mock_Final_Answer_Key_TicketGoHK.pdf", "format": "PDF" }
+      ]
+    },
+    {
+      "id": "ac6761-marked-slides",
+      "title": "AC6761 期末复习精选合集与考点对照表",
+      "subtitle": "逐页考纲标记对照表 + 精简合集 / 中英对照 PDF",
+      "category": "study",
+      "kind": "study",
+      "featured": false,
+      "course": "AC6761",
+      "tags": ["AC6761", "会计复习", "考点标记", "双语课件", "PDF"],
+      "summary": "系统梳理 AC6761 各周课件的考与不考范围，生成 142 KB 逐页标记对照表以及两份精选压缩版期末复习 PDF（英文精简版与中英对照版）。",
+      "highlights": [
+        "站内 Markdown 阅读器直接查阅逐页考点标记对照表，快速检索各周重点",
+        "提供精简合集 PDF 与中英双语对照精选 PDF 在线预览与下载",
+        "已自动过滤 55 MB 原始未精简 PPT 散包，确保网页秒开"
+      ],
+      "sourceRoot": "scratch",
+      "sourceDir": "ac6761-marked-slides",
+      "copyPaths": [
+        "逐页标记对照表.md",
+        "00_AC6761_期末复习精简合集.pdf",
+        "中英对照6761期末复习精选合集.pdf"
+      ],
+      "primary": {
+        "type": "markdown",
+        "label": "阅读逐页考点标记对照表",
+        "path": "逐页标记对照表.md"
+      },
+      "variants": [
+        { "label": "逐页标记对照表 (MD)", "path": "逐页标记对照表.md", "type": "markdown" },
+        { "label": "中英对照精选合集 (PDF)", "path": "中英对照6761期末复习精选合集.pdf", "type": "pdf" },
+        { "label": "期末复习精简合集 (PDF)", "path": "00_AC6761_期末复习精简合集.pdf", "type": "pdf" }
+      ],
+      "downloads": [
+        { "label": "中英对照 6761 期末复习精选合集", "path": "中英对照6761期末复习精选合集.pdf", "format": "PDF" },
+        { "label": "AC6761 期末复习精简合集", "path": "00_AC6761_期末复习精简合集.pdf", "format": "PDF" },
+        { "label": "逐页标记对照表 (Markdown)", "path": "逐页标记对照表.md", "format": "MD" }
+      ]
+    },
+    {
+      "id": "5740-quiz-figures",
+      "title": "IS5740 题库统计教学图集",
+      "subtitle": "偏度、ROC 曲线、直方图、散点图与决策树剪枝可视化",
+      "category": "study",
+      "kind": "gallery",
+      "featured": false,
+      "course": "IS5740",
+      "tags": ["IS5740", "统计图表", "ROC", "决策树", "图集"],
+      "summary": "为 IS5740 题库与概念辨析生成的 5 张清晰统计教学示意图，覆盖分布偏度、ROC 分类性能曲线、分布直方图、二维散点关系及决策树子树评估图。",
+      "highlights": [
+        "5 张高清晰度统计教学图表，支持站内灯箱放大与键盘翻页查看"
+      ],
+      "sourceRoot": "scratch",
+      "sourceDir": "5740-quiz",
+      "copyPaths": ["figures"],
+      "primary": {
+        "type": "gallery",
+        "label": "打开 5 张统计图集",
+        "path": "figures/fig_06_q5_roc.png"
+      },
+      "gallery": [
+        { "title": "Ch02 Q3: 分布偏度对比 (Skewness)", "path": "figures/fig_02_q3_skewness.png" },
+        { "title": "Ch06 Q5: ROC 分类性能曲线", "path": "figures/fig_06_q5_roc.png" },
+        { "title": "Ch08 Q4: 特征分布直方图", "path": "figures/fig_08_q4_histograms.png" },
+        { "title": "Ch08 Q5: 双变量散点分布图", "path": "figures/fig_08_q5_scatter.png" },
+        { "title": "Ch09 Q5: 决策树子树评估曲线", "path": "figures/fig_09_q5_subtree_plot.png" }
+      ]
+    },
+    {
+      "id": "pelican-bicycle",
+      "title": "鹈鹕骑自行车交互式动画",
+      "subtitle": "纯代码单文件高细节 SVG/Canvas 视觉演示",
+      "category": "visuals",
+      "kind": "visual",
+      "featured": false,
+      "course": "Creative Coding",
+      "tags": ["SVG", "动画", "创意编程", "可视化"],
+      "summary": "经典大模型视觉生成基准「Pelican riding a bicycle」的纯代码单文件交互式动画作品，完整呈现机械传动、动态骑行与细节光影。",
+      "highlights": [
+        "零外部资源依赖的单文件动画，站内直接流畅运行"
+      ],
+      "sourceRoot": "scratch",
+      "sourceDir": "pelican-bicycle",
+      "copyPaths": ["index.html"],
+      "primary": {
+        "type": "iframe",
+        "label": "运行交互动画",
+        "path": "index.html"
+      }
+    },
+    {
+      "id": "crocodile-bicycle-svg",
+      "title": "鳄鱼骑自行车 SVG 动画",
+      "subtitle": "矢量角色与动态骑行场景纯代码作品",
+      "category": "visuals",
+      "kind": "visual",
+      "featured": false,
+      "course": "Creative Coding",
+      "tags": ["SVG", "动画", "创意编程", "矢量图形"],
+      "summary": "纯手工编排的矢量 SVG 动画页面，展示鳄鱼骑行机械联动与生动角色造型，可在站内直接预览与全屏欣赏。",
+      "highlights": [
+        "纯矢量 SVG 缩放无损，支持全屏与移动端自适配查看"
+      ],
+      "sourceRoot": "scratch",
+      "sourceDir": "crocodile-bicycle-svg",
+      "copyPaths": ["crocodile-bicycle.html"],
+      "primary": {
+        "type": "iframe",
+        "label": "运行 SVG 动画",
+        "path": "crocodile-bicycle.html"
+      }
+    },
+    {
+      "id": "antigravity-prism-icon",
+      "title": "Antigravity Prism 定制应用图标",
+      "subtitle": "macOS 桌面图标设计原图与成品渲染对比",
+      "category": "visuals",
+      "kind": "gallery",
+      "featured": false,
+      "course": "Design Asset",
+      "tags": ["图标设计", "macOS", "Antigravity", "视觉资产"],
+      "summary": "为本地 Antigravity 客户端打造的 Prism 风格定制应用图标（同时用作本工作台的左上角品牌徽标），收录原图与精修透明底成品。",
+      "highlights": [
+        "包含高清成品图标与原始概念生成图对比浏览"
+      ],
+      "sourceRoot": "brain",
+      "sourceDir": "19115397-bbfa-49b9-9334-69ecf04b27e9",
+      "copyFiles": [
+        { "from": "antigravity_prism_icon.png", "to": "antigravity_prism_icon.png" },
+        { "from": "antigravity_prism_icon_raw_1795694696363.jpg", "to": "antigravity_prism_icon_raw.jpg" }
+      ],
+      "primary": {
+        "type": "gallery",
+        "label": "查看图标画廊",
+        "path": "antigravity_prism_icon.png"
+      },
+      "gallery": [
+        { "title": "Antigravity Prism 成品透明图标 (PNG)", "path": "antigravity_prism_icon.png" },
+        { "title": "概念原始生成图 (JPG)", "path": "antigravity_prism_icon_raw.jpg" }
+      ]
+    },
+    {
+      "id": "skill-sec-financial-case-report",
+      "title": "Skill · SEC 核验金融案例报告方法论",
+      "subtitle": "sec-financial-case-report — 商业模式拆解与财报口径审计规范",
+      "category": "skills",
+      "kind": "skill",
+      "featured": true,
+      "course": "Custom Skill",
+      "tags": ["Skill", "FinTech", "SEC 核验", "方法论"],
+      "summary": "沉淀自 EF5560 案例实战的可复用 Skill：规范公司选题差异化、Follow the Money 资金流拆解、Volume/Revenue/Profit 解耦与 SEC 10-K/10-Q/8-K 逐项数据核验流程。",
+      "highlights": [
+        "可直接供 Antigravity 在未来金融与 FinTech 案例研究中自动触发复用",
+        "站内支持完整 Markdown 方法论与目录速览"
+      ],
+      "sourceRoot": "skills",
+      "sourceDir": "sec-financial-case-report",
+      "copyPaths": ["SKILL.md"],
+      "primary": {
+        "type": "markdown",
+        "label": "阅读 Skill 完整规范",
+        "path": "SKILL.md"
+      }
+    },
+    {
+      "id": "skill-macos-document-publishing",
+      "title": "Skill · macOS 出版级文档与图表发布流水线",
+      "subtitle": "macos-document-publishing — Matplotlib 图表、Chrome PDF 与纯 OOXML DOCX",
+      "category": "skills",
+      "kind": "skill",
+      "featured": false,
+      "course": "Custom Skill",
+      "tags": ["Skill", "文档发布", "Matplotlib", "PDF", "OOXML"],
+      "summary": "无需 python-docx 或 LibreOffice 的 macOS 沙箱级文档出版方法论：解决中文字体与美元符号解析坑、严格控页 PDF 编译与双语成品一致性同步。",
+      "highlights": [
+        "涵盖 Matplotlib 金融与中文图表配置、Headless Chrome 严格控页 PDF 与纯标准库 OOXML 生成"
+      ],
+      "sourceRoot": "skills",
+      "sourceDir": "macos-document-publishing",
+      "copyPaths": ["SKILL.md"],
+      "primary": {
+        "type": "markdown",
+        "label": "阅读 Skill 完整规范",
+        "path": "SKILL.md"
+      }
+    },
+    {
+      "id": "skill-interactive-quiz-webapp",
+      "title": "Skill · 离线单文件交互式课程刷题应用构建",
+      "subtitle": "interactive-quiz-webapp — 无损题库抽取、乱序机制与错因解析架构",
+      "category": "skills",
+      "kind": "skill",
+      "featured": false,
+      "course": "Custom Skill",
+      "tags": ["Skill", "刷题系统", "前端架构", "方法论"],
+      "summary": "沉淀自 IS5740 刷题系统项目的可复用构建指南：包含无损题目解析、乱序安全数据结构、逐项错因反馈、内嵌图表与单文件打包质检规范。",
+      "highlights": [
+        "一套标准流程即可把任意课程多章节题库快速打包为离线单文件刷题 Web App"
+      ],
+      "sourceRoot": "skills",
+      "sourceDir": "interactive-quiz-webapp",
+      "copyPaths": ["SKILL.md"],
+      "primary": {
+        "type": "markdown",
+        "label": "阅读 Skill 完整规范",
+        "path": "SKILL.md"
+      }
+    },
+    {
+      "id": "skill-wechat-static-html-hosting",
+      "title": "Skill · 微信/iOS 与中国大陆静态 HTML 托管指南",
+      "subtitle": "wechat-static-html-hosting — 解决微信附件不可交互与国内直连可达性",
+      "category": "skills",
+      "kind": "skill",
+      "featured": false,
+      "course": "Custom Skill",
+      "tags": ["Skill", "静态部署", "微信分享", "Cloudflare", "方法论"],
+      "summary": "针对 iOS 微信 QuickLook 禁用本地 HTML 脚本的痛点，系统总结 HTTPS 静态部署、Cloudflare/Netlify 排查与移动端一键互动分享最佳实践。",
+      "highlights": [
+        "包含 iOS 微信交互失效原理、静态托管验证清单与多平台可达性排错指南"
+      ],
+      "sourceRoot": "skills",
+      "sourceDir": "wechat-static-html-hosting",
+      "copyPaths": ["SKILL.md"],
+      "primary": {
+        "type": "markdown",
+        "label": "阅读 Skill 完整规范",
+        "path": "SKILL.md"
+      }
+    },
+    {
+      "id": "brain-learning-proposals",
+      "title": "跨对话可复用经验沉淀方案合集",
+      "subtitle": "两份 /learn 提炼文档：FinTech 出版工作流 & 交互刷题部署经验",
+      "category": "skills",
+      "kind": "document",
+      "featured": false,
+      "course": "Knowledge Base",
+      "tags": ["经验复盘", "Learning Proposal", "Markdown", "方法论"],
+      "summary": "整理自 Antigravity 历史对话 `brain` 目录的两份完整 `/learn` 经验沉淀提案，记录从真实项目排坑到抽象成永久 Skill 的完整脉络。",
+      "highlights": [
+        "提案 1：FinTech 研究与 macOS 出版级文档工作流提炼",
+        "提案 2：多章节刷题应用与微信/移动端部署排坑复盘"
+      ],
+      "sourceRoot": "brain",
+      "sourceDir": "",
+      "copyFiles": [
+        { "from": "b8825df8-b0b8-48e9-ab21-e52d2de508f1/learning_proposal.md", "to": "proposal-fintech-publishing.md" },
+        { "from": "feda292a-f421-4fbe-a8d4-02a7659e27bc/learning_proposal.md", "to": "proposal-quiz-hosting.md" }
+      ],
+      "primary": {
+        "type": "markdown",
+        "label": "阅读 FinTech 出版经验提案",
+        "path": "proposal-fintech-publishing.md"
+      },
+      "variants": [
+        { "label": "FinTech 与文档出版提案", "path": "proposal-fintech-publishing.md", "type": "markdown" },
+        { "label": "刷题系统与托管经验提案", "path": "proposal-quiz-hosting.md", "type": "markdown" }
+      ]
+    },
+    {
+      "id": "antigravity-zh-pack",
+      "title": "Antigravity 全中文汉化包",
+      "subtitle": "非侵入式客户端中文词表与智能模型名锁定方案",
+      "category": "tools",
+      "kind": "tool",
+      "featured": false,
+      "course": "Tooling",
+      "tags": ["Antigravity", "汉化", "术语词表", "定制工具"],
+      "summary": "基于主题补丁 `user/` 改装层构建的 Antigravity 非侵入式全中文汉化包：所有界面术语规范中文化，同时自动识别并保持模型名称英文原样。",
+      "highlights": [
+        "站内直接阅读汉化策略文档（README.md）",
+        "内置实时可搜索的中英术语词表浏览器（整合 glossary.json 与 manual.json）"
+      ],
+      "sourceRoot": "scratch",
+      "sourceDir": "antigravity-zh-pack",
+      "copyPaths": ["README.md", "glossary.json", "manual.json"],
+      "primary": {
+        "type": "glossary",
+        "label": "打开术语词表浏览器",
+        "path": "glossary.json"
+      },
+      "variants": [
+        { "label": "术语词表浏览器", "path": "glossary.json", "type": "glossary" },
+        { "label": "汉化策略说明 (README)", "path": "README.md", "type": "markdown" }
+      ]
+    }
+  ]
+}

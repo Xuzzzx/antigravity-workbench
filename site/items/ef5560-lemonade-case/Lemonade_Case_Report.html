@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<title>Can AI Bots Beat Traditional Underwriting? — Lemonade Case Study (EF5560)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 11mm 14mm 11mm 14mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8.65pt;
+    line-height: 1.35;
+    color: #1F2937;
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  .nw { white-space: nowrap; }
+
+  .page {
+    width: 182mm;
+    min-height: 273mm;
+    position: relative;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .running-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 7.3pt;
+    color: #6B7280;
+    border-bottom: 0.75pt solid #CBD5E1;
+    padding-bottom: 2.5pt;
+    margin-bottom: 7pt;
+  }
+  .running-header .rh-left {
+    font-weight: 600;
+    color: #1B365D;
+    letter-spacing: 0.2px;
+  }
+
+  .page-content { flex: 1; }
+
+  .running-footer {
+    margin-top: auto;
+    padding-top: 3.5pt;
+    border-top: 0.6pt solid #CBD5E1;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.3pt;
+    color: #6B7280;
+  }
+
+  /* Cover Page */
+  .cover-top-bar {
+    height: 4.5pt;
+    background: linear-gradient(90deg, #1B365D 0%, #0F766E 100%);
+    margin-bottom: 10pt;
+    border-radius: 2pt;
+  }
+  .cover-eyebrow {
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 1.0px;
+    text-transform: uppercase;
+    color: #0F766E;
+    margin-bottom: 5.5pt;
+  }
+  .cover-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21.5pt;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #1B365D;
+    margin: 0 0 5.5pt 0;
+  }
+  .cover-subtitle {
+    font-size: 10.8pt;
+    line-height: 1.34;
+    color: #334155;
+    font-weight: 400;
+    margin: 0 0 10pt 0;
+  }
+
+  .scope-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7pt;
+    margin-bottom: 9.5pt;
+  }
+  .scope-card {
+    background: #F8FAFC;
+    border: 0.8pt solid #CBD5E1;
+    border-top: 2.5pt solid #1B365D;
+    border-radius: 3pt;
+    padding: 5.5pt 8pt;
+  }
+  .scope-label {
+    font-size: 6.9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 700;
+    color: #0F766E;
+    margin-bottom: 2.5pt;
+  }
+  .scope-val {
+    font-size: 8.1pt;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.3;
+  }
+
+  .submission-box {
+    background: #FFFBEB;
+    border: 1pt solid #D97706;
+    border-left: 4pt solid #D97706;
+    border-radius: 3pt;
+    padding: 7pt 10pt;
+    margin-bottom: 9.5pt;
+  }
+  .submission-box h3 {
+    margin: 0 0 4pt 0;
+    font-size: 8.7pt;
+    color: #92400E;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .sub-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.2pt;
+  }
+  .sub-table td {
+    padding: 1.8pt 4pt;
+    vertical-align: top;
+  }
+  .sub-table td.lbl {
+    width: 29%;
+    font-weight: 700;
+    color: #78350F;
+  }
+  .sub-table td.val {
+    color: #1F2937;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 7.8pt;
+  }
+  .sub-note {
+    margin-top: 3.5pt;
+    font-size: 7.3pt;
+    color: #78350F;
+    font-style: italic;
+  }
+
+  .main-q-banner {
+    background: #F1F5F9;
+    border: 0.8pt solid #94A3B8;
+    border-radius: 3pt;
+    padding: 5.5pt 9pt;
+    font-size: 8.25pt;
+    color: #1E293B;
+  }
+  .main-q-banner strong { color: #1B365D; }
+
+  .exec-summary {
+    background: #EEF4FB;
+    border-left: 3.5pt solid #1B365D;
+    border-radius: 0 3pt 3pt 0;
+    padding: 8pt 10.5pt;
+    margin: 9.5pt 0;
+  }
+  .exec-summary h3 {
+    margin: 0 0 3.5pt 0;
+    font-size: 9.4pt;
+    font-weight: 700;
+    color: #1B365D;
+    letter-spacing: 0.3px;
+  }
+  .exec-summary p {
+    margin: 0 0 4pt 0;
+    font-size: 8.25pt;
+    line-height: 1.36;
+    text-align: justify;
+  }
+  .exec-summary p:last-child { margin-bottom: 0; }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7pt;
+    margin-bottom: 5pt;
+  }
+  .kpi-card {
+    background: #1B365D;
+    color: #FFFFFF;
+    border-radius: 3pt;
+    padding: 6.5pt 6.5pt;
+    text-align: center;
+  }
+  .kpi-card.teal { background: #0F766E; }
+  .kpi-card.crimson { background: #991B1B; }
+  .kpi-card.slate { background: #334155; }
+  .kpi-num {
+    font-size: 12.2pt;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 2pt;
+  }
+  .kpi-lbl {
+    font-size: 6.8pt;
+    color: #E2E8F0;
+    line-height: 1.24;
+  }
+
+  /* Section Headings */
+  h1.sec-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12.4pt;
+    font-weight: 700;
+    color: #1B365D;
+    border-bottom: 1.5pt solid #1B365D;
+    padding-bottom: 2.5pt;
+    margin: 0 0 5.5pt 0;
+  }
+  .sec-num {
+    color: #0F766E;
+    margin-right: 4pt;
+  }
+
+  h2.sub-title {
+    font-size: 9.2pt;
+    font-weight: 700;
+    color: #1E3A5F;
+    margin: 5.5pt 0 2.5pt 0;
+  }
+
+  p {
+    margin: 0 0 4.2pt 0;
+    text-align: justify;
+  }
+
+  ul {
+    margin: 1.5pt 0 4.5pt 0;
+    padding-left: 13.5pt;
+  }
+  li {
+    margin-bottom: 2.2pt;
+    text-align: justify;
+  }
+  li strong { color: #111827; }
+
+  /* Callouts */
+  .callout {
+    background: #F0FDFA;
+    border-left: 3pt solid #0F766E;
+    padding: 5pt 8pt;
+    margin: 4.5pt 0 5.5pt 0;
+    border-radius: 0 3pt 3pt 0;
+    font-size: 8.2pt;
+    line-height: 1.34;
+  }
+  .callout.navy {
+    background: #EEF4FB;
+    border-left-color: #1B365D;
+  }
+  .callout.crimson {
+    background: #FEF2F2;
+    border-left-color: #B91C1C;
+  }
+  .callout-title {
+    font-weight: 700;
+    color: #0F766E;
+    margin-bottom: 2pt;
+    font-size: 8.35pt;
+  }
+  .callout.navy .callout-title { color: #1B365D; }
+  .callout.crimson .callout-title { color: #991B1B; }
+
+  /* Exhibits */
+  .exhibit { margin: 5pt 0 4.5pt 0; }
+  .exhibit-hdr {
+    font-size: 8.3pt;
+    font-weight: 700;
+    color: #1B365D;
+    margin-bottom: 2.5pt;
+  }
+  .exhibit-hdr span { color: #0F766E; }
+  .exhibit img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 73mm;
+    margin: 0 auto;
+    display: block;
+    border: 0.7pt solid #E2E8F0;
+    border-radius: 2.5pt;
+    padding: 2pt;
+    background: #FFFFFF;
+  }
+  .exhibit img.tall-fig { max-height: 79mm; }
+  .exhibit img.compact-fig { max-height: 62mm; }
+  .exhibit-src {
+    font-size: 6.9pt;
+    color: #4B5563;
+    line-height: 1.28;
+    margin-top: 2.2pt;
+  }
+  .exhibit-src strong { color: #374151; }
+
+  /* Tables */
+  table.data-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.55pt;
+    line-height: 1.28;
+    margin: 1.8pt 0 1.8pt 0;
+  }
+  table.data-tbl thead th {
+    background: #1B365D;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-align: left;
+    padding: 3.5pt 5pt;
+    border-bottom: 1.2pt solid #0F172A;
+  }
+  table.data-tbl thead th.num,
+  table.data-tbl tbody td.num { text-align: right; }
+  table.data-tbl tbody td {
+    padding: 3.1pt 5pt;
+    border-bottom: 0.5pt solid #CBD5E1;
+    vertical-align: top;
+  }
+  table.data-tbl tbody tr:nth-child(even) { background: #F8FAFC; }
+  table.data-tbl tbody tr.highlight-row {
+    background: #EEF4FB;
+    font-weight: 700;
+  }
+  table.data-tbl tbody tr.warn-row { background: #FEF2F2; }
+  table.data-tbl tbody td.dim {
+    font-weight: 700;
+    color: #1B365D;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 1pt 4pt;
+    border-radius: 2pt;
+    font-size: 7.0pt;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .badge-high { background: #FEE2E2; color: #991B1B; }
+  .badge-medhigh { background: #FEF3C7; color: #92400E; }
+  .badge-med { background: #E0F2FE; color: #075985; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10pt;
+  }
+
+  /* References */
+  .ref-cat {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #0F766E;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    margin: 5.5pt 0 2.5pt 0;
+    border-bottom: 0.6pt solid #CBD5E1;
+    padding-bottom: 1.2pt;
+  }
+  .ref-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0 0 3pt 0;
+  }
+  .ref-list li {
+    font-size: 7.55pt;
+    line-height: 1.32;
+    padding-left: 13pt;
+    text-indent: -13pt;
+    margin-bottom: 2.8pt;
+    text-align: left;
+  }
+
+  .verdict-box {
+    background: linear-gradient(180deg, #EEF4FB 0%, #F8FAFC 100%);
+    border: 1pt solid #1B365D;
+    border-top: 3pt solid #1B365D;
+    border-radius: 3pt;
+    padding: 7.5pt 9.5pt;
+    margin-top: 5.5pt;
+  }
+  .verdict-box h3 {
+    margin: 0 0 3.5pt 0;
+    font-size: 9.4pt;
+    color: #1B365D;
+  }
+  .verdict-box p {
+    font-size: 8.45pt;
+    line-height: 1.38;
+    margin-bottom: 4pt;
+  }
+  .verdict-box p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: COVER PAGE ==================== -->
+<div class="page">
+  <div class="page-content">
+    <div class="cover-top-bar"></div>
+    <div class="cover-eyebrow">EF5560 FinTech and AI in Finance &nbsp;|&nbsp; Semester A, 2026/27 &nbsp;|&nbsp; Group Case Study Report</div>
+    <h1 class="cover-title">Can AI Bots Beat Traditional Underwriting?</h1>
+    <div class="cover-subtitle">Assessing Loss Ratios, Acquisition Costs, and Profitability in Lemonade’s Digital P&amp;C Business Model</div>
+
+    <div class="scope-grid">
+      <div class="scope-card">
+        <div class="scope-label">Focus Business</div>
+        <div class="scope-val">Lemonade, Inc. (NYSE: LMND)<br>D2C Digital Personal Lines P&amp;C Insurance (Renters/Homeowners wedge; Pet &amp; Car cross-sell)</div>
+      </div>
+      <div class="scope-card">
+        <div class="scope-label">Market &amp; Benchmark</div>
+        <div class="scope-val">United States Personal Lines P&amp;C<br>Benchmarked against The Progressive Corporation (NYSE: PGR)</div>
+      </div>
+      <div class="scope-card">
+        <div class="scope-label">Period Studied</div>
+        <div class="scope-val">FY2022–Q3 2026 (Actuals)<br>Q4 2026E Mgmt. Guidance explicitly labeled as estimate</div>
+      </div>
+    </div>
+
+    <div class="submission-box">
+      <h3>Submission Details &amp; Recorded Presentation Link (Complete Before Canvas Upload)</h3>
+      <table class="sub-table">
+        <tr>
+          <td class="lbl">Group Members &amp; Student IDs:</td>
+          <td class="val">[Member 1 Full Name — Student ID] &nbsp;|&nbsp; [Member 2 Full Name — Student ID] &nbsp;|&nbsp; [Member 3 Full Name — Student ID]</td>
+        </tr>
+        <tr>
+          <td class="lbl">Zoom Recording Link:</td>
+          <td class="val">[Insert Public Zoom Cloud Recording URL Here — NO PASSWORD REQUIRED]</td>
+        </tr>
+        <tr>
+          <td class="lbl">Due Date &amp; Filename Rule:</td>
+          <td class="val">29 November 2026, 12:00 Noon &nbsp;|&nbsp; Rename Final PDF to: Lemonade_&lt;SubmitterStudentID&gt;.pdf</td>
+        </tr>
+      </table>
+      <div class="sub-note">Checklist before submission: (1) Replace all bracketed placeholders; (2) Confirm Zoom link plays in an incognito browser without password; (3) Keep total PDF strictly &le; 10 pages.</div>
+    </div>
+
+    <div class="main-q-banner">
+      <strong>Main Research Question:</strong> How does Lemonade use financial technology to serve personal lines insurance customers, earn revenue or reduce costs, and sustain its business model against scaled traditional insurers?
+    </div>
+
+    <div class="exec-summary">
+      <h3>Executive Summary</h3>
+      <p>Lemonade, Inc. (NYSE: LMND) set out to disrupt U.S. personal property and casualty (P&amp;C) insurance by replacing human agent networks and fragmented legacy IT systems with an AI-native full-stack platform—<strong>Maya</strong> (digital onboarding), <strong>Jim</strong> (automated claims triage), and <strong>Blender</strong> (machine-learning underwriting and pricing). Using low-ticket renters insurance to acquire young, first-time buyers and cross-sell homeowners, pet, and auto coverage, Lemonade expanded to <strong>3.52 million customers</strong> and <strong>$1,550.8 million ($1.55B) in In-Force Premium (IFP)</strong> by Q3 2026 (+34% YoY).</p>
+      <p>Our independent assessment separates operational progress from headline narratives. Positively, Lemonade compressed its annual <strong>Gross Loss Ratio by 26 percentage points—from 90% (FY2022) to 64% (FY2025)</strong>—bringing disclosed loss ratios into a broadly comparable mid-60% range alongside incumbent leader Progressive’s 65.9% Personal Lines Net Loss &amp; LAE Ratio (notwithstanding material product-mix differences). Yet <strong>volume, revenue, and profit remain sharply decoupled</strong>. In Q3 2026, GAAP revenue jumped <strong>73% YoY</strong> (more than twice IFP growth) due jointly to Gross Earned Premium growth (+$89.4M) and lower ceded earned premium (<span class="nw">-$65.4M</span>), as quota-share cessions fell from ~55% to ~18% and the actual ceded earned premium ratio declined from 49% to 19%. Across FY2025, non-loss operating expenses totaled <strong>$551.8 million (74.8% of total revenue; 52.5% of GEP)</strong>—leaving a far heavier overhead and acquisition burden than Progressive’s <strong>21.6% Personal Lines underwriting expense ratio</strong> (on a net-earned-premium statutory basis)—and resulting in a <strong><span class="nw">-$165.5</span> million GAAP net loss</strong> (<span class="nw">-$118.1M</span> Adjusted EBITDA). In Q3 2026, GAAP net loss widened YoY to <strong><span class="nw">-$43.7</span> million</strong> due to stock-based compensation and financing interest.</p>
+      <p><strong>Verdict:</strong> Lemonade’s business model is <strong>conditionally viable as a digital mid-tier carrier, not a high-margin tech monopoly</strong>. Reaching management’s Q4 2026E Adjusted EBITDA inflection (+$5M–$9M) does not equate to durable GAAP profitability, which requires sustaining ~60%–65% loss ratios under higher nominal quota-share retention (~82%, subject to separate catastrophe XOL layers and sub-limits), raising multi-policy revenue per customer to amortize fixed tech/G&amp;A overhead, and navigating escalating NAIC and state-level AI governance rules.</p>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-num">$1.55B</div>
+        <div class="kpi-lbl">Q3 2026 IFP ($1,550.8M)<br>+34% YoY; 3.52M Customers</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-num">64%</div>
+        <div class="kpi-lbl">FY2025 Gross Loss Ratio<br>Down 26 pts vs. 90% (FY22)</div>
+      </div>
+      <div class="kpi-card crimson">
+        <div class="kpi-num"><span class="nw">-$165.5M</span></div>
+        <div class="kpi-lbl">FY2025 GAAP Net Loss<br>Q3'26 Widened to <span class="nw">-$43.7M</span></div>
+      </div>
+      <div class="kpi-card slate">
+        <div class="kpi-num">~18%</div>
+        <div class="kpi-lbl">Contractual QS Cession (Jul'26)<br>Down from ~55% (FY23–H1'25)</div>
+      </div>
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 FinTech Company Case — Lemonade, Inc. (NYSE: LMND)</span>
+    <span>Page 1 of 10</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: SECTION 1 ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — Business Model &amp; FinTech Assessment</span>
+    <span>Section 1: Customers and Financial Need</span>
+  </div>
+  <div class="page-content">
+    <h1 class="sec-title"><span class="sec-num">1.</span>Customers and Financial Need</h1>
+
+    <h2 class="sub-title">1.1 Business Scope, Market Boundaries, and Customer Profile</h2>
+    <p>This study focuses on <strong>Lemonade, Inc.’s direct-to-consumer (D2C) digital personal lines P&amp;C insurance business in the United States</strong> across <strong>FY2022–Q3 2026</strong>. Rather than analyzing Lemonade’s minor European footprint or agency-placed life brokerage separately, we evaluate the core U.S. personal-lines underwriting engine—anchored in <strong>Renters and Homeowners insurance</strong> and expanding through multi-policy cross-selling into <strong>Pet and Car insurance</strong>—while noting where consolidated SEC Form 10-K/10-Q figures encompass all operating lines (detailed in Page 10).</p>
+    <p>As of <strong>Q3 2026 (ended September 30, 2026)</strong>, Lemonade served <strong>3,520,555 customers (~3.52 million, +23% YoY)</strong>, up from 1,807,548 (~1.81 million) at year-end FY2022, generating <strong>$1,550.8 million ($1.55 billion) in In-Force Premium (IFP)</strong> and an average <strong>Premium per Customer (PPC) of $440</strong> (+9% YoY, rising steadily from <strong>$346</strong> in FY2022). Its customer base skews heavily toward younger, urban, first-time insurance buyers—precisely the demographic historically underserved by traditional multiline insurers.</p>
+
+    <h2 class="sub-title">1.2 The Financial Need and Legacy Industry Frictions</h2>
+    <p>Personal lines P&amp;C insurance fulfills an essential household risk-transfer need: protecting individuals against catastrophic property theft, fire, liability, veterinary emergencies, or auto accidents in exchange for predictable premiums. Before digital-native carriers emerged, incumbents delivered this protection through a high-friction, high-overhead model characterized by three structural pain points:</p>
+    <ul>
+      <li><strong>Costly Human Distribution:</strong> Traditional carriers relied on captive or independent agents earning <strong>10%–15% recurring annual commissions</strong> on written premiums. Combined with manual phone-based quoting and paper applications, the fixed cost of onboarding and servicing an entry-level renters policy (~$150–$200/year) left minimal economic incentive for agents to pursue young renters.</li>
+      <li><strong>Fragmented Legacy Infrastructure:</strong> Decades of mergers left established insurers operating disconnected policy-administration, billing, and claims databases. Binding coverage often required days of back-and-forth underwriting review, while simple claims required phone intake, manual document verification, and multi-week adjuster queues.</li>
+      <li><strong>Structural Misalignment in Claims:</strong> Under conventional insurance economics, every dollar paid in claims reduces underwriting profit. Policyholders frequently experienced claims handling as opaque and adversarial, eroding trust and encouraging mild claims padding—a dynamic traditional carriers policed through costly manual investigation.</li>
+    </ul>
+
+    <h2 class="sub-title">1.3 Lemonade’s “Graduation” Strategy as a Market Entry Wedge</h2>
+    <p>Lemonade addresses these frictions by treating low-ticket renters insurance as a strategic <strong>customer-acquisition wedge</strong> rather than a standalone destination. By enabling a renter to obtain a quote and bind a policy via mobile app in roughly 90 seconds, Lemonade captures customers years before they purchase homes, pets, or higher-value vehicles. Its commercial hypothesis is <strong>“graduation”</strong>: retaining these young policyholders and cross-selling higher-premium Homeowners, Pet, and Car coverage over time—with management reporting <strong>over $100 million in year-to-date cross-sales by Q3 2026</strong> (Q3 2026 earnings call, November 5, 2026). The financial test of this strategy, evaluated in Sections 3 and 4, is whether rising lifetime value (LTV) outpaces digital customer acquisition and operating expenses.</p>
+
+    <div class="exhibit">
+      <div class="exhibit-hdr"><span>Exhibit 1:</span> Traditional Personal Lines P&amp;C Model vs. Lemonade’s Digital D2C Model</div>
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th style="width:19%;">Workflow Dimension</th>
+            <th style="width:40%;">Conventional Agency-Led P&amp;C Insurer</th>
+            <th style="width:41%;">Lemonade Digital D2C Model (2022–2026)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="dim">Target Entry Segment</td>
+            <td>Established homeowners &amp; multi-car households with higher annual premiums ($1,500–$3,000+); low priority on entry-level renters.</td>
+            <td>Digital-native young renters ($150–$200 entry ticket; $440 portfolio average PPC in Q3 2026) targeted for multi-product graduation.</td>
+          </tr>
+          <tr>
+            <td class="dim">Distribution &amp; Acquisition</td>
+            <td>Independent/captive human agents earning perpetual ~10%–15% recurring commissions plus physical branch overhead.</td>
+            <td>App/web direct acquisition backed by digital advertising ($224.4M FY2025 S&amp;M) and contractual Synthetic Agents growth finance.</td>
+          </tr>
+          <tr>
+            <td class="dim">Onboarding &amp; Underwriting</td>
+            <td>Phone/in-person intake, multi-day manual underwriting, siloed legacy policy-administration systems.</td>
+            <td>AI Maya conversational intake (minutes to bind) integrated directly into Blender unified ML underwriting &amp; pricing database.</td>
+          </tr>
+          <tr>
+            <td class="dim">Claims Settlement</td>
+            <td>Call-center FNOL intake, manual adjuster review, multi-day to multi-week payout cycles even for simple losses.</td>
+            <td>AI Jim automated triage and rapid payout for straightforward low-severity claims; complex/high-severity claims routed to human adjusters.</td>
+          </tr>
+          <tr>
+            <td class="dim">Alignment Framing</td>
+            <td>Underwriting surplus flows directly to shareholders (or mutual policyholders via dividends); perceived adversarial claims process.</td>
+            <td>Markets annual Giveback of residual funds to customer-chosen charities ($2.10M in FY2025 = 0.20% of GEP) to deter soft fraud.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="exhibit-src"><strong>Date &amp; Units:</strong> Qualitative comparison reflecting industry structures and Lemonade disclosures as of FY2025–Q3 2026 (USD; %). <strong>Sources:</strong> Lemonade FY2022 &amp; FY2025 Form 10-K filings, Q3 2026 Form 10-Q / Earnings Call (Nov 5, 2026), Giveback Announcements (Jul 2024 &amp; Jul 2025), and team synthesis.</div>
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 FinTech Company Case — Lemonade, Inc. (NYSE: LMND)</span>
+    <span>Page 2 of 10</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3: SECTION 2 ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — Business Model &amp; FinTech Assessment</span>
+    <span>Section 2: Service, Technology, and Key Partners</span>
+  </div>
+  <div class="page-content">
+    <h1 class="sec-title"><span class="sec-num">2.</span>Service, Technology, and Key Partners</h1>
+
+    <h2 class="sub-title">2.1 How the Service Works: Business Uses of AI Rather Than Technical Design</h2>
+    <p>Lemonade operates as a <strong>full-stack licensed insurance carrier</strong> (underwriting risk on its own balance sheet rather than acting purely as a referral lead-generator). Its technology stack consists of three commercially integrated layers designed to compress marginal servicing cost and accelerate underwriting feedback loops:</p>
+    <ul>
+      <li><strong>AI Maya (Digital Quoting &amp; Onboarding):</strong> Replaces front-end human brokers by guiding applicants through a conversational mobile interface, capturing property, pet, or vehicle attributes, quoting dynamic prices, and issuing policies within minutes. Commercially, Maya removes perpetual broker commissions and lowers friction for price-sensitive young customers.</li>
+      <li><strong>AI Jim (Automated Claims Triage &amp; Settlement):</strong> Processes first notice of loss (FNOL) inside the app, cross-checks policy terms, runs automated anti-fraud heuristics, and approves routine, low-severity claims (such as simple property theft or standard veterinary receipts) within seconds—without human touch. Critically, <strong>humans are not eliminated</strong>: complex, ambiguous, or high-severity claims (such as major house fires or contested liability) are escalated to human claims specialists.</li>
+      <li><strong>Blender (Unified Data &amp; ML Pricing Engine):</strong> Serves as Lemonade’s centralized operating backbone, unifying customer interaction logs, claims outcomes, property risk data, and telematics (acquired via Metromile in 2022) in one data model. Unlike legacy carriers stitching together disparate vendor databases, Lemonade uses Blender to predict lifetime value, refine granular underwriting segmentation, and guide marketing spend allocation.</li>
+    </ul>
+
+    <div class="callout">
+      <div class="callout-title">Counterfactual Test: What Does Technology Actually Change—and What Does It Not?</div>
+      Without Maya, Jim, and Blender, manually onboarding and servicing millions of ~$440/year personal policies would be commercially unviable under standard agency commission structures. Technology genuinely transforms <strong>front-end speed, marginal claims handling cost, and granular data capture</strong>. However, AI <strong>does not</strong> prevent extreme weather catastrophes, eliminate veterinary or auto-repair inflation, or bypass state insurance rate-approval timelines—realities that directly constrain profitability.
+    </div>
+
+    <h2 class="sub-title">2.2 Key Ecosystem Partners: Risk Transfer and Capital-Efficient Growth</h2>
+    <p>Because licensed insurance is strictly regulated for solvency, Lemonade cannot scale on software alone. Two financial partner groups form the structural backbone of its operating model (illustrated in <strong>Exhibit 2</strong>):</p>
+    <ul>
+      <li><strong>Whole-Account &amp; Catastrophe Reinsurers (e.g., Hannover R&uuml;ck SE, MAPFRE Re):</strong> Under proportional <em>Whole-Account Quota Share</em> treaties, Lemonade cedes a fixed percentage of premiums and losses to global reinsurers in exchange for ceding commissions and statutory capital relief, supplemented by Excess-of-Loss (XOL) catastrophe layers and sub-limits. As loss ratios matured, management reduced contractual quota-share cessions at annual July 1 renewals—from <strong>~55% (FY2023–H1 2025)</strong> to <strong>20% (July 1, 2025)</strong> and <strong>~18% (July 1, 2026)</strong>—lifting nominal quota-share retention to ~82% while actual net catastrophe exposure remains subject to separate XOL protections and limits.</li>
+      <li><strong>Synthetic Agents (General Catalyst &amp; Hannover Re Growth Financing):</strong> To resolve D2C insurance’s cash-flow gap—where marketing spend (CAC) is expensed upfront while premiums earn over time—Lemonade signed its original Synthetic Agents agreement with <strong>General Catalyst</strong> on June 28, 2023 (announced June 29; effective July 1, 2023). Per the Q3 2026 Form 10-Q, General Catalyst funds <strong>50%–80% of qualifying growth spend</strong> at a <strong>16% contractual rate of return</strong> repaid from funded cohort premiums. On June 22, 2026 (Form 8-K, June 24, 2026), Lemonade signed a successor New Business Financing Agreement with <strong>Hannover Re (Ireland) DAC</strong> effective <strong>January 1, 2027–December 31, 2028</strong>, providing up to <strong>$250 million</strong> in capital ($150M cap in 2027; up to 80% of cohort spend, $20M/cohort cap) at a return capped at <strong>max(0%, 3-year U.S. Treasury rate) + 5.8%</strong>. Once contractual repayments are satisfied, 100% of ongoing cohort LTV reverts permanently to Lemonade.</li>
+    </ul>
+
+    <div class="exhibit">
+      <div class="exhibit-hdr"><span>Exhibit 2:</span> Lemonade Value, Risk, and Money-Flow Architecture</div>
+      <img src="figures/exhibit2_money_flow.png" style="max-height: 59mm;" alt="Lemonade Money Flow Diagram">
+      <div class="exhibit-src"><strong>Date &amp; Units:</strong> Ecosystem structure as of Q3 2026 (USD Millions/Billions; %). *YTD cross-sales (&gt;$100M) per Q3 2026 earnings call (Nov 5, 2026). <strong>Sources:</strong> Lemonade FY2025 Form 10-K (Feb 25, 2026), Form 8-K Hannover Re Agreement (Jun 24, 2026), Q3 2026 Form 10-Q (Nov 5, 2026), General Catalyst Press Release (Jun 29, 2023), and NAIC AI Model Bulletin (2023–2026).</div>
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 FinTech Company Case — Lemonade, Inc. (NYSE: LMND)</span>
+    <span>Page 3 of 10</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 4: SECTION 3A ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — Business Model &amp; FinTech Assessment</span>
+    <span>Section 3: Business Model — Money Flow &amp; Profitability</span>
+  </div>
+  <div class="page-content">
+    <h1 class="sec-title"><span class="sec-num">3.</span>Business Model and Competitive Comparison</h1>
+
+    <h2 class="sub-title">3.1 Following the Money: FY2025 Audited Revenue and Expense Bridge</h2>
+    <p>In personal P&amp;C insurance, <strong>users and paying customers are the same individuals (policyholders)</strong>, yet gross premiums collected do not belong wholly to the insurer. Tracing Lemonade’s audited <strong>FY2025 Form 10-K (filed February 25, 2026)</strong> exposes the exact financial bridge from policyholder cash inflows to GAAP net losses:</p>
+    <ul>
+      <li><strong>Gross to Net Revenue ($1,050.8M GEP &rarr; $737.9M GAAP Total Revenue):</strong> Policyholders generated <strong>$1,050.8M</strong> in Gross Earned Premium (GEP). Deducting <strong>$514.5M</strong> in directly disclosed ceded earned premium (~49.0% of GEP across H1 2025’s ~55% treaty, H2 2025’s 20% treaty, and XOL) left <strong>$536.3M</strong> in Net Earned Premium. Adding <strong>$122.7M</strong> in ceding commission income (reinsurers reimbursing acquisition/servicing costs), <strong>$37.8M</strong> in net investment income on float, and <strong>$41.1M</strong> in commission/other income yielded <strong>$737.9M</strong> in GAAP Total Revenue (+40.2% YoY vs. $526.5M in FY2024).</li>
+      <li><strong>Expense Structure ($898.8M Total Expense &rarr; <span class="nw">-$165.5M</span> GAAP Net Loss):</strong> Net loss and loss adjustment expense (Loss &amp; LAE, net) totaled <strong>$347.0M</strong> (reconciling precisely to 64.7% of $536.3M Net Earned Premium; reported as 65% rounded in the 10-K KPI table). Crucially, <strong>non-loss operating expenses totaled $551.8M</strong>—comprising <strong>Sales &amp; Marketing ($224.4M, 30.4% of revenue)</strong>, <strong>General &amp; Administrative ($139.8M, 18.9%</strong>, including stock-based compensation and growth-financing interest), <strong>Technology Development ($93.9M, 12.7%)</strong>, and <strong>Other Insurance Expense ($93.7M, 12.7%)</strong>. Subtracting <strong>$898.8M</strong> in <em>Total expense</em> from $737.9M revenue produced a <strong><span class="nw">-$160.9M</span> loss before income taxes</strong>; adding <strong>$4.6M</strong> in income tax expense yielded the <strong><span class="nw">-$165.5M</span> GAAP net loss</strong> (and <strong><span class="nw">-$118.1M</span> Adjusted EBITDA</strong>, vs. <span class="nw">-$149.7M</span> in FY2024).</li>
+    </ul>
+
+    <h2 class="sub-title">3.2 Separating Volume, Revenue, and Profit: The Reinsurance Accounting Effect</h2>
+    <p>A core analytical trap in InsurTech is conflating premium volume or headline revenue growth with sustainable profit. As <strong>Exhibit 3</strong> demonstrates, Lemonade’s volume, revenue, and profit diverged sharply across FY2022–Q3 2026:</p>
+    <ul>
+      <li><strong>Volume vs. Profit (FY2022–FY2025):</strong> IFP (period-end annualized policy volume) <strong>nearly doubled (+97.8%)</strong> from <strong>$625.1M to $1,236.5M</strong>, GEP grew from $490.5M to $1,050.8M, and GAAP Total Revenue nearly tripled from <strong>$256.7M to $737.9M (+187.5%)</strong>. Yet Lemonade posted GAAP net losses every year (<span class="nw">-$297.8M</span> in FY2022 to <span class="nw">-$165.5M</span> in FY2025).</li>
+      <li><strong>The Q3 2026 Divergence (+73% Revenue vs. +34% Volume):</strong> In Q3 2026, IFP grew <strong>+34% YoY</strong> ($1,550.8M) and GEP grew <strong>+33% YoY</strong> ($364.1M), whereas GAAP Total Revenue jumped <strong>+73% YoY</strong> ($336.1M). Per the Q3 2026 Form 10-Q, this revenue surge was driven jointly by <strong>+$89.4M higher GEP</strong> and <strong><span class="nw">-$65.4M</span> lower ceded earned premium</strong> (partially offset by <span class="nw">-$14.8M</span> lower ceding commission income), as the disclosed actual ceded earned premium ratio fell from <strong>49% to 19%</strong> (including a $3.5M prior-treaty settlement adjustment) following the 2025–2026 quota-share cuts. Despite +73% headline revenue growth, <strong>Q3 2026 GAAP Net Loss widened YoY to <span class="nw">-$43.7M</span></strong> (vs. <span class="nw">-$37.5M</span> in Q3 2025), attributed by management primarily to higher stock-based compensation and interest expense.</li>
+    </ul>
+
+    <div class="exhibit">
+      <div class="exhibit-hdr"><span>Exhibit 3:</span> Separating Volume (IFP &amp; GEP), GAAP Revenue, and Profitability (FY2022–Q3 2026)</div>
+      <img src="figures/exhibit3_volume_rev_profit.png" class="compact-fig" alt="Volume vs Revenue vs Profit Chart">
+      <div class="exhibit-src"><strong>Date &amp; Units:</strong> Annual FY2022–FY2025 (Panel A, USD Millions; FY2025 IFP $1,236.5M rounded to $1,237 on bar) and Q3 2026 ended Sept 30, 2026 (Panel B, % YoY &amp; USD Millions). <strong>Sources:</strong> Lemonade FY2022, FY2024 &amp; FY2025 Form 10-K filings; Q3 2026 Form 10-Q / Shareholder Letter (Nov 5, 2026).</div>
+    </div>
+
+    <h2 class="sub-title">3.3 Three Structural Drivers of Profitability</h2>
+    <p>Lemonade’s path to GAAP break-even hinges on three measurable drivers: <strong>(1) Underwriting discipline</strong>—holding Gross Loss Ratios near 60%–65% under ~82% nominal quota-share retention (subject to XOL protections); <strong>(2) Acquisition payback efficiency</strong>—ensuring cohort LTV clears digital ad CAC plus contractual growth-financing terms (16% General Catalyst; max(0%, 3Y UST) + 5.8% Hannover Re); and <strong>(3) Fixed-cost operating leverage</strong>—lifting multi-policy PPC well above $440 so fixed technology ($93.9M) and G&amp;A ($139.8M) amortize over a much larger premium base.</p>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 FinTech Company Case — Lemonade, Inc. (NYSE: LMND)</span>
+    <span>Page 4 of 10</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 5: SECTION 3B ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — Business Model &amp; FinTech Assessment</span>
+    <span>Section 3: Competitive Benchmark vs. Progressive</span>
+  </div>
+  <div class="page-content">
+    <h2 class="sub-title" style="margin-top:0;">3.4 Competitive Benchmark: Lemonade vs. The Progressive Corporation (FY2025)</h2>
+    <p>To test whether Lemonade’s AI architecture creates a structural edge over scaled incumbents, we benchmark it against <strong>The Progressive Corporation (NYSE: PGR)</strong>—a premier U.S. personal lines leader in direct distribution, telematics pricing, and underwriting discipline. Per Progressive’s FY2025 Form 10-K (Exhibit 13, filed March 2, 2026), Progressive wrote <strong>$83,174M (~$83.2B) in companywide Net Premiums Written (NPW)</strong>, including <strong>$72,558M (~$72.6B) in Personal Lines NPW</strong> across <strong>37.428 million</strong> policies in force ($70,778M Personal Lines NPE; $81,661M companywide NPE). Its Personal Property sub-line (~95% homeowners and renters NPW) achieved a <strong>24.9% underwriting margin</strong>, contributing to <strong>$11,308M in companywide GAAP Net Income</strong>.</p>
+
+    <div class="exhibit">
+      <div class="exhibit-hdr"><span>Exhibit 4:</span> Financial &amp; Scale Benchmark — Lemonade vs. Progressive (FY2025 Audited Filings)</div>
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th style="width:28%;">Metric (FY2025 Audited)</th>
+            <th style="width:24%;" class="num">Lemonade (LMND)</th>
+            <th style="width:25%;" class="num">Progressive (PGR)</th>
+            <th style="width:23%;">Analytical Takeaway</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="dim">Net Premiums Written (Same-Basis Scale)<sup>1</sup></td>
+            <td class="num">$763.5M NPW<br>($1,236.5M IFP; $1,050.8M GEP)</td>
+            <td class="num">$83,174M Companywide<br>($72,558M Personal Lines)</td>
+            <td>Same-basis NPW is <strong>~108.9&times;</strong> (Group) and <strong>~95.0&times;</strong> (Personal Lines).</td>
+          </tr>
+          <tr>
+            <td class="dim">Net Premiums Earned</td>
+            <td class="num">$536.3M NEP<br>($737.9M Total Rev.)</td>
+            <td class="num">$81,661M Companywide<br>($70,778M Personal Lines)</td>
+            <td>Lemonade’s earned base remains sub-scale vs. fixed tech &amp; G&amp;A.</td>
+          </tr>
+          <tr class="highlight-row">
+            <td class="dim">Loss &amp; LAE Ratio<sup>2</sup></td>
+            <td class="num">64% Gross / 65% Net<br>(64.7% unrounded, team calc.)</td>
+            <td class="num">65.9%<br>(Companywide &amp; Personal Lines)</td>
+            <td>Similar mid-60% range, though business mixes differ materially.</td>
+          </tr>
+          <tr class="warn-row">
+            <td class="dim">Expense Burden (Non-Identical Bases)<sup>3</sup></td>
+            <td class="num"><strong>74.8% of Total Rev.</strong><br>(52.5% of GEP; $551.8M)</td>
+            <td class="num"><strong>21.6% Personal Lines</strong><br>(21.5% Companywide / NPE)</td>
+            <td>Accounting bases differ, yet Lemonade’s overhead burden is far heavier.</td>
+          </tr>
+          <tr>
+            <td class="dim">&nbsp;&nbsp;&bull; Expense Components</td>
+            <td class="num">S&amp;M 30.4% | Tech 12.7%<br>G&amp;A 18.9% | Other 12.7%</td>
+            <td class="num">Amortized over $70.8B–$81.7B<br>(incl. 1.7 pts FL credits)</td>
+            <td>AI cuts marginal claim touch, not paid-ad CAC or fixed R&amp;D payroll.</td>
+          </tr>
+          <tr class="highlight-row">
+            <td class="dim">Profitability (FY2025)</td>
+            <td class="num"><strong><span class="nw">-$165.5M</span> GAAP Net Loss</strong><br>(<span class="nw">-22.4%</span> Margin; <span class="nw">-$118.1M</span> EBITDA)</td>
+            <td class="num"><strong>+$11,308M Companywide Net Inc.</strong><br>(87.4% Group / 87.5% PL CR)</td>
+            <td>Incumbent pairs disciplined loss ratios with huge scale efficiency.</td>
+          </tr>
+          <tr>
+            <td class="dim">Distribution &amp; Capital Model</td>
+            <td>100% digital D2C; ~18%–20% QS + XOL; GC &amp; Hannover Re finance</td>
+            <td>Omnichannel Direct + Agency; self-funded balance sheet &amp; float</td>
+            <td>Progressive self-funds growth without external CAC financing cost.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="exhibit-src">
+        <strong>Date &amp; Units:</strong> Full Year ended Dec 31, 2025 (USD Millions/Billions; %). <strong>Sources:</strong> Lemonade FY2025 Form 10-K (Feb 25, 2026); Progressive FY2025 Form 10-K, Exhibit 13 (Mar 2, 2026).<br>
+        <strong>Cross-Company Comparability Footnotes:</strong> <sup>1</sup>Scale multiples compare FY2025 NPW apples-to-apples (avoiding mixing period-end IFP with full-year NPW). <sup>2</sup>Per Lemonade’s 10-K, both Gross (64%) and Net (65% official rounded; 64.7% unrounded = $347.0M &divide; $536.3M, team calc.) Loss Ratios include LAE, aligning in claims-handling scope with Progressive’s Net Loss &amp; LAE Ratio (65.9%), though underwriting mixes differ sharply (Progressive is auto-dominated; Lemonade skews toward renters, homeowners, and pet). <sup>3</sup>Expense ratios are <em>not</em> strictly identical: Progressive’s 21.6% Personal Lines Underwriting Expense Ratio uses Net Earned Premium as denominator, nets certain fee/service revenue in the numerator, and reflects a 1.7-point impact from Florida policyholder credits; Lemonade’s 52.5% (of GEP) and 74.8% (of Total Revenue) measure corporate-wide GAAP non-loss expenses ($551.8M, including G&amp;A, SBC, and financing interest).
+      </div>
+    </div>
+
+    <h2 class="sub-title">3.5 Core Diagnostic Finding: Operating Scale and Expense Burden Drive the Profitability Gap</h2>
+    <p>Exhibit 4 sharpens our diagnosis. Early skepticism toward Lemonade’s AI underwriting was warranted when its annual Gross Loss Ratio stood at <strong>90% in FY2022</strong>. By FY2025, Lemonade’s <strong>64% Gross / 65% Net Loss Ratio (64.7% unrounded)</strong> had narrowed into a broadly similar mid-60% range alongside Progressive’s <strong>65.9% Personal Lines Net Loss &amp; LAE Ratio</strong>—a meaningful turnaround, even while acknowledging that Progressive’s auto-heavy mix and Lemonade’s renters/home/pet mix prevent declaring identical underwriting accuracy. The primary driver of Lemonade’s continuing <span class="nw">-$165.5M</span> GAAP net loss is its <strong>heavier operating-expense and acquisition burden at sub-scale volume</strong>: Lemonade spent $224.4M on Sales &amp; Marketing (30.4% of revenue) plus $233.7M combined on Technology Development and G&amp;A (<strong>31.7%</strong> of revenue). Even accounting for definitional differences against Progressive’s 21.6% underwriting expense ratio, bots alone do not erase paid digital CAC or multi-state fixed engineering overhead.</p>
+
+    <div class="callout navy">
+      <div class="callout-title">Distinguishing Company Claims from Independent Evidence: The “Giveback” Reality Check</div>
+      Lemonade’s brand narrative claims its annual <strong>Giveback</strong>—donating residual underwriting funds to customer-chosen charities—eliminates the classic insurer–customer conflict of interest and deters fraudulent claims. Dated announcements (July 18, 2024 and July 14, 2025) require tempering that claim: Lemonade donated <strong>$2,112,608 in 2024</strong> (43 nonprofits) and <strong>$2,104,557 in 2025</strong> (45 nonprofits; &gt;$12M cumulative)—just <strong>0.20% of FY2025 GEP ($1,050.8M)</strong>—and in mid-2026 shifted portions of its impact model toward targeted quarterly grants. While Giveback serves as low-cost behavioral branding, it is financially immaterial beside <span class="nw">-$165.5M</span> in GAAP net losses and $224.4M in marketing spend.
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 FinTech Company Case — Lemonade, Inc. (NYSE: LMND)</span>
+    <span>Page 5 of 10</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 6: SECTION 4A ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — Business Model &amp; FinTech Assessment</span>
+    <span>Section 4: Dated Performance Evidence (2024–Q3 2026)</span>
+  </div>
+  <div class="page-content">
+    <h1 class="sec-title"><span class="sec-num">4.</span>Evidence, Risks, Regulation, and Assessment</h1>
+
+    <h2 class="sub-title">4.1 Positive Performance Evidence Through Q3 2026</h2>
+    <p>Dated filings through <strong>Q3 2026 (Form 10-Q &amp; Shareholder Letter released November 5, 2026)</strong> confirm substantial operational maturation compared with Lemonade’s loss-heavy post-IPO years:</p>
+    <ul>
+      <li><strong>Sustained Accelerating Growth:</strong> Q3 2026 marked Lemonade’s <strong>12th consecutive quarter of accelerating IFP growth</strong>, reaching <strong>$1,550.8M ($1.55B, +34% YoY)</strong>, supported by ~23% customer growth (to 3,520,555) and a 9% rise in PPC (to $440). Management stated on the November 5, 2026 Q3 earnings call that year-to-date cross-sales surpassed <strong>$100 million</strong>, alongside personal auto growth exceeding 60% YoY in mid-2026.</li>
+      <li><strong>Multi-Year Loss Ratio Compression:</strong> Tighter underwriting filters, state rate approvals, and Blender’s pricing refinements lowered the annual Gross Loss Ratio by <strong>26 percentage points</strong>—from <strong>90% (FY2022)</strong> to <strong>85% (FY2023)</strong>, <strong>73% (FY2024)</strong>, and <strong>64% (FY2025)</strong>—reaching quarterly troughs of <strong>52% in Q4 2025</strong> and <strong>60% in Q2 2026</strong>.</li>
+      <li><strong>Approaching Non-GAAP Operating Inflection:</strong> Annual Adjusted EBITDA loss narrowed steadily from <span class="nw">-$225.1M</span> (FY2022) to <span class="nw">-$172.6M</span> (FY2023), <span class="nw">-$149.7M</span> (FY2024), and <span class="nw">-$118.1M</span> (FY2025). In Q3 2026 disclosures, management guided to Lemonade’s <strong>first-ever positive Adjusted EBITDA quarter in Q4 2026 (+$5M to +$9M, management estimate)</strong>, and on the November 5, 2026 earnings call reiterated its target of full-year positive Adjusted EBITDA in 2027.</li>
+    </ul>
+
+    <h2 class="sub-title">4.2 Counter-Evidence: Underwriting Volatility and the Non-GAAP vs. GAAP Chasm</h2>
+    <p>Independent inspection of the same Q3 2026 filings and appendix exposes two material caveats:</p>
+    <ul>
+      <li><strong>Resurgent Claims Inflation &amp; Weather Sensitivity:</strong> After reaching 60% in Q2 2026, Lemonade’s total Gross Loss Ratio <strong>rebounded to 65% in Q3 2026</strong> (up from 62% in Q3 2025). Per the Q3 2026 Shareholder Letter Appendix, <strong>excluding all catastrophes (ex-CAT)</strong>, Gross Loss Ratio rose from <strong>56% to 63% YoY</strong>, while the narrower <strong>Attritional Gross Loss Ratio</strong> (additionally excluding LAE and prior-period reserve development) rose from <strong>56% to 60%</strong>. At the product level, <strong>Pet Gross Loss Ratio jumped from 69% to 75%</strong>—which management attributed on the November 5, 2026 earnings call to rising veterinary costs alongside European catastrophe weather losses. Prior spikes of <strong>79% (Q1–Q2 2024)</strong> and <strong>78% (Q1 2025)</strong> underscore that AI pricing cannot eliminate weather shocks or sector-wide medical inflation.</li>
+      <li><strong>Adjusted EBITDA Masks Widening GAAP Losses:</strong> While management highlights Q4 2026E Adjusted EBITDA break-even, <strong>Adjusted EBITDA excludes real, recurring economic costs</strong>—chiefly stock-based compensation (SBC) and growth-financing interest expense. Consequently, even as Q3 2026 Adjusted EBITDA improved to <span class="nw">-$20.4M</span> (vs. <span class="nw">-$25.6M</span> in Q3 2025), <strong>Q3 2026 GAAP Net Loss widened YoY from <span class="nw">-$37.5M</span> to <span class="nw">-$43.7M</span></strong>. Treating non-GAAP EBITDA as durable shareholder profitability remains premature.</li>
+    </ul>
+
+    <div class="exhibit">
+      <div class="exhibit-hdr"><span>Exhibit 5:</span> Quarterly Gross Loss Ratio (%) and Adjusted EBITDA ($M) Trajectory (Q1 2024–Q4 2026E)</div>
+      <img src="figures/exhibit5_quarterly_trajectory.png" class="tall-fig" alt="Quarterly Loss Ratio and Adjusted EBITDA Chart">
+      <div class="exhibit-src"><strong>Date &amp; Units:</strong> Quarterly actuals Q1 2024–Q3 2026 and Q4 2026E management guidance (%; USD Millions). *Q4 2026E Adjusted EBITDA (+$5M–$9M; midpoint $7.0M with range bar) is explicitly labeled as a <strong>forward-looking management estimate</strong>. Progressive’s 65.9% dashed line is an <strong>FY2025 Personal Lines Net Loss &amp; LAE reference</strong> (different product mix &amp; net basis). <strong>Sources:</strong> Lemonade Q1–Q3 2026 Form 10-Q &amp; Shareholder Letters (through Nov 5, 2026); Progressive FY2025 Form 10-K (Mar 2, 2026).</div>
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 FinTech Company Case — Lemonade, Inc. (NYSE: LMND)</span>
+    <span>Page 6 of 10</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 7: SECTION 4B ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — Business Model &amp; FinTech Assessment</span>
+    <span>Section 4: Core Business Risks &amp; AI Regulatory Landscape</span>
+  </div>
+  <div class="page-content">
+    <h2 class="sub-title" style="margin-top:0;">4.3 Principal Operational and Financial Risks</h2>
+    <p>Evaluating Lemonade’s transition from high-growth challenger to self-sustaining carrier reveals four interconnected risks that directly threaten margins and capital adequacy:</p>
+
+    <div class="two-col">
+      <div>
+        <p><strong>1. Higher Nominal Retention Under Lower Quota Share:</strong> Slashing contractual whole-account quota-share cessions from ~55% to 20% (July 2025) and <strong>~18% (July 2026)</strong> boosts retained revenue in mild weather quarters. Although actual net catastrophe exposure remains bounded by separate excess-of-loss (XOL) layers and sub-limits, retaining <strong>~82% nominally under the quota-share treaty</strong> magnifies earnings and statutory surplus volatility during severe wildfire, storm, or European flood events.</p>
+        <p><strong>2. Claims Inflation Outpacing Regulatory Repricing:</strong> Unlike unregulated software platforms that reprice overnight, licensed insurers must secure state-by-state rate approvals. As Q3 2026’s jump in ex-CAT Gross Loss Ratio (56% &rarr; 63%; Attritional 56% &rarr; 60%; Pet 69% &rarr; 75%) illustrates, veterinary and repair inflation compresses margins during multi-month filing lags even when Blender detects adverse trends early.</p>
+      </div>
+      <div>
+        <p><strong>3. Paid-Acquisition Sensitivity &amp; Contractual Financing Cost:</strong> Sustaining 30%+ IFP growth required <strong>$224.4M in Sales &amp; Marketing in FY2025</strong> (30.4% of revenue). Well-capitalized incumbents bid aggressively for digital auto and home keywords. While General Catalyst (50%–80% funding at a 16% contractual return) and Hannover Re’s 2027–2028 facility (up to $250M at max(0%, 3Y U.S. Treasury) + 5.8%) limit equity dilution, financing interest directly widens GAAP net losses and exposes future growth to Treasury-rate shifts.</p>
+        <p><strong>4. Incumbent Digital Parity:</strong> Lemonade’s early UX edge has narrowed. Progressive, GEICO, and State Farm offer rapid mobile quoting, telematics apps, and AI photo claims estimation while leveraging ~21%–25% underwriting expense ratios and vast investment float ($11.31B FY2025 net income at Progressive).</p>
+      </div>
+    </div>
+
+    <h2 class="sub-title">4.4 Regulatory Environment: State Insurance Gatekeeping Meets Algorithmic Governance</h2>
+    <p>Because Lemonade combines a heavily regulated financial product (personal P&amp;C insurance) with automated AI decisioning, it faces a dual regulatory burden affecting both cost structure and speed of innovation:</p>
+    <ul>
+      <li><strong>Fragmented State-Based Rate &amp; Solvency Regulation (State DOIs):</strong> U.S. insurance is regulated across 50 separate Departments of Insurance. Expanding into higher-premium auto and homeowners lines requires maintaining state statutory risk-based capital (RBC) ratios—capital pressure that grows as quota-share cessions drop to ~18%—and clearing separate prior-approval rate filings in heavily regulated states such as California and New York.</li>
+      <li><strong>NAIC Model Bulletin on the Use of Artificial Intelligence Systems by Insurers (2023–2026):</strong> Adopted by the National Association of Insurance Commissioners (NAIC) in December 2023 and implemented across <strong>nearly 30 U.S. jurisdictions by 2025–2026</strong>, this bulletin affirms that existing prohibitions against <em>unfair trade practices</em> and <em>unfair discrimination</em> apply fully to both automated systems (<strong>AI Maya</strong> quoting and <strong>AI Jim</strong> payouts) and AI-supported underwriting models (<strong>Blender</strong>). Insurers must maintain a formal <strong>Artificial Intelligence Systems (AIS) Governance Program</strong> spanning legal, actuarial, and data-science teams, conduct ongoing bias validation, audit third-party data vendors, and preserve decision audit trails.</li>
+      <li><strong>Heightened State-Specific Algorithmic Rules (Colorado &amp; New York):</strong> Key markets impose stricter overlays. Under Colorado’s <strong>SB21-169</strong> governance and testing framework and New York’s <strong>NYDFS Circular Letter No. 7</strong> (governing External Consumer Data and Information Sources and AI), carriers using non-traditional behavioral signals in pricing must affirmatively prove that algorithmic variables do not act as unlawful proxies for protected classes.</li>
+    </ul>
+
+    <div class="callout crimson">
+      <div class="callout-title">Strategic Regulatory Implication: Explainability vs. Black-Box Velocity</div>
+      Machine-learning models like Blender derive pricing power from ingesting subtle, non-traditional behavioral features. Under the NAIC AI Model Bulletin and Colorado/New York proxy-discrimination rules, opaque “black-box” features face heightened rate-filing rejection risk and compliance audit expense. Consequently, regulatory scrutiny blunts Lemonade’s speed-to-market advantage in complex lines (Homeowners and Car) while adding fixed legal, actuarial, and model-governance overhead—reinforcing the expense pressure identified in Section 3.
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 FinTech Company Case — Lemonade, Inc. (NYSE: LMND)</span>
+    <span>Page 7 of 10</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 8: SECTION 4C ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — Business Model &amp; FinTech Assessment</span>
+    <span>Section 4: Risk Matrix &amp; Sustainability Conclusion</span>
+  </div>
+  <div class="page-content">
+    <h2 class="sub-title" style="margin-top:0;">4.5 Integrated Risk and Sustainability Matrix</h2>
+    <p><strong>Exhibit 6</strong> synthesizes the financial transmission, severity, and observable 2027–2028 proof points across Lemonade’s five core structural challenges:</p>
+
+    <div class="exhibit">
+      <div class="exhibit-hdr"><span>Exhibit 6:</span> Risk, Regulation, and Business-Model Sustainability Matrix (As of November 2026)</div>
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th style="width:19%;">Risk / Constraint</th>
+            <th style="width:32%;">Financial Transmission Mechanism</th>
+            <th style="width:10%;">Severity</th>
+            <th style="width:39%;">Required Proof Point for Sustainability (2027–2028)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="dim">Higher Nominal Retention (~18% QS)</td>
+            <td>~82% nominal quota-share retention (subject to separate XOL layers/limits) amplifies weather earnings &amp; RBC volatility.</td>
+            <td><span class="badge badge-high">High</span></td>
+            <td>Hold full-year Gross Loss Ratio &le; 65% and protect statutory RBC surplus across a severe catastrophe year without emergency equity raises.</td>
+          </tr>
+          <tr>
+            <td class="dim">Non-Loss Expense &amp; CAC Financing Burden</td>
+            <td>$551.8M FY25 non-loss OpEx (74.8% of rev.), SBC, and contractual financing (16% GC / 3Y UST+5.8% Hannover Re) keep GAAP net loss wide (<span class="nw">-$43.7M</span> Q3'26).</td>
+            <td><span class="badge badge-high">High</span></td>
+            <td>Compress non-loss OpEx substantially as a share of GEP by lifting PPC (&gt;$550+) via lower-CAC cross-sell while moderating SBC dilution.</td>
+          </tr>
+          <tr>
+            <td class="dim">Claims Inflation &amp; State Rate-Filing Lag</td>
+            <td>Vet/pet and repair inflation (Q3'26 ex-CAT GLR 56% &rarr; 63%; Attritional 56% &rarr; 60%; Pet 69% &rarr; 75%) outpaces DOI approvals.</td>
+            <td><span class="badge badge-medhigh">Med-High</span></td>
+            <td>Execute timely multi-state rate filings in Pet, Home, and Auto that keep attritional loss ratios stabilized near or below ~60%.</td>
+          </tr>
+          <tr>
+            <td class="dim">NAIC &amp; State AI Fairness Compliance</td>
+            <td>~30-state NAIC AI Bulletin plus CO/NY rules mandate AIS governance, bias audits, and explainable rating variables.</td>
+            <td><span class="badge badge-med">Medium</span></td>
+            <td>Pass state market-conduct &amp; algorithmic bias exams without losing Blender’s pricing efficacy or stalling auto/home expansion.</td>
+          </tr>
+          <tr>
+            <td class="dim">Incumbent Digital Convergence</td>
+            <td>Progressive (87.4% Group / 87.5% PL CR; 21.6% PL UW expense ratio) matches digital UX with ~95&times;–109&times; NPW scale.</td>
+            <td><span class="badge badge-medhigh">Med-High</span></td>
+            <td>Defend retention of graduating renters upgrading to Homeowners and Car policies without matching incumbent paid-ad spend.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="exhibit-src"><strong>Date &amp; Scope:</strong> Team risk evaluation as of November 2026 based on FY2022–Q3 2026 SEC filings, NAIC regulatory updates, and FY2025 Progressive Form 10-K benchmarks.</div>
+    </div>
+
+    <div class="verdict-box">
+      <h3>4.6 Final Assessment: Can Lemonade’s Business Model Succeed?</h3>
+      <p>Returning to our central research question—<em>how Lemonade uses financial technology to serve customers, earn revenue or reduce costs, and sustain its business model</em>—our evidence-based conclusion is clear: <strong>Lemonade’s business model is conditionally viable as a profitable digital mid-sized insurer, but it is not the high-margin, light-asset “AI monopoly” envisioned during its IPO era.</strong></p>
+      <p><strong>What Technology Has Proven:</strong> Lemonade successfully deployed AI Maya, AI Jim, and Blender to eliminate entry-level distribution friction, onboard 3.52 million mostly young customers without paying perpetual agent commissions, and compress its annual Gross Loss Ratio by <strong>26 points (from 90% in FY2022 to 64% in FY2025)</strong>—bringing disclosed loss ratios into a broadly comparable mid-60% range alongside scaled incumbent Progressive (65.9% Personal Lines Net Loss &amp; LAE Ratio), notwithstanding material product-mix differences.</p>
+      <p><strong>Why Profitability Remains Unproven on a GAAP Basis:</strong> Technology did <em>not</em> suspend the capital-intensive economics of insurance. Comparing FY2025 filings against Progressive shows that Lemonade’s binding constraint has shifted toward <strong>operating scale and acquisition economics</strong>. Corporate-wide non-loss operating expenses ($551.8M, or 52.5% of GEP and 74.8% of revenue) represent a substantially heavier overhead burden than Progressive’s 21.6% Personal Lines underwriting expense ratio, even after noting accounting-base differences. Meanwhile, Q3 2026’s +73% headline revenue jump reflected both GEP growth (+$89.4M) and a sharply lower ceded earned premium ratio (49% &rarr; 19%), yet Q3 2026 GAAP net loss widened YoY to <span class="nw">-$43.7M</span> even as management targeted its first positive Adjusted EBITDA quarter in Q4 2026E (+$5M–$9M).</p>
+      <p><strong>Conditions for Long-Term Sustainability (2027–2028):</strong> Lemonade can transition from non-GAAP inflection to durable GAAP profitability <strong>if and only if</strong> it satisfies three simultaneous tests: <strong>(1) Underwriting resilience</strong>—holding Gross Loss Ratios near 60%–65% through a major catastrophe cycle under ~82% nominal quota-share retention (alongside XOL protections); <strong>(2) Cross-sell operating leverage</strong>—converting its 3.52M customer base into higher-premium multi-policy households faster than digital CAC and contractual growth-financing costs (16% General Catalyst; max(0%, 3Y UST) + 5.8% Hannover Re) erode margins; and <strong>(3) GAAP discipline</strong>—controlling SBC and AI compliance overhead so GAAP net income converges with Adjusted EBITDA. If Lemonade executes all three, it can endure as a profitable mid-sized digital carrier; if catastrophe severity or acquisition inflation disrupts that trajectory, its sub-scale expense base leaves far less margin for error than scaled incumbents like Progressive.</p>
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 FinTech Company Case — Lemonade, Inc. (NYSE: LMND)</span>
+    <span>Page 8 of 10</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 9: REFERENCES ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — Business Model &amp; FinTech Assessment</span>
+    <span>References</span>
+  </div>
+  <div class="page-content">
+    <h1 class="sec-title">References</h1>
+    <p style="font-size:8.0pt; color:#4B5563; margin-bottom:4.5pt;">All factual claims, financial series, and regulatory frameworks rely on dated primary SEC filings, competitor disclosures, official regulatory publications, and independent industry coverage. Company statements are distinguished from team conclusions throughout.</p>
+
+    <div class="ref-cat">1. Company Disclosures — Lemonade, Inc. (SEC Filings, Releases &amp; Earnings Calls)</div>
+    <ul class="ref-list">
+      <li>Lemonade, Inc. (2026, February 25). <em>Annual Report on Form 10-K for the Fiscal Year Ended December 31, 2025</em> (Accession No. 0001691421-26-000016). U.S. SEC EDGAR. https://www.sec.gov/edgar/browse/?CIK=0001691421</li>
+      <li>Lemonade, Inc. (2025, February 26). <em>Annual Report on Form 10-K for the Fiscal Year Ended December 31, 2024</em> (Accession No. 0001691421-25-000031). U.S. SEC EDGAR.</li>
+      <li>Lemonade, Inc. (2023, March 3). <em>Annual Report on Form 10-K for the Fiscal Year Ended December 31, 2022</em>. U.S. SEC EDGAR.</li>
+      <li>Lemonade, Inc. (2026, November 5). <em>Form 10-Q for the Quarterly Period Ended September 30, 2026</em>, and <em>Q3 2026 Shareholder Letter (Form 8-K, Exhibit 99.1; incl. Appendix loss-ratio breakdowns)</em>. U.S. SEC EDGAR / Lemonade Investor Relations.</li>
+      <li>Lemonade, Inc. (2026, November 5). <em>Q3 2026 Earnings Conference Call Transcript</em> (management statements on &gt;$100M YTD cross-sales, 2027 full-year Adjusted EBITDA outlook, and veterinary cost inflation). Lemonade Investor Relations.</li>
+      <li>Lemonade, Inc. (2026, July 29; 2026, August 4). <em>Q2 2026 Shareholder Letter (released July 29, 2026)</em> and <em>Q2 2026 Form 10-Q (filed August 4, 2026)</em>. U.S. SEC EDGAR / Lemonade Investor Relations.</li>
+      <li>Lemonade, Inc. (2026, June 24). <em>Current Report on Form 8-K: New Business Financing Agreement with Hannover Re (Ireland) DAC (signed June 22, 2026; effective January 1, 2027–December 31, 2028)</em>. U.S. SEC EDGAR.</li>
+      <li>Lemonade, Inc. (2024, July 18; 2025, July 14). <em>Annual Giveback Announcements</em> ($2,112,608 to 43 nonprofits in 2024; $2,104,557 to 45 nonprofits in 2025). https://www.lemonade.com/giveback</li>
+      <li>Lemonade, Inc. &amp; General Catalyst. (2023, June 29). <em>Lemonade and General Catalyst Announce Synthetic Agents Program</em> [Press Release; agreement signed June 28, 2023; effective July 1, 2023]. Business Wire.</li>
+    </ul>
+
+    <div class="ref-cat">2. Competitor Disclosures — The Progressive Corporation</div>
+    <ul class="ref-list">
+      <li>The Progressive Corporation. (2026, March 2). <em>Annual Report on Form 10-K for the Fiscal Year Ended December 31, 2025 (including Exhibit 13 Annual Financial Report)</em> (Companywide NPW $83,174M, NPE $81,661M, Net Income $11,308M, CR 87.4%; Personal Lines NPW $72,558M, NPE $70,778M, PIF 37.428M, Loss &amp; LAE 65.9%, UW Expense 21.6% incl. 1.7 pts Florida credits, CR 87.5%; Personal Property UW margin 24.9%). U.S. SEC EDGAR / Progressive Investor Relations.</li>
+    </ul>
+
+    <div class="ref-cat">3. Regulatory Publications &amp; AI Governance Standards</div>
+    <ul class="ref-list">
+      <li>National Association of Insurance Commissioners (NAIC). (2023, December 4). <em>NAIC Model Bulletin: Use of Artificial Intelligence Systems by Insurers</em> (and 2025–2026 State Implementation Tracker covering ~30 U.S. jurisdictions). https://content.naic.org</li>
+      <li>Colorado Division of Insurance. (2023–2025). <em>Governance and Risk Management Framework Requirements for Insurers’ Use of External Consumer Data and Information Sources (ECDIS), Algorithms, and Predictive Models (SB21-169)</em>. DORA, State of Colorado.</li>
+      <li>New York State Department of Financial Services (NYDFS). (2024, July 11). <em>Insurance Circular Letter No. 7 (2024): Use of Artificial Intelligence Systems and External Consumer Data and Information Sources in Insurance Underwriting and Pricing</em>. State of New York.</li>
+    </ul>
+
+    <div class="ref-cat">4. Independent Financial Media &amp; Insurance Industry Research</div>
+    <ul class="ref-list">
+      <li>Insurance Journal. (2026, November). <em>Lemonade Posts 12th Straight Quarter of Accelerating IFP Growth in Q3 2026 as Net Loss Widens on SBC and Interest Costs</em>. Wells Media Group.</li>
+      <li>Reinsurance News. (2025, July; 2026, June, July &amp; November). <em>Coverage of Lemonade’s Quota-Share Reductions (20% in Jul 2025; ~18% in Jul 2026), Hannover Re $250M New Business Financing Agreement, and Q3 2026 Results</em>.</li>
+      <li>Forbes. (2026, mid-year). <em>Coverage of Lemonade’s Evolution from Annual Broad Giveback Distributions Toward Targeted Quarterly Impact Grants</em>.</li>
+    </ul>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 FinTech Company Case — Lemonade, Inc. (NYSE: LMND)</span>
+    <span>Page 9 of 10</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 10: GENAI DISCLOSURE & DEFINITIONS ==================== -->
+<div class="page">
+  <div class="running-header">
+    <span class="rh-left">Lemonade, Inc. (LMND) — Business Model &amp; FinTech Assessment</span>
+    <span>Generative AI Disclosure &amp; Metric Definitions</span>
+  </div>
+  <div class="page-content">
+    <h1 class="sec-title">Generative AI Disclosure &amp; Methodological Notes</h1>
+
+    <h2 class="sub-title">A. Generative AI Usage Disclosure</h2>
+    <div class="callout navy">
+      <div class="callout-title">Statement of Transparency (Per EF5560 Evidence and Assessment Standards)</div>
+      <p style="margin-bottom:3.5pt;">Generative AI tools were used by the team during this project for four bounded support functions: (1) structuring the 10-page report outline against the assignment rubric; (2) conducting preliminary web-assisted discovery of Lemonade’s FY2022–Q3 2026 disclosures, Progressive’s FY2025 results, and NAIC AI regulatory bulletins; (3) generating Python/Matplotlib code for Exhibits 2, 3, and 5; and (4) polishing English clarity and conciseness.</p>
+      <p style="margin-bottom:0;"><strong>Verification Responsibility:</strong> All analytical conclusions remain solely the team’s responsibility. Every reported financial figure, GAAP-to-non-GAAP reconciliation, contractual financing formula, SEC filing date, and cross-company calculation has been audited directly against primary SEC EDGAR Form 10-K/10-Q/8-K filings (LMND and PGR), official earnings call records, and NAIC documentation.</p>
+    </div>
+
+    <h2 class="sub-title">B. Key Metric Definitions, Scope Caveats, and Labeled Assumptions / Estimates</h2>
+    <p style="font-size:8.4pt;">To maintain analytical rigor and distinguish reported primary figures from team-derived ratios and management estimates, <strong>Table A1</strong> summarizes all core definitions used throughout Sections 1–4:</p>
+
+    <div class="exhibit" style="margin-top:3.5pt;">
+      <div class="exhibit-hdr"><span>Table A1:</span> Metric Definitions, Team Calculations, and Labeled Estimates</div>
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th style="width:22%;">Term / Metric</th>
+            <th style="width:18%;">Classification</th>
+            <th style="width:60%;">Exact Definition &amp; Methodological Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="dim">In-Force Premium (IFP) &amp; NPW</td>
+            <td>Reported Operational &amp; Financial Metrics</td>
+            <td>IFP is period-end annualized active policy value ($1,236.5M FY25; $1,550.8M Q3'26)—a volume metric, <strong>not</strong> GAAP revenue. Same-basis scale comparison in Exhibit 4 uses FY2025 Net Premiums Written ($763.5M Lemonade vs. $83,174M Group / $72,558M Personal Lines Progressive).</td>
+          </tr>
+          <tr>
+            <td class="dim">Gross, Net, Ex-CAT &amp; Attritional Loss Ratios</td>
+            <td>Reported Ratios (10-K / 10-Q Appendix) + Team Calc.</td>
+            <td>Per Form 10-K, Gross (64% FY25) and Net (65% rounded; 64.7% unrounded = $347.0M &divide; $536.3M, team calc.) Loss Ratios include LAE. In Q3 2026 Appendix, Gross Loss Ratio ex-all-CAT rose 56% &rarr; 63%, whereas narrower Attritional GLR (also excluding LAE &amp; prior-period development) rose 56% &rarr; 60% (Pet GLR 69% &rarr; 75%).</td>
+          </tr>
+          <tr>
+            <td class="dim">Ceded Earned Premium (FY2025)</td>
+            <td><strong>Reported in Form 10-K</strong></td>
+            <td>FY2025 Ceded Earned Premium of <strong>$514.5M (~49% of $1,050.8M GEP)</strong> is directly disclosed in Form 10-K (GEP $1,050.8M minus Ceded $514.5M = $536.3M NEP). In Q3 2026 Form 10-Q, actual ceded earned premium ratio declined from 49% to 19% (incl. $3.5M prior-treaty adjustment).</td>
+          </tr>
+          <tr>
+            <td class="dim">Non-Loss Operating Expense Ratio (FY2025)</td>
+            <td><strong>Team Calculation</strong> (from 10-K)</td>
+            <td>Sum of FY2025 Other Insurance ($93.7M) + S&amp;M ($224.4M) + Tech Dev ($93.9M) + G&amp;A ($139.8M) = <strong>$551.8M</strong>, equal to <strong>74.8% of Total Revenue ($737.9M)</strong> or <strong>52.5% of GEP ($1,050.8M)</strong>. Non-identical to Progressive’s 21.6% Personal Lines UW Expense Ratio (NPE denominator, netted fee income, 1.7 pts FL credits).</td>
+          </tr>
+          <tr>
+            <td class="dim">Adjusted EBITDA vs. GAAP Net Loss</td>
+            <td>Non-GAAP vs. GAAP Disclosures</td>
+            <td>Adjusted EBITDA excludes interest (including Synthetic Agent financing), taxes, D&amp;A, and SBC. Annual Adjusted EBITDA: <span class="nw">-$225.1M</span> (FY22), <span class="nw">-$172.6M</span> (FY23), <span class="nw">-$149.7M</span> (FY24), <span class="nw">-$118.1M</span> (FY25). Q3 2026 Adjusted EBITDA (<span class="nw">-$20.4M</span>) diverged sharply from GAAP Net Loss (<span class="nw">-$43.7M</span>) on SBC and interest.</td>
+          </tr>
+          <tr>
+            <td class="dim">Synthetic Agents Contractual Terms</td>
+            <td>Reported Contract Terms (10-Q &amp; 8-K)</td>
+            <td>General Catalyst (signed Jun 28, 2023): funds 50%–80% of growth spend at 16% contractual return. Hannover Re (Form 8-K Jun 24, 2026; eff. Jan 1, 2027–Dec 31, 2028): up to $250M ($150M cap in 2027), up to 80% cohort spend ($20M cap/cohort), capped at max(0%, 3Y U.S. Treasury) + 5.8%.</td>
+          </tr>
+          <tr>
+            <td class="dim">Q4 2026E Adjusted EBITDA (+$5M to +$9M)</td>
+            <td><strong>Management Estimate / Guidance</strong></td>
+            <td>Forward-looking projection in Q3 2026 Shareholder Letter (Nov 5, 2026); plotted as a hatched estimate in Exhibit 5. Consolidated SEC financials also include minor European P&amp;C and agency life lines alongside U.S. D2C P&amp;C.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="exhibit-src"><strong>Date:</strong> November 2026. <strong>Sources:</strong> Lemonade FY2022–FY2025 Form 10-K, Form 8-K (Jun 24, 2026), Q3 2026 Form 10-Q / Shareholder Letter (Nov 5, 2026), and Progressive FY2025 Form 10-K (Mar 2, 2026).</div>
+    </div>
+  </div>
+  <div class="running-footer">
+    <span>EF5560 FinTech Company Case — Lemonade, Inc. (NYSE: LMND)</span>
+    <span>Page 10 of 10</span>
+  </div>
+</div>
+
+</body>
+</html>

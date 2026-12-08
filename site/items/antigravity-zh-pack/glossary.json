@@ -1,0 +1,39 @@
+{
+  "_comment": "术语表：build.mjs 会对 core/i18n.json 每条译文按顺序执行以下替换，生成全中文覆盖词条。keep 列表中的词汇（模型名、商标、通用技术缩写）保留原文。",
+  "keep": [
+    "Gemini", "Claude", "GPT", "GPT-OSS", "Opus", "Sonnet", "Haiku", "Argon", "Carbon", "Hydrogen",
+    "Google", "Antigravity", "GitHub", "Chrome", "Chromium", "Android", "Windows", "Linux", "macOS", "WSL",
+    "Google Cloud", "Google One", "Google Workspace", "AI Studio", "Google AI Ultra", "Gemini Live", "Fig", "Piper", "JJ", "Google3",
+    "MCP", "AI", "JSON", "HTML", "PDF", "ZIP", "SSH", "Git", "KB", "MB", "ID", "API", "CDP", "JavaScript", "Markdown"
+  ],
+  "replace": [
+    ["(Model Context Protocol)", ""],
+    ["(Pre Tool Use)", ""], ["(Post Tool Use)", ""], ["(Pre Invocation)", ""], ["(Post Invocation)", ""],
+    ["(Hooks)", ""], ["(PR)", ""], ["(VCS)", ""], ["(HEAD)", ""], ["(Best of N)", ""], ["(Best-of-N)", ""],
+    ["子 Agent", "子智能体"],
+    ["Agent", "智能体"],
+    ["Artifact", "工件"],
+    ["Worktree...", "工作树…"],
+    ["Worktree", "工作树"],
+    ["Token", "词元"],
+    ["CLI", "命令行"],
+    ["IDE", "集成开发环境"],
+    ["Hooks", "钩子"],
+    ["Shell", "命令行环境"],
+    ["Issue", "议题"],
+    ["PR", "拉取请求"],
+    ["VCS", "版本控制"],
+    ["Insiders", "预览版"],
+    ["Best-of-N", "多方案择优"],
+    ["Best of N", "多方案择优"],
+    ["Google Docs", "Google 文档"],
+    ["Google Drive", "Google 云端硬盘"],
+    ["Docs、Sheets、Slides、Drive 与 Calendar", "文档、表格、幻灯片、云端硬盘与日历"],
+    ["Docs、Sheets、Slides、Drive、Calendar", "文档、表格、幻灯片、云端硬盘、日历"],
+    ["CRM", "客户关系管理"],
+    ["URL", "网址"],
+    ["JS ", "JavaScript "],
+    ["Cookie", "网站缓存（Cookie）"],
+    ["Tab 补全", "智能补全"]
+  ]
+}

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSight Workbench — 财报文本情绪与财务健康诊断台</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">FS</div>
+        <div>
+          <h1>FinSight Workbench</h1>
+          <p>财报文本 NLP 情绪分析 × 财务健康度与言行背离诊断台</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-copy-brief" class="btn" type="button">复制 Markdown 简报</button>
+        <button id="btn-download-brief" class="btn btn-primary" type="button">导出研究简报 (.md)</button>
+        <button id="btn-theme" class="btn" type="button" aria-label="切换深色模式">深色终端</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="preset-bar" aria-label="典型企业案例库">
+    <span class="preset-label">内置研究案例：</span>
+    <div id="preset-container" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+  </section>
+
+  <main class="workspace">
+    <!-- Left Column: Inputs & Live What-If Sliders/Fields -->
+    <section class="col-stack" aria-label="财报数据与文本输入区">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">1. 标的信息与财报文本 (MD&amp;A / 业绩摘要)</h2>
+            <p class="card-subtitle">支持中英双语粘贴或导入 .txt 文件，系统将实时执行金融词典解析</p>
+          </div>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            导入 .txt
+            <input id="file-upload" type="file" accept=".txt,.md,.csv" hidden />
+          </label>
+        </div>
+
+        <div class="meta-grid">
+          <div class="field">
+            <label for="input-company">公司名称</label>
+            <input id="input-company" type="text" placeholder="例如：星云智能科技" />
+          </div>
+          <div class="field">
+            <label for="input-period">报告期</label>
+            <input id="input-period" type="text" placeholder="2026 Q3" />
+          </div>
+          <div class="field">
+            <label for="input-industry">所属行业</label>
+            <input id="input-industry" type="text" placeholder="软件与云计算" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="input-text">
+            <span>财报文本 / 管理层讨论与分析</span>
+            <span id="text-stats" class="unit-tag">0 字</span>
+          </label>
+          <textarea id="input-text" placeholder="粘贴财报摘要、业绩公告或英文 10-Q / 10-K 段落..."></textarea>
+        </div>
+
+        <div class="text-toolbar">
+          <button id="btn-extract" class="btn btn-soft btn-sm" type="button">✨ 从文本智能提取财务数字</button>
+          <button id="btn-clear-text" class="btn btn-sm" type="button">清空文本</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">2. 核心财务数据（实时 What-If 模拟）</h2>
+            <p class="card-subtitle">任意修改数字可立刻观察杜邦 ROE、雷达图与「言行背离」预警变化（金额单位一致即可，如亿元 / $M）</p>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="field">
+            <label for="m-revenue">营业收入 <span class="unit-tag">金额</span></label>
+            <input id="m-revenue" data-metric="revenue" type="number" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="m-revenueGrowth">营收同比增速 <span class="unit-tag">%</span></label>
+            <input id="m-revenueGrowth" data-metric="revenueGrowth" type="number" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="m-netIncome">净利润 <span class="unit-tag">金额</span></label>
+            <input id="m-netIncome" data-metric="netIncome" type="number" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="m-grossMargin">毛利率 <span class="unit-tag">%</span></label>
+            <input id="m-grossMargin" data-metric="grossMargin" type="number" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="m-operatingCashFlow">经营性现金流 <span class="unit-tag">金额</span></label>
+            <input id="m-operatingCashFlow" data-metric="operatingCashFlow" type="number" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="m-rdExpense">研发费用 <span class="unit-tag">金额</span></label>
+            <input id="m-rdExpense" data-metric="rdExpense" type="number" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="m-totalAssets">总资产 <span class="unit-tag">金额</span></label>
+            <input id="m-totalAssets" data-metric="totalAssets" type="number" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="m-totalLiabilities">总负债 <span class="unit-tag">金额</span></label>
+            <input id="m-totalLiabilities" data-metric="totalLiabilities" type="number" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="m-currentAssets">流动资产 <span class="unit-tag">金额</span></label>
+            <input id="m-currentAssets" data-metric="currentAssets" type="number" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="m-currentLiabilities">流动负债 <span class="unit-tag">金额</span></label>
+            <input id="m-currentLiabilities" data-metric="currentLiabilities" type="number" step="0.1" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Real-Time AI & Financial Diagnosis Dashboard -->
+    <section class="col-stack" aria-label="智能诊断与可视化仪表盘">
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-label">综合健康指数</div>
+          <div class="kpi-main">
+            <div>
+              <div id="kpi-composite" class="kpi-value">--</div>
+              <div id="kpi-composite-sub" class="kpi-meta">加权模型评分</div>
+            </div>
+            <div id="kpi-composite-ring"></div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">财务基本面评级</div>
+          <div>
+            <div id="kpi-rating" class="kpi-value">--</div>
+            <div id="kpi-rating-sub" class="kpi-meta">基本面得分 --</div>
+          </div>
+          <span id="kpi-rating-pill" class="pill pill-info" style="align-self:flex-start;">--</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">管理层语调指数 (NLP)</div>
+          <div>
+            <div id="kpi-tone" class="kpi-value">--</div>
+            <div id="kpi-tone-sub" class="kpi-meta">对冲词占比 --</div>
+          </div>
+          <span id="kpi-tone-pill" class="pill pill-info" style="align-self:flex-start;">--</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">言行一致性检验</div>
+          <div>
+            <div id="kpi-gap" class="kpi-value">--</div>
+            <div id="kpi-gap-sub" class="kpi-meta">语调 − 基本面分差</div>
+          </div>
+          <span id="kpi-div-pill" class="pill pill-info" style="align-self:flex-start;">--</span>
+        </div>
+      </div>
+
+      <!-- Visual Analytics Row -->
+      <div class="analytics-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">五维财务健康雷达</h3>
+              <p class="card-subtitle">盈利 · 成长 · 现金质量 · 偿债 · 营运</p>
+            </div>
+          </div>
+          <div id="radar-container" class="radar-wrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">杜邦分析 (DuPont ROE) 与语调解构</h3>
+              <p class="card-subtitle">ROE = 净利率 × 资产周转率 × 权益乘数</p>
+            </div>
+            <span id="dupont-roe-badge" class="pill pill-info">ROE --</span>
+          </div>
+
+          <div class="dupont-equation">
+            <div class="dupont-box">
+              <div class="d-label">净利率</div>
+              <div id="dp-nm" class="d-val">--</div>
+            </div>
+            <div class="dupont-op">×</div>
+            <div class="dupont-box">
+              <div class="d-label">资产周转</div>
+              <div id="dp-at" class="d-val">--</div>
+            </div>
+            <div class="dupont-op">×</div>
+            <div class="dupont-box">
+              <div class="d-label">权益乘数</div>
+              <div id="dp-em" class="d-val">--</div>
+            </div>
+          </div>
+
+          <div class="ratio-mini-grid">
+            <div class="ratio-mini">
+              <span>经营现金流/净利</span>
+              <strong id="ratio-ocf-ni">--</strong>
+            </div>
+            <div class="ratio-mini">
+              <span>资产负债率</span>
+              <strong id="ratio-debt">--</strong>
+            </div>
+            <div class="ratio-mini">
+              <span>流动比率</span>
+              <strong id="ratio-cr">--</strong>
+            </div>
+          </div>
+
+          <div class="tone-bar-wrap">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:6px;">
+              <span>NLP 文本情绪权重结构</span>
+              <span id="tone-net-index" class="unit-tag">Net Tone: 0.00</span>
+            </div>
+            <div id="tone-bar" class="tone-bar"></div>
+            <div id="tone-legend" class="tone-legend"></div>
+            <div id="keyword-clouds" class="keyword-clouds"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explainable NLP Highlighted Viewer -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">可解释 NLP 原文高亮透视 (Explainable XAI)</h3>
+            <p class="card-subtitle">悬停或点击高亮词条，查看该措辞的金融分类权重与信号解释</p>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="关键词过滤">
+            <button class="filter-tab active" data-filter="all" type="button">全部</button>
+            <button class="filter-tab" data-filter="positive" type="button">积极动能</button>
+            <button class="filter-tab" data-filter="uncertainty" type="button">对冲/不确定</button>
+            <button class="filter-tab" data-filter="risk" type="button">风险预警</button>
+          </div>
+        </div>
+
+        <div id="highlighted-reader" class="highlighted-reader"></div>
+        <div id="inspector-bar" class="inspector-bar">
+          <span>💡 提示：将鼠标移至上方任意高亮关键词，可查看其金融语义与权重解析。</span>
+        </div>
+      </div>
+
+      <!-- Divergence, Alerts & Analyst Questions -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">风险红旗、基本面预警与分析师追问清单</h3>
+            <p class="card-subtitle">交叉融合文本红旗与财务硬指标，输出可落地的尽调问题</p>
+          </div>
+        </div>
+
+        <div id="divergence-banner" class="divergence-banner"></div>
+        <div id="alerts-list" class="alerts-list"></div>
+
+        <div style="margin-top:14px;">
+          <div style="font-size:13px;font-weight:700;">🎙️ 建议在业绩电话会追问管理层的问题</div>
+          <ol id="questions-list" class="questions-list"></ol>
+        </div>
+
+        <details class="brief-details">
+          <summary>展开查看完整 Markdown 研究简报源码</summary>
+          <pre id="brief-preview" class="brief-pre"></pre>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
